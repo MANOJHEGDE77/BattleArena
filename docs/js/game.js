@@ -84,6 +84,90 @@ const statusDot = document.querySelector('.status-dot');
 const statusText = document.getElementById('statusText');
 const hudState = document.getElementById('hudState');
 
+// --- High-Performance GPU Rasterization & Offscreen Caching Engine ---
+let currentGraphicsPreset = (typeof localStorage !== 'undefined' && localStorage.getItem('battle_arena_graphics_preset')) || 'performance';
+
+function applyCanvasGlow(targetCtx, color, blur) {
+    if (!targetCtx) return;
+    if (currentGraphicsPreset === 'high') {
+        targetCtx.shadowColor = color;
+        targetCtx.shadowBlur = blur;
+    } else if (currentGraphicsPreset === 'balanced') {
+        targetCtx.shadowColor = color;
+        targetCtx.shadowBlur = Math.min(blur, 4);
+    } else {
+        if (targetCtx.shadowBlur !== 0) targetCtx.shadowBlur = 0;
+    }
+}
+
+function clearCanvasGlow(targetCtx) {
+    if (targetCtx && targetCtx.shadowBlur !== 0) {
+        targetCtx.shadowBlur = 0;
+    }
+}
+
+const arenaBgCache = {};
+function getCachedArenaCanvas(map) {
+    if (arenaBgCache[map]) return arenaBgCache[map];
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = ARENA_WIDTH;
+    offCanvas.height = ARENA_HEIGHT;
+    const offCtx = offCanvas.getContext('2d');
+
+    // 1. Clear background with deep cyber hue tailored to map
+    if (map === 'NEON_OUTPOST') {
+        offCtx.fillStyle = '#0f0e1c';
+    } else if (map === 'ORBITAL_STATION') {
+        offCtx.fillStyle = '#060a14';
+    } else {
+        offCtx.fillStyle = '#0a0e1a';
+    }
+    offCtx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+
+    // 2. High-tech cyber neon grid
+    if (map === 'NEON_OUTPOST') {
+        offCtx.strokeStyle = 'rgba(168, 85, 247, 0.08)';
+    } else if (map === 'ORBITAL_STATION') {
+        offCtx.strokeStyle = 'rgba(16, 185, 129, 0.07)';
+    } else {
+        offCtx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+    }
+    offCtx.lineWidth = 1;
+    const gridSize = 40;
+
+    offCtx.beginPath();
+    for (let x = 0; x <= ARENA_WIDTH; x += gridSize) {
+        offCtx.moveTo(x, 0);
+        offCtx.lineTo(x, ARENA_HEIGHT);
+    }
+    for (let y = 0; y <= ARENA_HEIGHT; y += gridSize) {
+        offCtx.moveTo(0, y);
+        offCtx.lineTo(ARENA_WIDTH, y);
+    }
+    offCtx.stroke();
+
+    // 2b. High-tech glowing grid intersection points
+    offCtx.fillStyle = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.2)' : (map === 'ORBITAL_STATION' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(56, 189, 248, 0.15)');
+    for (let x = gridSize; x < ARENA_WIDTH; x += gridSize * 2) {
+        for (let y = gridSize; y < ARENA_HEIGHT; y += gridSize * 2) {
+            offCtx.fillRect(x - 1, y - 1, 2, 2);
+        }
+    }
+
+    // 3. Static radar rings
+    const cx = ARENA_WIDTH / 2;
+    const cy = ARENA_HEIGHT / 2;
+    offCtx.strokeStyle = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.15)' : 'rgba(168, 85, 247, 0.12)';
+    offCtx.lineWidth = 1.5;
+    offCtx.beginPath();
+    offCtx.arc(cx, cy, 140, 0, Math.PI * 2);
+    offCtx.arc(cx, cy, 50, 0, Math.PI * 2);
+    offCtx.stroke();
+
+    arenaBgCache[map] = offCanvas;
+    return offCanvas;
+}
+
 const liveScoreboard = document.getElementById('liveScoreboard');
 const scoreboardList = document.getElementById('scoreboardList');
 const scoreboardGoal = document.getElementById('scoreboardGoal');
@@ -707,8 +791,7 @@ function renderHeroChassis(targetCanvas, className, time) {
     });
 
     // 4. Hero Fighter Hull Geometry
-    hCtx.shadowColor = primaryColor;
-    hCtx.shadowBlur = 18;
+    applyCanvasGlow(hCtx, primaryColor, 18);
 
     if (className === 'ASSAULT') {
         // Vanguard Diamond Chassis with layered armor plates
@@ -823,8 +906,7 @@ function renderHeroChassis(targetCanvas, className, time) {
     }
 
     // 5. Glowing Central Fusion Reactor
-    hCtx.shadowBlur = 24;
-    hCtx.shadowColor = accentColor;
+    applyCanvasGlow(hCtx, accentColor, 24);
     const coreGrad = hCtx.createRadialGradient(0, 0, 1, 0, 0, 13);
     coreGrad.addColorStop(0, '#ffffff');
     coreGrad.addColorStop(0.6, accentColor);
@@ -853,15 +935,23 @@ function renderHeroChassis(targetCanvas, className, time) {
     }
 }
 
+let cachedHeroShowcaseCanvas = null;
+let cachedHangarOperatorCanvas = null;
+let cachedViewCombatForHeroes = null;
+
 function renderHeroCanvases(time) {
-    const activeClass = mySelectedClass || 'ASSAULT';
-    const heroShowcaseCanvas = document.getElementById('heroShowcaseCanvas');
-    if (heroShowcaseCanvas && heroShowcaseCanvas.offsetParent !== null) {
-        renderHeroChassis(heroShowcaseCanvas, activeClass, time);
+    if (!cachedViewCombatForHeroes) cachedViewCombatForHeroes = document.getElementById('viewCombat');
+    if (cachedViewCombatForHeroes && cachedViewCombatForHeroes.style.display !== 'none') {
+        return; // Skip rendering menu fighter canvases completely during combat
     }
-    const hangarOperatorCanvas = document.getElementById('hangarOperatorCanvas');
-    if (hangarOperatorCanvas && hangarOperatorCanvas.offsetParent !== null) {
-        renderHeroChassis(hangarOperatorCanvas, activeClass, time);
+    const activeClass = mySelectedClass || 'ASSAULT';
+    if (!cachedHeroShowcaseCanvas) cachedHeroShowcaseCanvas = document.getElementById('heroShowcaseCanvas');
+    if (cachedHeroShowcaseCanvas && cachedHeroShowcaseCanvas.offsetParent !== null) {
+        renderHeroChassis(cachedHeroShowcaseCanvas, activeClass, time);
+    }
+    if (!cachedHangarOperatorCanvas) cachedHangarOperatorCanvas = document.getElementById('hangarOperatorCanvas');
+    if (cachedHangarOperatorCanvas && cachedHangarOperatorCanvas.offsetParent !== null) {
+        renderHeroChassis(cachedHangarOperatorCanvas, activeClass, time);
     }
 }
 
@@ -1944,8 +2034,7 @@ function renderRailBeams(dt) {
         // High intensity core beam
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 4 * alpha;
-        ctx.shadowColor = '#00f2fe';
-        ctx.shadowBlur = 18;
+        applyCanvasGlow(ctx, '#00f2fe', 18);
         ctx.beginPath();
         ctx.moveTo(rb.startX, rb.startY);
         ctx.lineTo(rb.endX, rb.endY);
@@ -2039,27 +2128,38 @@ function triggerClassAbility() {
     }
 }
 
+let cachedAbilityHud = null;
 function updateAbilityHud() {
-    const hudBar = document.getElementById('hudAbilityBar');
-    if (!hudBar) return;
+    if (!cachedAbilityHud) {
+        cachedAbilityHud = {
+            bar: document.getElementById('hudAbilityBar'),
+            card: document.getElementById('classAbilityCard'),
+            fill: document.getElementById('abilityCooldownFill'),
+            icon: document.getElementById('abilityIcon'),
+            name: document.getElementById('abilityName'),
+            statusTag: document.getElementById('abilityStatusTag') || document.getElementById('abilityMetaText'),
+            _lastClass: null,
+            _lastSec: null
+        };
+    }
+    const h = cachedAbilityHud;
+    if (!h.bar) return;
+
     const isPlaying = ((activeRoom && activeRoom.status === 'PLAYING') || (pvpEmulator && pvpEmulator.isActive)) && !isGameOver;
     if (!isPlaying || isSpectator || !player.alive) {
-        hudBar.style.display = 'none';
+        if (h.bar.style.display !== 'none') h.bar.style.display = 'none';
         return;
     }
-    hudBar.style.display = 'flex';
+    if (h.bar.style.display !== 'flex') h.bar.style.display = 'flex';
 
     const currentClass = player.warriorClass || mySelectedClass || 'ASSAULT';
     const ability = HERO_ABILITIES[currentClass] || HERO_ABILITIES.ASSAULT;
 
-    const card = document.getElementById('classAbilityCard');
-    const fill = document.getElementById('abilityCooldownFill');
-    const icon = document.getElementById('abilityIcon');
-    const name = document.getElementById('abilityName');
-    const meta = document.getElementById('abilityMetaText');
-
-    if (icon) icon.textContent = ability.icon;
-    if (name) name.textContent = ability.name;
+    if (h._lastClass !== currentClass) {
+        h._lastClass = currentClass;
+        if (h.icon) h.icon.textContent = ability.icon;
+        if (h.name) h.name.textContent = ability.name;
+    }
 
     const now = performance.now();
     const elapsed = now - heroAbilityState.lastUsed;
@@ -2068,19 +2168,25 @@ function updateAbilityHud() {
     if (elapsed < cd) {
         const remainingSec = ((cd - elapsed) / 1000).toFixed(1);
         const progress = 1 - (elapsed / cd);
-        if (fill) fill.style.transform = `scaleY(${progress})`;
-        if (card) {
-            card.classList.remove('ready');
-            card.classList.add('cooldown');
+        if (h.fill) h.fill.style.transform = `scaleY(${progress})`;
+        if (h.card && !h.card.classList.contains('cooldown')) {
+            h.card.classList.remove('ready');
+            h.card.classList.add('cooldown');
         }
-        if (meta) meta.textContent = `RECHARGING (${remainingSec}s)`;
+        if (h.statusTag && h._lastSec !== remainingSec) {
+            h._lastSec = remainingSec;
+            h.statusTag.textContent = `RECHARGING (${remainingSec}s)`;
+        }
     } else {
-        if (fill) fill.style.transform = 'scaleY(0)';
-        if (card) {
-            card.classList.remove('cooldown');
-            card.classList.add('ready');
+        if (h.fill && h._lastSec !== 'ready') h.fill.style.transform = 'scaleY(0)';
+        if (h.card && !h.card.classList.contains('ready')) {
+            h.card.classList.remove('cooldown');
+            h.card.classList.add('ready');
         }
-        if (meta) meta.textContent = 'READY [SPACE / R-CLICK]';
+        if (h.statusTag && h._lastSec !== 'ready') {
+            h._lastSec = 'ready';
+            h.statusTag.textContent = 'READY [SPACE / R-CLICK]';
+        }
     }
 }
 
@@ -2451,8 +2557,16 @@ function updatePhysics(dt) {
         }
     }
 
-    // Update lightweight HUD
-    hudPos.textContent = `X: ${Math.round(player.x)}, Y: ${Math.round(player.y)}`;
+    // Update lightweight HUD (throttled to avoid layout thrashing)
+    if (hudPos) {
+        const roundedX = Math.round(player.x);
+        const roundedY = Math.round(player.y);
+        if (Math.abs(roundedX - (player._lastHudX || 0)) >= 3 || Math.abs(roundedY - (player._lastHudY || 0)) >= 3) {
+            player._lastHudX = roundedX;
+            player._lastHudY = roundedY;
+            hudPos.textContent = `X: ${roundedX}, Y: ${roundedY}`;
+        }
+    }
 }
 
 let lastBroadcastTime = 0;
@@ -2477,58 +2591,13 @@ function broadcastPlayerMovement(force = false) {
 function renderArena() {
     const map = (activeRoom && activeRoom.mapId) ? activeRoom.mapId : 'CYBER_CORE';
 
-    // 1. Clear background with deep cyber hue tailored to map
-    if (map === 'NEON_OUTPOST') {
-        ctx.fillStyle = '#0f0e1c';
-    } else if (map === 'ORBITAL_STATION') {
-        ctx.fillStyle = '#060a14';
-    } else {
-        ctx.fillStyle = '#0a0e1a';
-    }
-    ctx.fillRect(0, 0, ARENA_WIDTH, ARENA_HEIGHT);
+    // 1-3. Blit pre-cached offscreen arena background (grid, dots, static radar rings)
+    ctx.drawImage(getCachedArenaCanvas(map), 0, 0);
 
-    // 2. High-tech cyber neon grid
-    if (map === 'NEON_OUTPOST') {
-        ctx.strokeStyle = 'rgba(168, 85, 247, 0.08)';
-    } else if (map === 'ORBITAL_STATION') {
-        ctx.strokeStyle = 'rgba(16, 185, 129, 0.07)';
-    } else {
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-    }
-    ctx.lineWidth = 1;
-    const gridSize = 40;
-
-    ctx.beginPath();
-    for (let x = 0; x <= ARENA_WIDTH; x += gridSize) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, ARENA_HEIGHT);
-    }
-    for (let y = 0; y <= ARENA_HEIGHT; y += gridSize) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(ARENA_WIDTH, y);
-    }
-    ctx.stroke();
-
-    // 2b. High-tech glowing grid intersection points
-    ctx.fillStyle = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.2)' : (map === 'ORBITAL_STATION' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(56, 189, 248, 0.15)');
-    for (let x = gridSize; x < ARENA_WIDTH; x += gridSize * 2) {
-        for (let y = gridSize; y < ARENA_HEIGHT; y += gridSize * 2) {
-            ctx.fillRect(x - 1, y - 1, 2, 2);
-        }
-    }
-
-    // 3. Center arena tactical radar rings & dynamic holographic sweep cone
     const cx = ARENA_WIDTH / 2;
     const cy = ARENA_HEIGHT / 2;
     const nowTime = performance.now();
-
     ctx.save();
-    ctx.strokeStyle = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.15)' : 'rgba(168, 85, 247, 0.12)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 140, 0, Math.PI * 2);
-    ctx.arc(cx, cy, 50, 0, Math.PI * 2);
-    ctx.stroke();
 
     // Rotating holographic radar sweep
     const sweepAngle = (nowTime * 0.001) % (Math.PI * 2);
@@ -2570,9 +2639,9 @@ function renderArena() {
     const wallColor = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.7)' : (map === 'ORBITAL_STATION' ? 'rgba(245, 158, 11, 0.7)' : 'rgba(56, 189, 248, 0.7)');
     ctx.strokeStyle = wallColor;
     ctx.lineWidth = 3;
-    ctx.shadowColor = wallColor;
-    ctx.shadowBlur = 8;
+    applyCanvasGlow(ctx, wallColor, 8);
     ctx.strokeRect(2, 2, ARENA_WIDTH - 4, ARENA_HEIGHT - 4);
+    clearCanvasGlow(ctx);
 
     // 5. Corner tactical bracket accents
     const cLen = 22;
@@ -2626,9 +2695,9 @@ function renderSafeZone() {
     ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
     ctx.strokeStyle = isSuddenDeath ? '#ef4444' : '#f43f5e';
     ctx.lineWidth = isSuddenDeath ? 3 : 2;
-    ctx.shadowColor = isSuddenDeath ? 'rgba(239, 68, 68, 0.9)' : 'rgba(244, 63, 94, 0.6)';
-    ctx.shadowBlur = 10 + pulse;
+    applyCanvasGlow(ctx, isSuddenDeath ? 'rgba(239, 68, 68, 0.9)' : 'rgba(244, 63, 94, 0.6)', 10 + pulse);
     ctx.stroke();
+    clearCanvasGlow(ctx);
 
     // 3. Electric ripple perimeter
     ctx.beginPath();
@@ -2721,9 +2790,9 @@ function renderShockwaves(dt) {
         ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
         ctx.strokeStyle = sw.color;
         ctx.lineWidth = 3;
-        ctx.shadowColor = sw.color;
-        ctx.shadowBlur = 14;
+        applyCanvasGlow(ctx, sw.color, 14);
         ctx.stroke();
+        clearCanvasGlow(ctx);
         ctx.restore();
     }
 }
@@ -2732,6 +2801,7 @@ function renderShockwaves(dt) {
 const thrusterParticles = [];
 
 function addThrusterParticle(x, y, heading, color) {
+    if (thrusterParticles.length > 25) thrusterParticles.shift();
     const opp = heading + Math.PI + (Math.random() - 0.5) * 0.5;
     thrusterParticles.push({
         x: x - Math.cos(heading) * 12,
@@ -2759,8 +2829,7 @@ function renderThrusters(dt) {
         }
         ctx.globalAlpha = Math.max(0, tp.alpha);
         ctx.fillStyle = tp.color;
-        ctx.shadowColor = tp.color;
-        ctx.shadowBlur = 6;
+        applyCanvasGlow(ctx, tp.color, 6);
         ctx.beginPath();
         ctx.arc(tp.x, tp.y, tp.size, 0, Math.PI * 2);
         ctx.fill();
@@ -2772,6 +2841,7 @@ function renderThrusters(dt) {
 const combatSparks = [];
 
 function addCombatSparks(x, y, color = '#38bdf8', count = 10) {
+    if (combatSparks.length > 35) combatSparks.splice(0, combatSparks.length - 35);
     for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 70 + Math.random() * 180;
@@ -2806,8 +2876,7 @@ function renderCombatSparks(dt) {
         }
         ctx.globalAlpha = sp.alpha;
         ctx.fillStyle = sp.color;
-        ctx.shadowColor = sp.color;
-        ctx.shadowBlur = 6;
+        applyCanvasGlow(ctx, sp.color, 6);
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.size * sp.alpha, 0, Math.PI * 2);
         ctx.fill();
@@ -2852,9 +2921,9 @@ function renderMuzzleFlashes(dt) {
         ctx.beginPath();
         ctx.arc(0, 0, mf.radius * 0.45, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = mf.color;
-        ctx.shadowBlur = 16;
+        applyCanvasGlow(ctx, mf.color, 16);
         ctx.fill();
+        clearCanvasGlow(ctx);
 
         // Directional flare cones
         ctx.beginPath();
@@ -2903,8 +2972,7 @@ function renderHitmarkers() {
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
     ctx.lineWidth = activeHitmarker.isCrit ? 2.5 : 2;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = activeHitmarker.isCrit ? 8 : 4;
+    applyCanvasGlow(ctx, color, activeHitmarker.isCrit ? 8 : 4);
 
     const dirs = [
         [-1, -1], [1, -1], [-1, 1], [1, 1]
@@ -3013,9 +3081,9 @@ function renderTacticalReticle() {
     ctx.beginPath();
     ctx.arc(laserEndX, laserEndY, hitCover ? 3 : 2, 0, Math.PI * 2);
     ctx.fillStyle = hitCover ? '#fbbf24' : reticleColor;
-    ctx.shadowColor = hitCover ? '#fbbf24' : reticleColor;
-    ctx.shadowBlur = hitCover ? 8 : 4;
+    applyCanvasGlow(ctx, hitCover ? '#fbbf24' : reticleColor, hitCover ? 8 : 4);
     ctx.fill();
+    clearCanvasGlow(ctx);
 
     // 2. Draw Crosshair at (lastAimX, lastAimY)
     ctx.translate(lastAimX, lastAimY);
@@ -3026,8 +3094,7 @@ function renderTacticalReticle() {
         const bLen = 6;
         ctx.strokeStyle = '#f43f5e';
         ctx.lineWidth = 2;
-        ctx.shadowColor = '#f43f5e';
-        ctx.shadowBlur = 10;
+        applyCanvasGlow(ctx, '#f43f5e', 10);
 
         ctx.beginPath();
         ctx.moveTo(-bSize, -bSize + bLen); ctx.lineTo(-bSize, -bSize); ctx.lineTo(-bSize + bLen, -bSize);
@@ -3043,7 +3110,7 @@ function renderTacticalReticle() {
 
         // Target telemetry readout card below reticle
         const hpRatio = Math.max(0, Math.min(1, (lockedTarget.hp || 0) / lockedTarget.maxHp));
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
         ctx.font = '700 9px JetBrains Mono, monospace';
         ctx.textAlign = 'center';
         ctx.fillStyle = 'rgba(6, 8, 15, 0.85)';
@@ -3062,8 +3129,7 @@ function renderTacticalReticle() {
         const rSize = 12;
         ctx.strokeStyle = reticleColor;
         ctx.lineWidth = 1.5;
-        ctx.shadowColor = glowColor;
-        ctx.shadowBlur = isReady ? 8 : 2;
+        applyCanvasGlow(ctx, glowColor, isReady ? 8 : 2);
 
         ctx.beginPath();
         ctx.arc(0, 0, rSize, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * cdProgress));
@@ -3102,7 +3168,7 @@ function renderTacticalReticle() {
         ctx.font = '600 8px JetBrains Mono, monospace';
         ctx.textAlign = 'left';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
         ctx.fillText(`${distMeters}m`, rSize + 4, 3);
     }
 
@@ -3366,9 +3432,9 @@ function renderEmotes(dt) {
         // Glowing border
         ctx.strokeStyle = catColor;
         ctx.lineWidth = 1.6;
-        ctx.shadowColor = catColor;
-        ctx.shadowBlur = 8;
+        applyCanvasGlow(ctx, catColor, 8);
         ctx.stroke();
+        clearCanvasGlow(ctx);
 
         // Interior glow
         ctx.fillStyle = catColor;
@@ -3377,7 +3443,7 @@ function renderEmotes(dt) {
 
         // Text
         ctx.globalAlpha = alpha;
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -3408,9 +3474,9 @@ function renderPings(dt) {
         ctx.arc(ping.x, ping.y, pulse, 0, Math.PI * 2);
         ctx.strokeStyle = ping.color;
         ctx.lineWidth = 2;
-        ctx.shadowColor = ping.color;
-        ctx.shadowBlur = 10;
+        applyCanvasGlow(ctx, ping.color, 10);
         ctx.stroke();
+        clearCanvasGlow(ctx);
 
         ctx.font = '16px Outfit, sans-serif';
         ctx.textAlign = 'center';
@@ -3445,9 +3511,9 @@ function renderHazards() {
             ctx.fillStyle = '#0f172a';
             ctx.strokeStyle = '#06b6d4';
             ctx.lineWidth = 2;
-            ctx.shadowColor = '#22d3ee';
-            ctx.shadowBlur = 10;
+            applyCanvasGlow(ctx, '#22d3ee', 10);
             ctx.fill();
+            clearCanvasGlow(ctx);
             ctx.stroke();
 
             // Directional kinetic chevron indicator
@@ -3477,9 +3543,9 @@ function renderHazards() {
             ctx.beginPath();
             ctx.arc(0, 0, rad, 0, Math.PI * 2);
             ctx.fillStyle = '#dc2626';
-            ctx.shadowColor = '#f97316';
-            ctx.shadowBlur = 12;
+            applyCanvasGlow(ctx, '#f97316', 12);
             ctx.fill();
+            clearCanvasGlow(ctx);
 
             // Turbulent molten center
             const eddyX = Math.cos(time * 0.003) * 6;
@@ -3505,9 +3571,9 @@ function renderHazards() {
             ctx.beginPath();
             ctx.arc(0, 0, rad, 0, Math.PI * 2);
             ctx.fillStyle = '#dc2626';
-            ctx.shadowColor = '#ef4444';
-            ctx.shadowBlur = 8;
+            applyCanvasGlow(ctx, '#ef4444', 8);
             ctx.fill();
+            clearCanvasGlow(ctx);
 
             // Yellow warning ring
             ctx.strokeStyle = '#fef08a';
@@ -3550,8 +3616,7 @@ function renderObstacles() {
         const glowColor = isBunker ? 'rgba(129, 140, 248, 0.6)' : 'rgba(0, 242, 254, 0.55)';
 
         // 1. Deep Cyber Drop Shadow & Ambient Neon Radiance
-        ctx.shadowColor = glowColor;
-        ctx.shadowBlur = 14;
+        applyCanvasGlow(ctx, glowColor, 14);
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
@@ -3566,7 +3631,7 @@ function renderObstacles() {
         ctx.fill();
 
         // 3. Multi-Stop Carbon Armor Gradient Surface
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
         const grad = ctx.createLinearGradient(obs.x, obs.y, obs.x + obs.width, obs.y + obs.height);
         if (isBunker) {
             grad.addColorStop(0, 'rgba(49, 46, 129, 0.55)');
@@ -3734,10 +3799,9 @@ function renderPowerUps() {
         ctx.fill();
         ctx.strokeStyle = primaryColor;
         ctx.lineWidth = 2;
-        ctx.shadowColor = primaryColor;
-        ctx.shadowBlur = 8;
+        applyCanvasGlow(ctx, primaryColor, 8);
         ctx.stroke();
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
 
         // 3. Center Cyber Glyph / Rune
         ctx.fillStyle = primaryColor;
@@ -3795,9 +3859,9 @@ function renderFloatingTexts(dt) {
         ctx.strokeText(ft.text, 0, 0);
 
         ctx.fillStyle = ft.color;
-        ctx.shadowColor = ft.color;
-        ctx.shadowBlur = ft.isCrit ? 12 : 5;
+        applyCanvasGlow(ctx, ft.color, ft.isCrit ? 12 : 5);
         ctx.fillText(ft.text, 0, 0);
+        clearCanvasGlow(ctx);
 
         ctx.restore();
     }
@@ -3855,9 +3919,9 @@ function renderOverchargeBeacon() {
     ctx.beginPath();
     ctx.arc(0, 0, 12, 0, Math.PI * 2);
     ctx.fillStyle = '#fbbf24';
-    ctx.shadowColor = '#f59e0b';
-    ctx.shadowBlur = 16;
+    applyCanvasGlow(ctx, '#f59e0b', 16);
     ctx.fill();
+    clearCanvasGlow(ctx);
 
     ctx.beginPath();
     ctx.arc(0, 0, 6, 0, Math.PI * 2);
@@ -3865,7 +3929,7 @@ function renderOverchargeBeacon() {
     ctx.fill();
 
     // Capture state label
-    ctx.shadowBlur = 0;
+    clearCanvasGlow(ctx);
     ctx.font = '800 11px Outfit, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -3966,9 +4030,9 @@ function renderProjectiles() {
             ctx.beginPath();
             ctx.arc(0, 0, r, 0, Math.PI * 2);
             ctx.fillStyle = '#f59e0b';
-            ctx.shadowColor = '#fbbf24';
-            ctx.shadowBlur = 16;
+            applyCanvasGlow(ctx, '#fbbf24', 16);
             ctx.fill();
+            clearCanvasGlow(ctx);
 
             // White-hot fusion core
             ctx.beginPath();
@@ -4002,9 +4066,9 @@ function renderProjectiles() {
             ctx.beginPath();
             ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
             ctx.fillStyle = '#00f2fe';
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 16;
+            applyCanvasGlow(ctx, '#00f2fe', 16);
             ctx.fill();
+            clearCanvasGlow(ctx);
 
             ctx.beginPath();
             ctx.moveTo(8, 0);
@@ -4029,9 +4093,9 @@ function renderProjectiles() {
                 ctx.beginPath();
                 ctx.arc(2, yOffset, 2.5, 0, Math.PI * 2);
                 ctx.fillStyle = '#c084fc';
-                ctx.shadowColor = '#a855f7';
-                ctx.shadowBlur = 10;
+                applyCanvasGlow(ctx, '#a855f7', 10);
                 ctx.fill();
+                clearCanvasGlow(ctx);
 
                 ctx.beginPath();
                 ctx.moveTo(4, yOffset);
@@ -4072,9 +4136,9 @@ function renderProjectiles() {
             ctx.beginPath();
             ctx.arc(0, 0, 5, 0, Math.PI * 2);
             ctx.fillStyle = '#10b981';
-            ctx.shadowColor = '#34d399';
-            ctx.shadowBlur = 12;
+            applyCanvasGlow(ctx, '#34d399', 12);
             ctx.fill();
+            clearCanvasGlow(ctx);
 
             // Ionized white center
             ctx.beginPath();
@@ -4183,10 +4247,9 @@ function renderRemotePlayers() {
             ctx.beginPath();
             ctx.arc(0, 0, pRadius + 1.5, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
-            ctx.shadowColor = '#ffffff';
-            ctx.shadowBlur = 12;
+            applyCanvasGlow(ctx, '#ffffff', 12);
             ctx.fill();
-            ctx.shadowBlur = 0;
+            clearCanvasGlow(ctx);
         }
 
         // 4. Remote player core
@@ -4232,12 +4295,11 @@ function renderRemotePlayers() {
             ctx.arc(0, 0, pRadius + 6 + sPulse, 0, Math.PI * 2);
             ctx.strokeStyle = '#22d3ee';
             ctx.lineWidth = 1.8;
-            ctx.shadowColor = '#06b6d4';
-            ctx.shadowBlur = 6;
+            applyCanvasGlow(ctx, '#06b6d4', 6);
             ctx.stroke();
             ctx.fillStyle = 'rgba(6, 182, 212, 0.1)';
             ctx.fill();
-            ctx.shadowBlur = 0;
+            clearCanvasGlow(ctx);
         }
 
         // 7. Remote player sleek callsign tag (Minimalist & Uncluttered)
@@ -4252,8 +4314,7 @@ function renderRemotePlayers() {
             ctx.save();
             ctx.strokeStyle = '#c084fc';
             ctx.lineWidth = 2.5;
-            ctx.shadowColor = '#c084fc';
-            ctx.shadowBlur = 10;
+            applyCanvasGlow(ctx, '#c084fc', 10);
             ctx.beginPath();
             ctx.arc(0, 0, r, -Math.PI / 4, Math.PI / 4);
             ctx.stroke();
@@ -4374,10 +4435,9 @@ function renderPlayer() {
         ctx.beginPath();
         ctx.arc(0, 0, pRadius + 1.5, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = '#ffffff';
-        ctx.shadowBlur = 12;
+        applyCanvasGlow(ctx, '#ffffff', 12);
         ctx.fill();
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
     }
 
     // 4. Inner core
@@ -4424,12 +4484,11 @@ function renderPlayer() {
         ctx.arc(0, 0, pRadius + 7 + shieldPulse, 0, Math.PI * 2);
         ctx.strokeStyle = '#22d3ee';
         ctx.lineWidth = 2.2;
-        ctx.shadowColor = '#06b6d4';
-        ctx.shadowBlur = 8;
+        applyCanvasGlow(ctx, '#06b6d4', 8);
         ctx.stroke();
         ctx.fillStyle = 'rgba(6, 182, 212, 0.12)';
         ctx.fill();
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
     }
 
     // Spawn Invulnerability Shield Visual & Tech Ring
@@ -4441,9 +4500,9 @@ function renderPlayer() {
         ctx.arc(0, 0, pRadius + 11 + pulse, 0, Math.PI * 2);
         ctx.strokeStyle = '#00f2fe';
         ctx.lineWidth = 2.5;
-        ctx.shadowColor = '#00f2fe';
-        ctx.shadowBlur = 12;
+        applyCanvasGlow(ctx, '#00f2fe', 12);
         ctx.stroke();
+        clearCanvasGlow(ctx);
         ctx.fillStyle = 'rgba(0, 242, 254, 0.16)';
         ctx.fill();
 
@@ -4558,23 +4617,21 @@ function renderTacticalRadar() {
     remotePlayers.forEach(rp => {
         if (rp.alive === false) return;
         ctx.fillStyle = '#f43f5e';
-        ctx.shadowColor = '#f43f5e';
-        ctx.shadowBlur = 4;
+        applyCanvasGlow(ctx, '#f43f5e', 4);
         ctx.beginPath();
         ctx.arc(radarX + rp.x * scaleX, radarY + rp.y * scaleY, 2.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
     });
 
     // Local Player (Cyan blip + heading pointer)
     if (player.alive && !isSpectator) {
         ctx.fillStyle = '#00f2fe';
-        ctx.shadowColor = '#00f2fe';
-        ctx.shadowBlur = 6;
+        applyCanvasGlow(ctx, '#00f2fe', 6);
         ctx.beginPath();
         ctx.arc(radarX + player.x * scaleX, radarY + player.y * scaleY, 3, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
+        clearCanvasGlow(ctx);
 
         const px = radarX + player.x * scaleX;
         const py = radarY + player.y * scaleY;
@@ -9184,7 +9241,7 @@ function setupSettingsEventListeners() {
 
     // Graphics Quality Presets
     const qualityPills = document.querySelectorAll('#graphicsQualityPills .preset-pill');
-    const savedQuality = localStorage.getItem('battle_arena_graphics_preset') || 'high';
+    const savedQuality = localStorage.getItem('battle_arena_graphics_preset') || 'performance';
     qualityPills.forEach(pill => {
         if (pill.getAttribute('data-quality') === savedQuality) {
             pill.classList.add('active');
@@ -9786,14 +9843,18 @@ function setupSocialAndDisplayEventListeners() {
 }
 
 // --- AAA In-Game HUD, Visual Juice & Ambient Background Systems ---
-let currentGraphicsPreset = localStorage.getItem('battle_arena_graphics_preset') || 'high';
+// currentGraphicsPreset is initialized at top of engine as 'performance'
 let currentWeaponHeat = 0;
 
+let _lastOverheatPct = -1;
 function updateOverheatGauge() {
+    const pct = Math.min(100, Math.round(currentWeaponHeat));
+    if (pct === _lastOverheatPct) return;
+    _lastOverheatPct = pct;
     const fill = document.getElementById('hudOverheatFill');
     if (fill) {
-        fill.style.width = `${Math.min(100, Math.round(currentWeaponHeat))}%`;
-        if (currentWeaponHeat > 70) fill.classList.add('hot');
+        fill.style.width = `${pct}%`;
+        if (pct > 70) fill.classList.add('hot');
         else fill.classList.remove('hot');
     }
 }
@@ -9851,7 +9912,7 @@ function initAmbientBackground() {
     resizeAmbient();
 
     ambientStars = [];
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 25; i++) {
         ambientStars.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
@@ -9864,9 +9925,13 @@ function initAmbientBackground() {
 
     let lastAmbientTime = performance.now();
     function animateAmbient(currentTime) {
+        if (!cachedViewCombatForHeroes) cachedViewCombatForHeroes = document.getElementById('viewCombat');
+        if (cachedViewCombatForHeroes && cachedViewCombatForHeroes.style.display !== 'none') {
+            // In combat mode: sleep ambient background loop to eliminate background CPU/GPU overhead
+            setTimeout(() => requestAnimationFrame(animateAmbient), 600);
+            return;
+        }
         requestAnimationFrame(animateAmbient);
-        const viewCombat = document.getElementById('viewCombat');
-        if (viewCombat && viewCombat.style.display !== 'none') return;
 
         const dt = (currentTime - lastAmbientTime) / 1000;
         lastAmbientTime = currentTime;

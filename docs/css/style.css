@@ -264,12 +264,18 @@ html, body {
     box-shadow: var(--cyan-glow);
 }
 
-/* Ambient Background FX */
+/* Ambient Background FX — Lightweight & Auto-Disabled in Combat */
 .ambient-fx-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    contain: strict;
+}
+
+body.in-combat-mode .ambient-fx-layer,
+body.in-combat-mode .ambient-bg-canvas {
+    display: none !important;
 }
 
 .ambient-vignette {
@@ -288,16 +294,7 @@ html, body {
 }
 
 .ambient-scanlines {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.15) 1px,
-        transparent 1px,
-        transparent 2px
-    );
-    opacity: 0.4;
+    display: none; /* Disabled for ultra-smooth 60 FPS rendering without composite overhead */
 }
 
 
@@ -2891,6 +2888,9 @@ html, body {
     display: block;
     background: #080B12;
     cursor: crosshair;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 #gameCanvas.tactical-active,
