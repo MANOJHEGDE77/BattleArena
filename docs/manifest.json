@@ -1,13 +1,15 @@
 {
   "name": "Cyber Battle Arena",
   "short_name": "CyberArena",
-  "description": "AAA Tactical Multiplayer Combat 2D Shooter with Authoritative Engine",
+  "description": "AAA Tactical Multiplayer Combat 2D Shooter with Authoritative Engine, 60 FPS Arena Ballistics, and Instant Dual-Stick Action.",
+  "id": "com.cyberbattlearena.twa",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
     "standalone",
+    "fullscreen",
     "minimal-ui"
   ],
   "orientation": "landscape",
@@ -17,7 +19,8 @@
   "dir": "ltr",
   "categories": [
     "games",
-    "action"
+    "action",
+    "arcade"
   ],
   "prefer_related_applications": false,
   "icons": [
@@ -44,6 +47,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/snap_play.png",
+      "sizes": "1422x804",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Instant tactical matchmaking & game modes"
+    },
+    {
+      "src": "assets/snap_combat.png",
+      "sizes": "1422x804",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "High-octane 60 FPS arena shooter ballistics"
+    },
+    {
+      "src": "assets/snap_operators.png",
+      "sizes": "1422x804",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Four specialized tactical pilot classes"
+    },
+    {
+      "src": "assets/snap_career.png",
+      "sizes": "1422x804",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Persistent combat career telemetry & accolades"
     }
   ],
   "shortcuts": [

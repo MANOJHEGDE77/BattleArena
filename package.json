@@ -7,7 +7,9 @@
     "start": "node scripts/serve.js",
     "app": "node scripts/launch_desktop_app.js",
     "desktop": "node scripts/launch_desktop_app.js",
-    "test": "node verify_gameplay_and_emulator.js && node test_vercel_and_social_readiness.js && node scripts/play_full_game_test.js"
+    "playstore": "node scripts/build_playstore_package.js",
+    "test:playstore": "node test_playstore_readiness.js",
+    "test": "node verify_gameplay_and_emulator.js && node test_vercel_and_social_readiness.js && node test_desktop_app_readiness.js && node test_playstore_readiness.js && node scripts/play_full_game_test.js"
   },
   "keywords": [
     "game",

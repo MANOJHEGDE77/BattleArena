@@ -1,0 +1,7 @@
+<resources>
+    <color name="primary">#16C8F2</color>
+    <color name="primary_dark">#080B12</color>
+    <color name="accent">#00E6A0</color>
+    <color name="background">#080B12</color>
+    <color name="navigation_bar">#080B12</color>
+</resources>

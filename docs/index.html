@@ -42,21 +42,22 @@
     <!-- Ambient 60 FPS Parallax Background Canvas -->
     <canvas id="ambientBackgroundCanvas" class="ambient-bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- Mobile Screen Fallback Gate -->
+    <!-- Mobile Screen Orientation & Cross-Device Helper Gate -->
     <div class="mobile-fallback-gate" id="mobileBlockerBanner" style="display: none;">
         <div class="mobile-fallback-card">
-            <div class="mobile-fallback-icon">
-                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16C8F2" stroke-width="1.8">
-                    <rect x="2" y="3" width="20" height="14" rx="2"/>
-                    <line x1="8" y1="21" x2="16" y2="21"/>
-                    <line x1="12" y1="17" x2="12" y2="21"/>
+            <div class="mobile-fallback-icon rotate-animation" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16C8F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="3" class="phone-frame"/>
+                    <path d="M12 18h.01"/>
+                    <path d="M21 9l2-2m0 0l-2-2m2 2H18" stroke="#10b981" stroke-width="2"/>
+                    <path d="M3 15l-2 2m0 0l2 2m-2-2h5" stroke="#10b981" stroke-width="2"/>
                 </svg>
             </div>
-            <div class="mobile-fallback-badge">TACTICAL SYSTEM SPEC</div>
-            <h2 class="mobile-fallback-title">DESKTOP TERMINAL REQUIRED</h2>
-            <p class="mobile-fallback-desc">Cyber Battle Arena features high-speed 60 FPS competitive WASD + mouse ballistics and requires a desktop display with keyboard & mouse.</p>
-            <div class="mobile-fallback-meta">Recommended: 1366×768 or higher • Chrome / Firefox / Edge</div>
-            <button class="mobile-override-btn" id="mobileBypassBtn" type="button">CONTINUE ANYWAY (PREVIEW ONLY)</button>
+            <div class="mobile-fallback-badge">TACTICAL SYSTEM READY</div>
+            <h2 class="mobile-fallback-title">ROTATE DEVICE TO LANDSCAPE</h2>
+            <p class="mobile-fallback-desc">Cyber Battle Arena features high-speed 60 FPS arena ballistics. Rotate your device sideways for the optimal tactical view and dual-stick touch controls.</p>
+            <div class="mobile-fallback-meta">Cross-Platform Ready: Android • iOS • Tablet • Desktop</div>
+            <button class="mobile-override-btn" id="mobileBypassBtn" type="button">CONTINUE IN PORTRAIT ANYWAY</button>
         </div>
     </div>
 
@@ -1847,26 +1848,39 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="settings-subhead" style="margin-top: 20px;">MOBILE &amp; TOUCH INPUT DIRECTIVES</div>
+                        <div class="settings-row">
+                            <div class="settings-row-label">
+                                <span class="settings-label-title">Dual-Stick Tactile Controls</span>
+                                <span class="settings-label-desc">Virtual analog movement joystick &amp; instant fire/ability buttons</span>
+                            </div>
+                            <div class="settings-pill-group" id="touchControlsToggleGroup">
+                                <button type="button" class="settings-pill-option active" data-touch-pref="auto" id="touchPrefAutoBtn">AUTO-DETECT</button>
+                                <button type="button" class="settings-pill-option" data-touch-pref="always" id="touchPrefAlwaysBtn">ALWAYS ON</button>
+                                <button type="button" class="settings-pill-option" data-touch-pref="off" id="touchPrefOffBtn">DISABLED</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- TAB 4: STANDALONE APP -->
                 <div class="settings-tab-pane" id="settingsApp" role="tabpanel" style="display: none;">
                     <div class="settings-card">
-                        <div class="settings-subhead">DESKTOP APPLICATION &amp; OFFLINE CLIENT</div>
+                        <div class="settings-subhead">CROSS-PLATFORM APP &amp; GOOGLE PLAY STORE</div>
                         <div class="app-mode-card">
                             <div class="app-mode-header">
                                 <div class="app-icon-badge">⚡</div>
                                 <div class="app-mode-meta">
-                                    <h4 class="app-mode-title">Dedicated Borderless Window Mode</h4>
-                                    <p class="app-mode-desc">Ultra-low latency Direct3D GPU acceleration, isolated cache sandbox, and full offline standalone simulation capability.</p>
+                                    <h4 class="app-mode-title">Full-Screen Native App Experience</h4>
+                                    <p class="app-mode-desc">GPU hardware rasterization, offline simulation capability, and full compatibility across Windows Desktop, Android &amp; Google Play Store.</p>
                                 </div>
                                 <button type="button" class="btn-action-pill" id="settingsInstallAppBtn">INSTALL APP</button>
                             </div>
                             <div class="app-mode-features-grid">
                                 <div class="app-feature-pill"><span>🚀</span> 60+ FPS Hardware Rasterization</div>
                                 <div class="app-feature-pill"><span>📴</span> Zero-Network Offline Play</div>
-                                <div class="app-feature-pill"><span>⌨️</span> Direct Keyboard Polling</div>
+                                <div class="app-feature-pill"><span>📱</span> Android &amp; Google Play Store Ready</div>
                                 <div class="app-feature-pill"><span>🎮</span> Zero Browser URL Bar Distraction</div>
                             </div>
                         </div>

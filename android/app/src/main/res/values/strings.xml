@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Cyber Battle Arena</string>
+    <string name="game_url">https://cyber-battle-arena.vercel.app/</string>
+    <string name="game_host">cyber-battle-arena.vercel.app</string>
+    <string name="asset_statements" translatable="false">
+        [{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://cyber-battle-arena.vercel.app\\\"}}]
+    </string>
+</resources>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cyberbattlearena.twa",
+      "sha256_cert_fingerprints": [
+        "14:6D:E9:7D:0F:52:AB:33:9A:87:6F:A9:7B:64:16:33:9A:87:6F:A9:7B:64:16:33:9A:87:6F:A9:7B:64:16:33"
+      ]
+    }
+  }
+]

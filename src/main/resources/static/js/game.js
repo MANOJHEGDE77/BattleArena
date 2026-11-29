@@ -7906,12 +7906,14 @@ function updateGameLayoutState() {
             if (el) el.style.display = 'none';
         });
         document.body.classList.add('in-combat-mode');
+        updateTouchControlsVisibility();
     } else {
         if (viewCombat) viewCombat.style.display = 'none';
         if (hudBar) hudBar.style.display = 'none';
         if (clientTopbar) clientTopbar.style.display = 'flex';
         if (clientFooter) clientFooter.style.display = 'flex';
         document.body.classList.remove('in-combat-mode');
+        updateTouchControlsVisibility();
 
         if (activeRoom) {
             if (activeRoomView) activeRoomView.style.display = 'flex';
@@ -9271,14 +9273,28 @@ function setupSettingsEventListeners() {
         });
     }
 
-    // Mobile Fallback Screen Bypass
+    // Mobile Orientation Helper Bypass & Auto-Rotation Handler
     const mobileBypassBtn = document.getElementById('mobileBypassBtn');
     if (mobileBypassBtn) {
         mobileBypassBtn.addEventListener('click', () => {
+            document.body.classList.add('portrait-dismissed');
             const banner = document.getElementById('mobileBlockerBanner');
             if (banner) banner.style.display = 'none';
         });
     }
+
+    // Auto-dismiss orientation banner on rotating to landscape
+    window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+            const isLandscape = window.innerWidth > window.innerHeight;
+            if (isLandscape) {
+                const banner = document.getElementById('mobileBlockerBanner');
+                if (banner) banner.style.display = 'none';
+            }
+            if (typeof updateCanvasScaling === 'function') updateCanvasScaling();
+            if (typeof updateTouchControlsVisibility === 'function') updateTouchControlsVisibility();
+        }, 120);
+    });
 }
 
 function openSettingsModal() {
@@ -9507,12 +9523,19 @@ function setupPvPEmulatorEventListeners() {
 
 // --- Mobile & Touch Screen Tactile Controller Engine ---
 let isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+let touchControlPreference = localStorage.getItem('cyber_arena_touch_pref') || 'auto'; // 'auto' | 'always' | 'off'
+
+function shouldShowTouchControls() {
+    if (touchControlPreference === 'always') return true;
+    if (touchControlPreference === 'off') return false;
+    return isTouchDevice;
+}
 
 function updateTouchControlsVisibility() {
     const touchOverlay = document.getElementById('touchControls');
     if (!touchOverlay) return;
     const inGame = (activeRoom && activeRoom.status === 'PLAYING') || (pvpEmulator && pvpEmulator.isActive);
-    if (isTouchDevice && inGame && player.alive && !isSpectator) {
+    if (shouldShowTouchControls() && inGame && player.alive && !isSpectator) {
         touchOverlay.style.display = 'flex';
     } else {
         touchOverlay.style.display = 'none';
@@ -9527,6 +9550,40 @@ function setupTouchControlsEventListeners() {
     const touchFireBtn = document.getElementById('touchFireBtn');
     const touchAbilityBtn = document.getElementById('touchAbilityBtn');
     const touchEmoteBtn = document.getElementById('touchEmoteBtn');
+
+    // Sync & bind touch control preference buttons in Settings
+    const touchPrefButtons = [
+        { id: 'touchPrefAutoBtn', val: 'auto' },
+        { id: 'touchPrefAlwaysBtn', val: 'always' },
+        { id: 'touchPrefOffBtn', val: 'off' }
+    ];
+
+    function syncTouchPrefUi() {
+        touchPrefButtons.forEach(btnInfo => {
+            const el = document.getElementById(btnInfo.id);
+            if (el) {
+                if (btnInfo.val === touchControlPreference) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    syncTouchPrefUi();
+
+    touchPrefButtons.forEach(btnInfo => {
+        const el = document.getElementById(btnInfo.id);
+        if (el) {
+            el.addEventListener('click', () => {
+                touchControlPreference = btnInfo.val;
+                localStorage.setItem('cyber_arena_touch_pref', touchControlPreference);
+                syncTouchPrefUi();
+                updateTouchControlsVisibility();
+            });
+        }
+    });
 
     if (!joystickZone || !joystickThumb) return;
 
