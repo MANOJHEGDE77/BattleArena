@@ -8011,3 +8011,336 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .match-standings-section {
     margin-bottom: 14px;
 }
+
+
+/* ==========================================================================
+   USER-FRIENDLY PILOT PROFILE & CALLSIGN STYLES (ZERO LOGIN FRICTION)
+   ========================================================================== */
+.player-profile-badge {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, rgba(14, 22, 42, 0.85) 0%, rgba(8, 12, 24, 0.95) 100%);
+    border: 1px solid rgba(22, 200, 242, 0.35);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
+}
+
+.player-profile-badge:hover {
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 16px rgba(22, 200, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.btn-edit-callsign-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: rgba(22, 200, 242, 0.12);
+    border: 1px solid rgba(22, 200, 242, 0.25);
+    border-radius: 6px;
+    color: var(--cyan-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-edit-callsign-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-edit-callsign-icon:hover {
+    background: var(--cyan-primary);
+    color: #060912;
+    box-shadow: 0 0 10px var(--cyan-primary);
+}
+
+/* Career Callsign Edit Row */
+.pilot-callsign-edit-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0;
+}
+
+.btn-career-callsign-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: rgba(22, 200, 242, 0.12);
+    border: 1px solid rgba(22, 200, 242, 0.3);
+    border-radius: 4px;
+    color: var(--cyan-primary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-career-callsign-edit:hover {
+    background: rgba(22, 200, 242, 0.25);
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 8px rgba(22, 200, 242, 0.3);
+}
+
+.career-management-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.btn-career-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 14px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 6px;
+    color: #f87171;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-career-reset svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-career-reset:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+/* Modal Profile Deck */
+.modal-profile-deck {
+    max-width: 540px;
+    width: 95vw;
+    background: linear-gradient(180deg, rgba(12, 18, 34, 0.98) 0%, rgba(6, 9, 18, 0.98) 100%);
+    border: 1px solid rgba(22, 200, 242, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(22, 200, 242, 0.15);
+    overflow: hidden;
+}
+
+.profile-modal-header {
+    padding: 18px 24px 14px 24px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-header-crest {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-crest-icon {
+    font-size: 1.6rem;
+    filter: drop-shadow(0 0 10px rgba(22, 200, 242, 0.6));
+}
+
+.profile-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.profile-modal-subtitle {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin: 2px 0 0 0;
+}
+
+.profile-modal-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.profile-edit-card {
+    padding: 16px 18px;
+    background: rgba(14, 20, 36, 0.6);
+    border: 1px solid rgba(22, 200, 242, 0.2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field-label-tactical {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--cyan-primary);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.callsign-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.callsign-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: rgba(6, 8, 16, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.callsign-input:focus {
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 12px rgba(22, 200, 242, 0.3);
+}
+
+.btn-random-callsign {
+    padding: 10px 14px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 6px;
+    color: #fbbf24;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-random-callsign:hover {
+    background: rgba(245, 158, 11, 0.25);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.field-hint-tactical {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+.btn-save-callsign {
+    width: 100%;
+    padding: 11px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.profile-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.profile-summary-cell {
+    background: rgba(8, 12, 24, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.summary-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.summary-val {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.summary-sub {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+.profile-danger-zone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+}
+
+.danger-zone-meta {
+    flex: 1;
+}
+
+.danger-title {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #f87171;
+    display: block;
+}
+
+.danger-desc {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    display: block;
+}
+
+.btn-danger-outline {
+    padding: 8px 12px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 6px;
+    color: #f87171;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-danger-outline:hover {
+    background: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}

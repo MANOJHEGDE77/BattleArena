@@ -5816,27 +5816,54 @@ function closeModal() {
 }
 
 function updateAuthState(user) {
-    if (user && user.username) {
-        authButtons.style.display = 'none';
-        userProfileBadge.style.display = 'flex';
-        if (openMatchHistoryBtn) openMatchHistoryBtn.style.display = 'inline-block';
-        usernameDisplay.textContent = user.username;
-        highScoreBadge.textContent = `BEST: ${user.highestScore || 0}`;
-        player.name = user.username;
-        hudPlayer.textContent = user.username;
-    } else {
-        userProfileBadge.style.display = 'none';
-        if (openMatchHistoryBtn) openMatchHistoryBtn.style.display = 'none';
-        authButtons.style.display = 'flex';
-        player.name = 'Guest';
-        hudPlayer.textContent = 'Guest';
+    const profile = (user && user.username) ? user : getLocalArcadeProfile();
+    currentUserProfile = profile;
+
+    if (authButtons) authButtons.style.display = 'none';
+    if (userProfileBadge) userProfileBadge.style.display = 'flex';
+    if (openMatchHistoryBtn) openMatchHistoryBtn.style.display = 'inline-block';
+
+    if (usernameDisplay) usernameDisplay.textContent = profile.username;
+    if (highScoreBadge) highScoreBadge.textContent = `BEST: ${profile.highestScore || 0}`;
+    const userLevelBadge = document.getElementById('userLevelBadge');
+    const userTitleBadge = document.getElementById('userTitleBadge');
+    if (userLevelBadge) userLevelBadge.textContent = `LVL ${profile.level || 1}`;
+    if (userTitleBadge) userTitleBadge.textContent = profile.equippedTitle || 'RECRUIT';
+
+    player.name = profile.username;
+    if (hudPlayer) hudPlayer.textContent = profile.username;
+
+    const authUsernameInput = document.getElementById('authUsername');
+    if (authUsernameInput) authUsernameInput.value = profile.username;
+
+    // Update modal telemetry summary
+    const modalLvl = document.getElementById('modalProfileLvl');
+    const modalXp = document.getElementById('modalProfileXp');
+    const modalKd = document.getElementById('modalProfileKd');
+    const modalWins = document.getElementById('modalProfileWins');
+    const modalHighScore = document.getElementById('modalProfileHighScore');
+    const modalTotalScore = document.getElementById('modalProfileTotalScore');
+
+    if (modalLvl) modalLvl.textContent = `LVL ${profile.level || 1}`;
+    if (modalXp) modalXp.textContent = `${(profile.xp || 0) % 1000} / 1000 XP`;
+    if (modalKd) modalKd.textContent = `${profile.kills || 0}K / ${profile.deaths || 0}D`;
+    if (modalWins) modalWins.textContent = `${profile.wins || 0} Victories`;
+    if (modalHighScore) modalHighScore.textContent = `${profile.highestScore || 0} PTS`;
+    if (modalTotalScore) modalTotalScore.textContent = `${profile.totalScore || 0} Total Pts`;
+
+    // Also update career view if currently mounted
+    if (typeof renderLocalCareerProfile === 'function') {
+        renderLocalCareerProfile();
     }
 }
 
 async function verifyExistingSession() {
+    const profile = getLocalArcadeProfile();
+    currentUserProfile = profile;
+    updateAuthState(profile);
+
     const token = localStorage.getItem(JWT_STORAGE_KEY);
     if (!token) {
-        updateAuthState(null);
         return;
     }
 
@@ -5848,16 +5875,15 @@ async function verifyExistingSession() {
         });
 
         if (response.ok) {
-            const profile = await response.json();
-            updateAuthState(profile);
-        } else {
-            // Token invalid or expired
-            localStorage.removeItem(JWT_STORAGE_KEY);
-            updateAuthState(null);
+            const data = await response.json();
+            if (data && data.username) {
+                currentUserProfile = Object.assign(profile, data);
+                saveLocalArcadeProfile(currentUserProfile);
+                updateAuthState(currentUserProfile);
+            }
         }
     } catch {
-        // Network error during validation
-        updateAuthState(null);
+        // Keep running local profile seamlessly
     }
 }
 
@@ -9965,3 +9991,93 @@ if (typeof document !== 'undefined') {
     }
 }
 
+
+
+// =============================================================================
+// USER-FRIENDLY PILOT PROFILE & CALLSIGN MANAGEMENT (NO LOGIN FRICTION)
+// =============================================================================
+function setupUserFriendlyProfileHandlers() {
+    const userProfileBadgeEl = document.getElementById('userProfileBadge');
+    const openProfileModalBtn = document.getElementById('openProfileModalBtn');
+    const careerEditBtn = document.getElementById('careerEditCallsignBtn');
+    const saveCallsignBtn = document.getElementById('saveCallsignBtn');
+    const randomizeBtn = document.getElementById('randomizeCallsignBtn');
+    const resetCareerBtn = document.getElementById('resetCareerDataBtn');
+    const careerResetProfileBtn = document.getElementById('careerResetProfileBtn');
+    const authUsernameInput = document.getElementById('authUsername');
+
+    function openPilotProfileModal() {
+        const p = getLocalArcadeProfile();
+        if (authUsernameInput) authUsernameInput.value = p.username || 'Pilot';
+        updateAuthState(p);
+        openModal();
+    }
+
+    if (userProfileBadgeEl) {
+        userProfileBadgeEl.addEventListener('click', (e) => {
+            if (e.target.closest('#logoutBtn')) return;
+            openPilotProfileModal();
+        });
+    }
+    if (openProfileModalBtn) {
+        openProfileModalBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPilotProfileModal();
+        });
+    }
+    if (careerEditBtn) {
+        careerEditBtn.addEventListener('click', openPilotProfileModal);
+    }
+
+    // Save Callsign
+    if (saveCallsignBtn) {
+        saveCallsignBtn.addEventListener('click', () => {
+            const raw = authUsernameInput ? authUsernameInput.value.trim() : '';
+            if (!raw || raw.length < 2) {
+                showTacticalToast('Callsign Error', 'Callsign must be at least 2 characters.', '⚠️');
+                return;
+            }
+            const clean = raw.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 20);
+            const p = getLocalArcadeProfile();
+            p.username = clean;
+            saveLocalArcadeProfile(p);
+            updateAuthState(p);
+            closeModal();
+            showTacticalToast('Callsign Updated', `Active callsign set to: ${clean}`, '🪪');
+        });
+    }
+
+    // Randomize Callsign
+    if (randomizeBtn) {
+        randomizeBtn.addEventListener('click', () => {
+            const prefixes = ['Apex', 'Shadow', 'Viper', 'Nova', 'Pulse', 'Cyber', 'Titan', 'Ghost', 'Phantom', 'Zero', 'Echo', 'Neon'];
+            const suffixes = ['Striker', 'Hunter', 'Sniper', 'Warrior', 'Pilot', 'Blade', 'Vanguard', 'Knight', 'Reaper', 'Core'];
+            const randPrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const randSuffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+            const randNum = Math.floor(10 + Math.random() * 90);
+            const generated = `${randPrefix}_${randSuffix}${randNum}`;
+            if (authUsernameInput) authUsernameInput.value = generated;
+        });
+    }
+
+    // Reset Career Data & Start Fresh ("if the same player deletes")
+    function performCareerReset() {
+        const confirmed = window.confirm('⚠️ Reset Career Profile?\n\nThis will delete your lifetime kills, wins, XP progression, and match history so you can start fresh as a new pilot.\n\nAre you sure you want to proceed?');
+        if (!confirmed) return;
+
+        localStorage.removeItem('CYBER_ARENA_LOCAL_PROFILE');
+        localStorage.removeItem(JWT_STORAGE_KEY);
+
+        const newProfile = getLocalArcadeProfile();
+        updateAuthState(newProfile);
+        closeModal();
+        showTacticalToast('Career Reset', `Fresh pilot initialized: ${newProfile.username}`, '🗑️');
+    }
+
+    if (resetCareerBtn) {
+        resetCareerBtn.addEventListener('click', performCareerReset);
+    }
+    if (careerResetProfileBtn) {
+        careerResetProfileBtn.addEventListener('click', performCareerReset);
+    }
+}
