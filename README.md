@@ -18,13 +18,17 @@
 | 🕹️ **Local Playable Game** | [**http://localhost:8080**](http://localhost:8080) | **Full Production Multiplayer:** Real-time authoritative Spring Boot, WebSockets, dynamic procedural Web Audio synth, warrior classes, bot combatants, leaderboard & killcam. |
 | ⚡ **Static Web & PWA Client** | [**http://localhost:4321**](http://localhost:4321) | **Lightweight Client:** Dedicated static PWA server with instant offline PvP simulator engine. |
 | 💻 **Standalone Desktop App** | Double-click `Cyber Battle Arena.lnk` or `CyberArena.bat` | **Dedicated Window Mode:** 60+ FPS hardware acceleration, zero browser address bars, borderless cockpit experience. |
+| 🤖 **Google Android App** | [**GOOGLE_PLAY_STORE_GUIDE.md**](GOOGLE_PLAY_STORE_GUIDE.md) | **Google Play Store Ready:** Android Studio project (`android/`), minSdk 21, compileSdk 34, TWA + hardware WebView, Digital Asset Links. |
+| 🍏 **Apple iOS App (iPhone/iPad)** | [**MOBILE_APP_GUIDE.md**](MOBILE_APP_GUIDE.md) | **Apple App Store & PWA:** Native Xcode project (`ios/App/App.xcodeproj`), Metal GPU acceleration, notch safe-areas, 1-click Home Screen install. |
 | ▲ **Vercel Instant Deployment** | [**One-Click Vercel Deploy**](https://vercel.com/new/clone?repository-url=https://github.com/MANOJHEGDE77/BattleArena) | **Zero-Config Vercel Hosting:** Pre-configured with `vercel.json`. Runs complete client-side combat engine with smart bots, unlocks, career progression, and social sharing. |
 | 🌐 **GitHub Pages Web Demo** | [**https://manojhegde77.github.io/BattleArena/**](https://manojhegde77.github.io/BattleArena/) | **Instant Browser Play:** Zero download preview of the cockpit HUD, warrior class loadouts, audio synthesizer, and arena interface. |
 | 🩺 **Backend Health API** | [**http://localhost:8080/api/health**](http://localhost:8080/api/health) | Backend health diagnostic and real-time game status endpoint. |
 | 📁 **GitHub Repository** | [**https://github.com/MANOJHEGDE77/BattleArena**](https://github.com/MANOJHEGDE77/BattleArena) | Source repository, commit logs, issue tracker, and project documentation. |
 
-> 💡 **Quick Launch as an App:**
+> 💡 **Quick Launch Across All Devices:**
 > * **Desktop App Icon:** Double-click the **`Cyber Battle Arena`** icon on your Windows Desktop (or double-click `CyberArena.bat` in the project folder).
+> * **Google Android (Play Store / APK):** Open `android/` in Android Studio or run `npm run playstore` to build the `.aab` / `.apk`.
+> * **Apple iOS (iPhone & iPad):** Open `ios/App/App.xcodeproj` in Xcode on macOS, or tap **Share > Add to Home Screen** in Safari on any iPhone/iPad for instant full-screen app installation.
 > * **Terminal:** Run `npm run app` to launch in dedicated GPU-accelerated window mode.
 > * **PWA Install:** Open [**http://localhost:4321**](http://localhost:4321) in Chrome or Edge and click the topbar **`[⚡ APP]`** button to install as a native Windows Start Menu & Taskbar application.
 
