@@ -28,3 +28,12 @@ Desktop.ini
 
 # Log files
 *.log
+
+# Mobile build artifacts (Android & iOS)
+.gradle/
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/build/
+ios/App/DerivedData/
+

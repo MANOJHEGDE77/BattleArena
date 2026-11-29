@@ -1,0 +1,28 @@
+{
+  "appId": "com.cyberbattlearena.app",
+  "appName": "Cyber Battle Arena",
+  "webDir": "docs",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://cyber-battle-arena.vercel.app",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#080B12",
+      "showSpinner": false
+    }
+  }
+}
