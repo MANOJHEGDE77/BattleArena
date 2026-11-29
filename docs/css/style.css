@@ -8344,3 +8344,21 @@ input[type="range"]::-webkit-slider-thumb:hover {
     color: #ffffff;
     box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
 }
+
+
+/* ABSOLUTE SUPPRESSION OF LEGACY AUTH ELEMENTS */
+#authButtons,
+.auth-buttons-wrap,
+#quickGuestPlayBtn,
+#openAuthModalBtn,
+.auth-guest-divider {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -99999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}

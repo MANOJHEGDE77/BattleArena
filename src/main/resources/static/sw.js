@@ -3,7 +3,7 @@
  * Provides instant app booting, cache-first offline support for Solo Dojo & Emulator,
  * and seamless background asset synchronization.
  */
-const CACHE_NAME = 'cyber-arena-v2.0.1';
+const CACHE_NAME = 'cyber-arena-v3.0.0';
 const CORE_ASSETS = [
     './',
     './index.html',

@@ -32,7 +32,7 @@
     <meta name="apple-mobile-web-app-title" content="Cyber Arena">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
     <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3.0.0">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 90,28 90,72 50,92 10,72 10,28' fill='%23080c16' stroke='%2300f2fe' stroke-width='4'/%3E%3Cpolygon points='50,22 78,36 78,64 50,78 22,64 22,36' fill='none' stroke='%23f43f5e' stroke-width='2' stroke-dasharray='6 3'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2300f2fe'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@
 
             <!-- Right Telemetry & Actions -->
             <div class="topbar-actions">
-                                <!-- Install Desktop App Button -->
+                <!-- Install Desktop App Button -->
                 <button class="icon-action-btn btn-install-app" id="installAppBtn" type="button" title="Install Cyber Arena as Desktop App">
                     <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span class="install-app-tag">APP</span>
@@ -159,7 +159,7 @@
                     <span class="telemetry-ping" id="hudPing">-- ms</span>
                 </div>
 
-                <!-- Persistent Active Pilot Profile Dossier (Always Active, Zero Login Friction) -->
+                <!-- Persistent Active Pilot Profile Dossier (Always Active, 0-Friction) -->
                 <div class="player-profile-badge" id="userProfileBadge" role="button" tabindex="0" title="Click to Edit Callsign / Manage Pilot Profile">
                     <div class="profile-avatar">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -179,12 +179,7 @@
                     </button>
                     <button class="btn-logout-icon" id="logoutBtn" type="button" style="display: none;" title="Reset Session"></button>
                 </div>
-
-                <!-- Hidden fallback auth triggers for internal compatibility -->
-                <div class="auth-buttons-wrap" id="authButtons" style="display: none !important;">
-                    <button class="btn-ghost-action" id="quickGuestPlayBtn" type="button" style="display: none;"><span>GUEST ENTRY</span></button>
-                    <button class="btn-accent-action" id="openAuthModalBtn" type="button" style="display: none;">LOGIN</button>
-                </div></div>
+            </div>
         </header>
 
         <!-- 2. MAIN CLIENT VIEWPORT -->
@@ -2122,11 +2117,15 @@
     <div class="achievement-toast-container" id="achievementToastContainer"></div>
 
     <!-- Hidden compatibility elements ensuring no script crashes -->
+    <div id="authButtons" style="display: none !important; visibility: hidden !important; position: absolute; left: -9999px;">
+        <button id="quickGuestPlayBtn" type="button" style="display: none;"></button>
+        <button id="openAuthModalBtn" type="button" style="display: none;"></button>
+    </div>
     <div id="leaderboardModal" style="display: none;"><button id="closeLeaderboardModalBtn"></button></div>
     <div id="matchHistoryModal" style="display: none;"><button id="closeMatchHistoryModalBtn"></button></div>
     <button id="openLeaderboardBtn" style="display: none;"></button>
     <button id="openMatchHistoryBtn" style="display: none;"></button>
 
-    <script src="js/game.js"></script>
+    <script src="js/game.js?v=3.0.0"></script>
 </body>
 </html>

@@ -1,4 +1,14 @@
 
+// Immediate Stale Cache Eviction
+if (typeof window !== 'undefined' && 'caches' in window) {
+    caches.keys().then(keys => {
+        keys.forEach(k => {
+            if (k !== 'cyber-arena-v3.0.0') caches.delete(k);
+        });
+    });
+}
+
+
 function updateHomeIntelDock(profile) {
     if (!profile) return;
     try {
