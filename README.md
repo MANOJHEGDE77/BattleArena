@@ -16,12 +16,17 @@
 | Environment | Direct Access Link | Details |
 |---|---|---|
 | 🕹️ **Local Playable Game** | [**http://localhost:8080**](http://localhost:8080) | **Full Production Multiplayer:** Real-time authoritative Spring Boot, WebSockets, dynamic procedural Web Audio synth, warrior classes, bot combatants, leaderboard & killcam. |
+| ⚡ **Static Web & PWA Client** | [**http://localhost:4321**](http://localhost:4321) | **Lightweight Client:** Dedicated static PWA server with instant offline PvP simulator engine. |
+| 💻 **Standalone Desktop App** | Double-click `Cyber Battle Arena.lnk` or `CyberArena.bat` | **Dedicated Window Mode:** 60+ FPS hardware acceleration, zero browser address bars, borderless cockpit experience. |
 | ▲ **Vercel Instant Deployment** | [**One-Click Vercel Deploy**](https://vercel.com/new/clone?repository-url=https://github.com/MANOJHEGDE77/BattleArena) | **Zero-Config Vercel Hosting:** Pre-configured with `vercel.json`. Runs complete client-side combat engine with smart bots, unlocks, career progression, and social sharing. |
 | 🌐 **GitHub Pages Web Demo** | [**https://manojhegde77.github.io/BattleArena/**](https://manojhegde77.github.io/BattleArena/) | **Instant Browser Play:** Zero download preview of the cockpit HUD, warrior class loadouts, audio synthesizer, and arena interface. |
 | 🩺 **Backend Health API** | [**http://localhost:8080/api/health**](http://localhost:8080/api/health) | Backend health diagnostic and real-time game status endpoint. |
 | 📁 **GitHub Repository** | [**https://github.com/MANOJHEGDE77/BattleArena**](https://github.com/MANOJHEGDE77/BattleArena) | Source repository, commit logs, issue tracker, and project documentation. |
 
-> 💡 **Quick Launch:** To play locally right now, run `mvn spring-boot:run` in terminal and navigate to [**http://localhost:8080**](http://localhost:8080), or push to Vercel for instant public deployment!
+> 💡 **Quick Launch as an App:**
+> * **Desktop App Icon:** Double-click the **`Cyber Battle Arena`** icon on your Windows Desktop (or double-click `CyberArena.bat` in the project folder).
+> * **Terminal:** Run `npm run app` to launch in dedicated GPU-accelerated window mode.
+> * **PWA Install:** Open [**http://localhost:4321**](http://localhost:4321) in Chrome or Edge and click the topbar **`[⚡ APP]`** button to install as a native Windows Start Menu & Taskbar application.
 
 ---
 
