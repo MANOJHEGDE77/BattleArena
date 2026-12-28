@@ -54,13 +54,13 @@ class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
     }
 
     private func loadGameContent() {
-        // Attempt loading bundled local HTML first, or fallback to live CDN endpoint
+        // Load bundled offline-first game assets directly from App/public
         if let localHtmlPath = Bundle.main.path(forResource: "index", ofType: "html", inDirectory: "public") {
             let localUrl = URL(fileURLWithPath: localHtmlPath)
             webView.loadFileURL(localUrl, allowingReadAccessTo: localUrl.deletingLastPathComponent())
-        } else if let liveUrl = URL(string: primaryGameUrlString) {
-            let request = URLRequest(url: liveUrl, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 15.0)
-            webView.load(request)
+        } else {
+            let html = "<html><body style='background:#080B12;color:#16C8F2;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0'><h2>Run npm run sync:mobile to bundle game assets.</h2></body></html>"
+            webView.loadHTMLString(html, baseURL: nil)
         }
     }
 

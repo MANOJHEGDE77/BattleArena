@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>CYBER BATTLE ARENA | Tactical Multiplayer Combat</title>
-    <meta name="description" content="Cyber Battle Arena: High-octane real-time 2D arena shooter. Select your warrior class, dominate bots and rivals, and climb the tactical ranks. Zero download, 60 FPS in browser.">
-    <meta name="keywords" content="cyberpunk, browser game, arena shooter, multiplayer, 2d game, html5 canvas, web audio, vercel game, indie dev">
+    <meta name="description"
+        content="Cyber Battle Arena: High-octane real-time 2D arena shooter. Select your warrior class, dominate bots and rivals, and climb the tactical ranks. Zero download, 60 FPS in browser.">
+    <meta name="keywords"
+        content="cyberpunk, browser game, arena shooter, multiplayer, 2d game, html5 canvas, web audio, vercel game, indie dev">
     <meta name="theme-color" content="#080B12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +18,8 @@
     <!-- Open Graph / Facebook / Discord / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="CYBER BATTLE ARENA | Tactical 2D Multiplayer Combat">
-    <meta property="og:description" content="High-octane browser arena combat. 4 warrior classes, tactical abilities, autonomous AI bots, and dynamic procedural cyber audio. Play free now!">
+    <meta property="og:description"
+        content="High-octane browser arena combat. 4 warrior classes, tactical abilities, autonomous AI bots, and dynamic procedural cyber audio. Play free now!">
     <meta property="og:image" content="assets/social-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -22,7 +27,8 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CYBER BATTLE ARENA | Tactical 2D Multiplayer Combat">
-    <meta name="twitter:description" content="High-octane browser arena combat. 4 warrior classes, tactical abilities, smart AI bots, and procedural cyber audio. Play free now!">
+    <meta name="twitter:description"
+        content="High-octane browser arena combat. 4 warrior classes, tactical abilities, smart AI bots, and procedural cyber audio. Play free now!">
     <meta name="twitter:image" content="assets/social-preview.png">
 
     <!-- Cross-Platform Native Mobile & PWA App Directives (iOS & Android) -->
@@ -36,11 +42,15 @@
     <link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png">
     <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg">
     <link rel="stylesheet" href="css/style.css?v=3.0.0">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 90,28 90,72 50,92 10,72 10,28' fill='%23080c16' stroke='%2300f2fe' stroke-width='4'/%3E%3Cpolygon points='50,22 78,36 78,64 50,78 22,64 22,36' fill='none' stroke='%23f43f5e' stroke-width='2' stroke-dasharray='6 3'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2300f2fe'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 90,28 90,72 50,92 10,72 10,28' fill='%23080c16' stroke='%2300f2fe' stroke-width='4'/%3E%3Cpolygon points='50,22 78,36 78,64 50,78 22,64 22,36' fill='none' stroke='%23f43f5e' stroke-width='2' stroke-dasharray='6 3'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2300f2fe'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body class="client-root">
     <!-- Ambient 60 FPS Parallax Background Canvas -->
     <canvas id="ambientBackgroundCanvas" class="ambient-bg-canvas" aria-hidden="true"></canvas>
@@ -49,16 +59,18 @@
     <div class="mobile-fallback-gate" id="mobileBlockerBanner" style="display: none;">
         <div class="mobile-fallback-card">
             <div class="mobile-fallback-icon rotate-animation" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16C8F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="2" width="14" height="20" rx="3" class="phone-frame"/>
-                    <path d="M12 18h.01"/>
-                    <path d="M21 9l2-2m0 0l-2-2m2 2H18" stroke="#10b981" stroke-width="2"/>
-                    <path d="M3 15l-2 2m0 0l2 2m-2-2h5" stroke="#10b981" stroke-width="2"/>
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16C8F2" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="3" class="phone-frame" />
+                    <path d="M12 18h.01" />
+                    <path d="M21 9l2-2m0 0l-2-2m2 2H18" stroke="#10b981" stroke-width="2" />
+                    <path d="M3 15l-2 2m0 0l2 2m-2-2h5" stroke="#10b981" stroke-width="2" />
                 </svg>
             </div>
             <div class="mobile-fallback-badge">TACTICAL SYSTEM READY</div>
             <h2 class="mobile-fallback-title">ROTATE DEVICE TO LANDSCAPE</h2>
-            <p class="mobile-fallback-desc">Cyber Battle Arena features high-speed 60 FPS arena ballistics. Rotate your device sideways for the optimal tactical view and dual-stick touch controls.</p>
+            <p class="mobile-fallback-desc">Cyber Battle Arena features high-speed 60 FPS arena ballistics. Rotate your
+                device sideways for the optimal tactical view and dual-stick touch controls.</p>
             <div class="mobile-fallback-meta">Cross-Platform Ready: Android • iOS • Tablet • Desktop</div>
             <button class="mobile-override-btn" id="mobileBypassBtn" type="button">CONTINUE IN PORTRAIT ANYWAY</button>
         </div>
@@ -80,9 +92,11 @@
             <div class="topbar-brand" id="topbarBrandBtn" role="button" tabindex="0" title="CYBER ARENA Home">
                 <div class="brand-insignia">
                     <svg viewBox="0 0 32 32" fill="none" class="insignia-svg">
-                        <polygon points="16,2 30,9 30,23 16,30 2,23 2,9" stroke="#00f2fe" stroke-width="2" fill="rgba(0, 242, 254, 0.08)"/>
-                        <polygon points="16,8 24,12 24,20 16,24 8,20 8,12" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
-                        <circle cx="16" cy="16" r="3.5" fill="#00f2fe"/>
+                        <polygon points="16,2 30,9 30,23 16,30 2,23 2,9" stroke="#00f2fe" stroke-width="2"
+                            fill="rgba(0, 242, 254, 0.08)" />
+                        <polygon points="16,8 24,12 24,20 16,24 8,20 8,12" stroke="#f43f5e" stroke-width="1.5"
+                            fill="none" />
+                        <circle cx="16" cy="16" r="3.5" fill="#00f2fe" />
                     </svg>
                 </div>
                 <div class="brand-text">
@@ -94,27 +108,53 @@
             <!-- Main Navigation Tabs -->
             <nav class="topbar-nav" id="topbarNav" aria-label="Main Navigation">
                 <button class="nav-tab active" data-view="play" id="navTabPlay" type="button">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
                     <span>PLAY</span>
                 </button>
                 <button class="nav-tab" data-view="operators" id="navTabOperators" type="button">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
                     <span>OPERATORS</span>
                 </button>
                 <button class="nav-tab" data-view="career" id="navTabCareer" type="button">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
                     <span>CAREER</span>
                 </button>
                 <button class="nav-tab" data-view="leaderboard" id="navTabLeaderboard" type="button">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"/><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                        <path d="M4 22h16" />
+                        <path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34" />
+                        <path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34" />
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
+                    </svg>
                     <span>RANKS</span>
                 </button>
                 <button class="nav-tab" data-view="arenas" id="navTabArenas" type="button">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
                     <span>ARENAS</span>
                 </button>
-                <button class="nav-tab nav-tab-emulator" data-view="emulator" id="navTabEmulator" type="button" title="Launch instant PvP bot battle emulation">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <button class="nav-tab nav-tab-emulator" data-view="emulator" id="navTabEmulator" type="button"
+                    title="Launch instant PvP bot battle emulation">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
                     <span>PVP EMULATOR</span>
                     <span class="badge-pulsing-tag">60 FPS</span>
                 </button>
@@ -123,36 +163,64 @@
             <!-- Right Telemetry & Actions -->
             <div class="topbar-actions">
                 <!-- Install Desktop App Button -->
-                <button class="icon-action-btn btn-install-app" id="installAppBtn" type="button" title="Install Cyber Arena as Desktop App">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <button class="icon-action-btn btn-install-app" id="installAppBtn" type="button"
+                    title="Install Cyber Arena as Desktop App">
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
                     <span class="install-app-tag">APP</span>
                 </button>
 
                 <!-- Sound Toggle -->
                 <button class="icon-action-btn" id="soundToggleBtn" type="button" title="Audio Synthesizer [M]">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    <span class="audio-bars-indicator active" id="audioBarsIndicator"><span></span><span></span><span></span></span>
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    </svg>
+                    <span class="audio-bars-indicator active"
+                        id="audioBarsIndicator"><span></span><span></span><span></span></span>
                     <span id="soundToggleText" style="display: none;">Sound: ON</span>
                 </button>
 
                 <!-- Tactical Intel / Guide [H] -->
                 <button class="icon-action-btn" id="openIntelBtn" type="button" title="Intel & Keybinds [H]">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
                 </button>
 
                 <!-- Settings [Esc] -->
                 <button class="icon-action-btn" id="openSettingsBtn" type="button" title="Audio & Systems Settings">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
                 </button>
 
                 <!-- Fullscreen Toggle [F11] -->
-                <button class="icon-action-btn" id="fullscreenToggleBtn" type="button" title="Toggle Fullscreen Mode [F11]">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                <button class="icon-action-btn" id="fullscreenToggleBtn" type="button"
+                    title="Toggle Fullscreen Mode [F11]">
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                    </svg>
                 </button>
 
                 <!-- Share Game -->
-                <button class="icon-action-btn" id="topbarShareBtn" type="button" title="Share Cyber Arena to Social Media">
-                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <button class="icon-action-btn" id="topbarShareBtn" type="button"
+                    title="Share Cyber Arena to Social Media">
+                    <svg class="action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                    </svg>
                 </button>
 
                 <!-- Network Telemetry -->
@@ -164,9 +232,13 @@
                 </div>
 
                 <!-- Persistent Active Pilot Profile Dossier (Always Active, 0-Friction) -->
-                <div class="player-profile-badge" id="userProfileBadge" role="button" tabindex="0" title="Click to Edit Callsign / Manage Pilot Profile">
+                <div class="player-profile-badge" id="userProfileBadge" role="button" tabindex="0"
+                    title="Click to Edit Callsign / Manage Pilot Profile">
                     <div class="profile-avatar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
                     </div>
                     <div class="profile-info">
                         <div class="profile-name-row">
@@ -178,10 +250,15 @@
                             <span class="profile-stat" id="highScoreBadge">BEST: 0</span>
                         </div>
                     </div>
-                    <button class="btn-edit-callsign-icon" id="openProfileModalBtn" type="button" title="Edit Callsign / Manage Pilot Profile">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <button class="btn-edit-callsign-icon" id="openProfileModalBtn" type="button"
+                        title="Edit Callsign / Manage Pilot Profile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
                     </button>
-                    <button class="btn-logout-icon" id="logoutBtn" type="button" style="display: none;" title="Reset Session"></button>
+                    <button class="btn-logout-icon" id="logoutBtn" type="button" style="display: none;"
+                        title="Reset Session"></button>
                 </div>
             </div>
         </header>
@@ -206,20 +283,30 @@
                             <span class="title-main">CYBER ARENA</span>
                         </h1>
                         <p class="hero-summary">
-                            Real-time server-authoritative 2D combat. Select your warrior class, adapt to environmental hazards, outmaneuver rivals, and dominate the leaderboard.
+                            Real-time server-authoritative 2D combat. Select your warrior class, adapt to environmental
+                            hazards, outmaneuver rivals, and dominate the leaderboard.
                         </p>
 
                         <!-- Active Operator Quick Card -->
                         <div class="hero-operator-pill" id="heroOperatorQuickCard">
                             <div class="operator-pill-avatar" id="heroOperatorAvatar">
-                                <svg viewBox="0 0 32 32" class="avatar-svg"><polygon points="16,4 28,12 28,24 16,30 4,24 4,12" stroke="#10b981" stroke-width="2" fill="rgba(16, 185, 129, 0.15)"/><circle cx="16" cy="17" r="5" fill="#10b981"/></svg>
+                                <svg viewBox="0 0 32 32" class="avatar-svg">
+                                    <polygon points="16,4 28,12 28,24 16,30 4,24 4,12" stroke="#10b981" stroke-width="2"
+                                        fill="rgba(16, 185, 129, 0.15)" />
+                                    <circle cx="16" cy="17" r="5" fill="#10b981" />
+                                </svg>
                             </div>
                             <div class="operator-pill-meta">
                                 <div class="pill-label">DEPLOYED OPERATOR</div>
                                 <div class="pill-name" id="currentSelectedClassBadge">ASSAULT (Pulse Blaster)</div>
                             </div>
-                            <button class="pill-change-btn" id="heroChangeOperatorBtn" type="button" title="Modify operator class and loadout">
-                                <svg class="pill-edit-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            <button class="pill-change-btn" id="heroChangeOperatorBtn" type="button"
+                                title="Modify operator class and loadout">
+                                <svg class="pill-edit-icon" viewBox="0 0 24 24" width="13" height="13" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
                                 <span>Modify</span>
                             </button>
                         </div>
@@ -230,19 +317,31 @@
                                 <button class="btn-primary-launch" id="giantPlayNowBtn" type="button">
                                     <div class="btn-launch-content">
                                         <div class="btn-launch-icon">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2.2">
+                                                <polygon points="5 3 19 12 5 21 5 3" />
+                                            </svg>
                                         </div>
                                         <div class="btn-launch-text">
                                             <span class="launch-label" id="giantPlayLabel">Deploy Into Battle</span>
-                                            <span class="launch-desc" id="giantPlaySub">Quick Match FFA • 4 Pilots</span>
+                                            <span class="launch-desc" id="giantPlaySub">Quick Match FFA • 4
+                                                Pilots</span>
                                         </div>
                                         <div class="btn-launch-arrow">→</div>
                                     </div>
                                 </button>
-                                <button class="btn-emulator-launch" id="heroOpenEmulatorBtn" type="button" title="Launch zero-latency tactical PvP simulation">
+                                <button class="btn-emulator-launch" id="heroOpenEmulatorBtn" type="button"
+                                    title="Launch zero-latency tactical PvP simulation">
                                     <div class="emulator-btn-content">
                                         <div class="emulator-btn-icon">
-                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
+                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="11" width="18" height="10" rx="2" />
+                                                <circle cx="12" cy="5" r="2" />
+                                                <path d="M12 7v4" />
+                                                <line x1="8" y1="16" x2="8.01" y2="16" />
+                                                <line x1="16" y1="16" x2="16.01" y2="16" />
+                                            </svg>
                                         </div>
                                         <div class="emulator-btn-text">
                                             <span class="emulator-title">AI PRACTICE</span>
@@ -251,8 +350,10 @@
                                     </div>
                                 </button>
                             </div>
-                            <div class="launch-sub-status" id="matchmakingStatusText">Ready for tactical deployment. Select a mode, join online arena, or launch PvP Emulator.</div>
-                            <button class="btn-cancel-search" id="cancelMatchmakingBtn" type="button" style="display: none;">✕ Cancel Deployment</button>
+                            <div class="launch-sub-status" id="matchmakingStatusText">Ready for tactical deployment.
+                                Select a mode, join online arena, or launch PvP Emulator.</div>
+                            <button class="btn-cancel-search" id="cancelMatchmakingBtn" type="button"
+                                style="display: none;">✕ Cancel Deployment</button>
                         </div>
                     </div>
 
@@ -260,7 +361,7 @@
                     <div class="hero-stage-visual" id="heroStageVisual">
                         <div class="stage-backdrop-ring"></div>
                         <canvas class="hero-showcase-canvas" id="heroShowcaseCanvas" width="580" height="460"></canvas>
-                        
+
                         <!-- Floating Holographic Class Spec Overlay -->
                         <div class="hero-spec-card" id="heroSpecCard">
                             <div class="spec-card-header">
@@ -270,19 +371,27 @@
                             <div class="spec-stat-bars">
                                 <div class="spec-bar-row">
                                     <span class="spec-bar-label">DMG</span>
-                                    <div class="spec-bar-track"><div class="spec-bar-fill" id="heroSpecDmg" style="width: 50%;"></div></div>
+                                    <div class="spec-bar-track">
+                                        <div class="spec-bar-fill" id="heroSpecDmg" style="width: 50%;"></div>
+                                    </div>
                                 </div>
                                 <div class="spec-bar-row">
                                     <span class="spec-bar-label">SPD</span>
-                                    <div class="spec-bar-track"><div class="spec-bar-fill" id="heroSpecSpd" style="width: 75%;"></div></div>
+                                    <div class="spec-bar-track">
+                                        <div class="spec-bar-fill" id="heroSpecSpd" style="width: 75%;"></div>
+                                    </div>
                                 </div>
                                 <div class="spec-bar-row">
                                     <span class="spec-bar-label">HLTH</span>
-                                    <div class="spec-bar-track"><div class="spec-bar-fill" id="heroSpecHp" style="width: 66%;"></div></div>
+                                    <div class="spec-bar-track">
+                                        <div class="spec-bar-fill" id="heroSpecHp" style="width: 66%;"></div>
+                                    </div>
                                 </div>
                                 <div class="spec-bar-row">
                                     <span class="spec-bar-label">ROF</span>
-                                    <div class="spec-bar-track"><div class="spec-bar-fill" id="heroSpecRof" style="width: 80%;"></div></div>
+                                    <div class="spec-bar-track">
+                                        <div class="spec-bar-fill" id="heroSpecRof" style="width: 80%;"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -311,13 +420,20 @@
                             <div class="mode-card-edge"></div>
                             <div class="mode-card-header">
                                 <div class="mode-icon-box">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="m4.93 4.93 4.24 4.24" />
+                                        <path d="m14.83 9.17 4.24-4.24" />
+                                        <path d="m14.83 14.83 4.24 4.24" />
+                                        <path d="m9.17 14.83-4.24 4.24" />
+                                    </svg>
                                 </div>
                                 <span class="mode-tag tag-ffa">POPULAR</span>
                             </div>
                             <div class="mode-card-body">
                                 <h3 class="mode-name">Quick Match FFA</h3>
-                                <p class="mode-description">4-Pilot Free-For-All deathmatch. Eliminate opponents and collect power cores to reach 100 PTS.</p>
+                                <p class="mode-description">4-Pilot Free-For-All deathmatch. Eliminate opponents and
+                                    collect power cores to reach 100 PTS.</p>
                                 <div class="mode-rule-row">
                                     <span class="rule-chip">100 PTS TARGET</span>
                                     <span class="rule-chip-sub">INSTANT RESPAWN</span>
@@ -334,13 +450,19 @@
                             <div class="mode-card-edge"></div>
                             <div class="mode-card-header">
                                 <div class="mode-icon-box">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" />
+                                        <line x1="13" y1="19" x2="19" y2="13" />
+                                        <line x1="16" y1="16" x2="20" y2="20" />
+                                        <line x1="19" y1="21" x2="21" y2="19" />
+                                    </svg>
                                 </div>
                                 <span class="mode-tag tag-duel">RANKED</span>
                             </div>
                             <div class="mode-card-body">
                                 <h3 class="mode-name">1v1 PvP Duel</h3>
-                                <p class="mode-description">Head-to-head tactical showdown. Pure mechanical skill, obstacle maneuvering, and aim to 3 kills.</p>
+                                <p class="mode-description">Head-to-head tactical showdown. Pure mechanical skill,
+                                    obstacle maneuvering, and aim to 3 kills.</p>
                                 <div class="mode-rule-row">
                                     <span class="rule-chip tag-red">FIRST TO 3 KILLS</span>
                                     <span class="rule-chip-sub">ELIMINATION</span>
@@ -357,13 +479,20 @@
                             <div class="mode-card-edge"></div>
                             <div class="mode-card-header">
                                 <div class="mode-icon-box">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="10" rx="2" />
+                                        <circle cx="12" cy="5" r="2" />
+                                        <path d="M12 7v4" />
+                                        <line x1="8" y1="16" x2="8.01" y2="16" />
+                                        <line x1="16" y1="16" x2="16.01" y2="16" />
+                                    </svg>
                                 </div>
                                 <span class="mode-tag tag-practice">SOLO DOJO</span>
                             </div>
                             <div class="mode-card-body">
                                 <h3 class="mode-name">AI Training Dojo</h3>
-                                <p class="mode-description">Solo simulated combat against autonomous tactical AI bots. Test ballistics, practice dodging, and warm up.</p>
+                                <p class="mode-description">Solo simulated combat against autonomous tactical AI bots.
+                                    Test ballistics, practice dodging, and warm up.</p>
                                 <div class="mode-difficulty-row" id="practiceDifficultyPills">
                                     <span class="diff-label">PROTOCOL:</span>
                                     <button type="button" class="diff-pill" data-diff="RECRUIT">REC</button>
@@ -382,13 +511,17 @@
                             <div class="mode-card-edge"></div>
                             <div class="mode-card-header">
                                 <div class="mode-icon-box">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                                        <line x1="4" y1="22" x2="4" y2="15" />
+                                    </svg>
                                 </div>
                                 <span class="mode-tag tag-custom">COMMUNITY</span>
                             </div>
                             <div class="mode-card-body">
                                 <h3 class="mode-name">Custom Arenas</h3>
-                                <p class="mode-description">Host private lobbies, customize player capacity and rules, or browse and join open community matches.</p>
+                                <p class="mode-description">Host private lobbies, customize player capacity and rules,
+                                    or browse and join open community matches.</p>
                                 <div class="mode-rule-row">
                                     <span class="rule-chip tag-purple">HOST & BROWSE</span>
                                     <span class="rule-chip-sub">3 COMBAT MAPS</span>
@@ -449,7 +582,8 @@
             <!-- ========================================================================= -->
             <!-- VIEW 2: OPERATORS VIEW (Full-Width Character & Loadout Hangar) -->
             <!-- ========================================================================= -->
-            <section class="view-panel view-operators" id="viewOperators" style="display: none;" aria-label="Operators Hangar">
+            <section class="view-panel view-operators" id="viewOperators" style="display: none;"
+                aria-label="Operators Hangar">
                 <div class="hangar-layout">
                     <!-- Left: Large Live Interactive Operator Showcase -->
                     <div class="hangar-showcase-panel">
@@ -475,13 +609,17 @@
                                 </div>
                                 <div class="hangar-ability-cd" id="hangarAbilityCd">10s CD</div>
                             </div>
-                            <p class="hangar-ability-desc" id="hangarAbilityDesc">+40% Movement Speed & 2x Rapid Fire Cadence for 4.5s</p>
-                            <div class="hangar-ability-keybind">ACTIVATION: <kbd>SPACE</kbd> or <kbd>RIGHT CLICK</kbd></div>
+                            <p class="hangar-ability-desc" id="hangarAbilityDesc">+40% Movement Speed & 2x Rapid Fire
+                                Cadence for 4.5s</p>
+                            <div class="hangar-ability-keybind">ACTIVATION: <kbd>SPACE</kbd> or <kbd>RIGHT CLICK</kbd>
+                            </div>
                         </div>
 
                         <div class="hangar-action-bar">
                             <button class="btn-equip-operator" id="equipOperatorBtn" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
                                 <span id="equipOperatorBtnText">EQUIP OPERATOR</span>
                             </button>
                             <span class="equip-status-note" id="equipStatusNote">Active in your combat loadout</span>
@@ -499,7 +637,9 @@
                                 <div class="class-card selected" data-class="ASSAULT" role="button" tabindex="0">
                                     <div class="class-card-accent" style="background: #10b981;"></div>
                                     <div class="class-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                        </svg>
                                     </div>
                                     <div class="class-card-body">
                                         <div class="class-card-name">ASSAULT</div>
@@ -513,7 +653,11 @@
                                 <div class="class-card" data-class="JUGGERNAUT" role="button" tabindex="0">
                                     <div class="class-card-accent" style="background: #f59e0b;"></div>
                                     <div class="class-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                                            <path d="M3 9h18" />
+                                            <path d="M9 21V9" />
+                                        </svg>
                                     </div>
                                     <div class="class-card-body">
                                         <div class="class-card-name">JUGGERNAUT</div>
@@ -527,7 +671,9 @@
                                 <div class="class-card" data-class="SCOUT" role="button" tabindex="0">
                                     <div class="class-card-accent" style="background: #a855f7;"></div>
                                     <div class="class-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                        </svg>
                                     </div>
                                     <div class="class-card-body">
                                         <div class="class-card-name">SCOUT</div>
@@ -541,7 +687,13 @@
                                 <div class="class-card" data-class="SNIPER" role="button" tabindex="0">
                                     <div class="class-card-accent" style="background: #06b6d4;"></div>
                                     <div class="class-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="22" y1="12" x2="18" y2="12" />
+                                            <line x1="6" y1="12" x2="2" y2="12" />
+                                            <line x1="12" y1="6" x2="12" y2="2" />
+                                            <line x1="12" y1="22" x2="12" y2="18" />
+                                        </svg>
                                     </div>
                                     <div class="class-card-body">
                                         <div class="class-card-name">SNIPER</div>
@@ -559,27 +711,42 @@
                             <div class="stat-meters-list">
                                 <div class="stat-row">
                                     <span class="stat-lbl">HULL HEALTH (HP)</span>
-                                    <div class="stat-meter-track"><div class="stat-meter-fill" id="operatorHpMeter" style="width: 66%; background: #10b981;"></div></div>
+                                    <div class="stat-meter-track">
+                                        <div class="stat-meter-fill" id="operatorHpMeter"
+                                            style="width: 66%; background: #10b981;"></div>
+                                    </div>
                                     <span class="stat-val-num" id="operatorHpVal">100 HP</span>
                                 </div>
                                 <div class="stat-row">
                                     <span class="stat-lbl">ENERGY SHIELD</span>
-                                    <div class="stat-meter-track"><div class="stat-meter-fill" id="operatorShieldMeter" style="width: 66%; background: #38bdf8;"></div></div>
+                                    <div class="stat-meter-track">
+                                        <div class="stat-meter-fill" id="operatorShieldMeter"
+                                            style="width: 66%; background: #38bdf8;"></div>
+                                    </div>
                                     <span class="stat-val-num" id="operatorShieldVal">50 SHD</span>
                                 </div>
                                 <div class="stat-row">
                                     <span class="stat-lbl">MOVEMENT SPEED</span>
-                                    <div class="stat-meter-track"><div class="stat-meter-fill" id="operatorSpeedMeter" style="width: 82%; background: #f59e0b;"></div></div>
+                                    <div class="stat-meter-track">
+                                        <div class="stat-meter-fill" id="operatorSpeedMeter"
+                                            style="width: 82%; background: #f59e0b;"></div>
+                                    </div>
                                     <span class="stat-val-num" id="operatorSpeedVal">240 px/s</span>
                                 </div>
                                 <div class="stat-row">
                                     <span class="stat-lbl">WEAPON DAMAGE</span>
-                                    <div class="stat-meter-track"><div class="stat-meter-fill" id="operatorDamageMeter" style="width: 44%; background: #f43f5e;"></div></div>
+                                    <div class="stat-meter-track">
+                                        <div class="stat-meter-fill" id="operatorDamageMeter"
+                                            style="width: 44%; background: #f43f5e;"></div>
+                                    </div>
                                     <span class="stat-val-num" id="operatorDamageVal">20 DMG</span>
                                 </div>
                                 <div class="stat-row">
                                     <span class="stat-lbl">PROJECTILE VELOCITY</span>
-                                    <div class="stat-meter-track"><div class="stat-meter-fill" id="operatorProjSpeedMeter" style="width: 63%; background: #a855f7;"></div></div>
+                                    <div class="stat-meter-track">
+                                        <div class="stat-meter-fill" id="operatorProjSpeedMeter"
+                                            style="width: 63%; background: #a855f7;"></div>
+                                    </div>
                                     <span class="stat-val-num" id="operatorProjSpeedVal">650 px/s</span>
                                 </div>
                             </div>
@@ -598,16 +765,19 @@
                         <div class="identity-badge-header">
                             <div class="pilot-avatar-crest">
                                 <svg viewBox="0 0 40 40" class="crest-svg">
-                                    <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" stroke="#16C8F2" stroke-width="2" fill="rgba(22, 200, 242, 0.12)"/>
-                                    <polygon points="20,8 32,15 32,25 20,32 8,25 8,15" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
-                                    <circle cx="20" cy="20" r="4" fill="#16C8F2"/>
+                                    <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" stroke="#16C8F2" stroke-width="2"
+                                        fill="rgba(22, 200, 242, 0.12)" />
+                                    <polygon points="20,8 32,15 32,25 20,32 8,25 8,15" stroke="#f43f5e"
+                                        stroke-width="1.5" fill="none" />
+                                    <circle cx="20" cy="20" r="4" fill="#16C8F2" />
                                 </svg>
                             </div>
                             <div class="pilot-identity-meta">
                                 <span class="identity-tag">AUTHORITATIVE COMBATANT</span>
                                 <div class="pilot-callsign-edit-row">
                                     <h3 class="pilot-callsign-display" id="profileStatUsername">Pilot</h3>
-                                    <button class="btn-career-callsign-edit" id="careerEditCallsignBtn" type="button" title="Change Pilot Callsign">✏️ EDIT</button>
+                                    <button class="btn-career-callsign-edit" id="careerEditCallsignBtn" type="button"
+                                        title="Change Pilot Callsign">✏️ EDIT</button>
                                 </div>
                                 <span class="pilot-title-badge" id="profileStatTitle">RECRUIT PILOT</span>
                             </div>
@@ -643,15 +813,23 @@
                         </div>
 
                         <!-- Instant Action Deploy Button -->
-                        <button class="btn-career-deploy" id="careerDeployBtn" type="button" onclick="switchView('play')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <button class="btn-career-deploy" id="careerDeployBtn" type="button"
+                            onclick="switchView('play')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
                             <span>DEPLOY COMBAT MATCH</span>
                         </button>
 
                         <!-- Pilot Profile Data Management -->
                         <div class="career-management-footer">
-                            <button class="btn-career-reset" id="careerResetProfileBtn" type="button" title="Delete career records and start fresh">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            <button class="btn-career-reset" id="careerResetProfileBtn" type="button"
+                                title="Delete career records and start fresh">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
                                 <span>RESET CAREER DATA</span>
                             </button>
                         </div>
@@ -665,9 +843,12 @@
                                 <h2>CAREER DOSSIER & FLIGHT RECORDS</h2>
                             </div>
                             <div class="career-tab-toggles">
-                                <button class="career-toggle active" id="tabMatchLogsBtn" type="button">Battle Records</button>
-                                <button class="career-toggle" id="tabAchievementsBtn" type="button">Milestones (<span id="unlockedAchievementsCount">0/6</span>)</button>
-                                <button class="career-toggle" id="tabCosmeticsBtn" type="button">Locker & Mastery</button>
+                                <button class="career-toggle active" id="tabMatchLogsBtn" type="button">Battle
+                                    Records</button>
+                                <button class="career-toggle" id="tabAchievementsBtn" type="button">Milestones (<span
+                                        id="unlockedAchievementsCount">0/6</span>)</button>
+                                <button class="career-toggle" id="tabCosmeticsBtn" type="button">Locker &
+                                    Mastery</button>
                             </div>
                         </div>
 
@@ -676,14 +857,19 @@
                             <div class="match-history-list" id="matchHistoryList">
                                 <div class="empty-state-card" id="emptyCareerCard">
                                     <div class="empty-state-icon">
-                                        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#16C8F2" stroke-width="1.8">
-                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#16C8F2"
+                                            stroke-width="1.8">
+                                            <polygon
+                                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                                         </svg>
                                     </div>
                                     <div class="empty-state-title">NO COMBAT OPERATIONS RECORDED</div>
-                                    <p class="empty-state-desc">Your flight telemetry and combat diagnostics initialize automatically when you enter battle. Deploy into quick matches, PvP duels, or bot simulations to record K/D ratios, match accolades, and career XP.</p>
+                                    <p class="empty-state-desc">Your flight telemetry and combat diagnostics initialize
+                                        automatically when you enter battle. Deploy into quick matches, PvP duels, or
+                                        bot simulations to record K/D ratios, match accolades, and career XP.</p>
                                     <div class="empty-state-actions">
-                                        <button class="btn-primary-action" type="button" onclick="switchView('play')" style="padding: 10px 22px;">
+                                        <button class="btn-primary-action" type="button" onclick="switchView('play')"
+                                            style="padding: 10px 22px;">
                                             <span>DEPLOY COMBAT ARENA</span>
                                         </button>
                                     </div>
@@ -700,105 +886,113 @@
 
                         <!-- Section C: Cosmetics Locker & Weapon Mastery -->
                         <div class="career-content-area" id="cosmeticsSection" style="display: none;">
-                        <div class="locker-layout-grid">
-                            <!-- Left: Cosmetic Locker Equipment -->
-                            <div class="locker-card">
-                                <div class="locker-card-header">
-                                    <span class="tactical-badge">CUSTOMIZATION</span>
-                                    <h3>COSMETIC LOCKER</h3>
-                                </div>
-                                <div class="form-group">
-                                    <label for="selectCosmeticTitle">Callsign Title</label>
-                                    <select id="selectCosmeticTitle" class="form-select">
-                                        <option value="RECRUIT">Recruit (Unlocked)</option>
-                                    </select>
-                                    <span class="field-hint">Unlocked by leveling up your combat account</span>
-                                </div>
-                                <div class="form-group">
-                                    <label for="selectCosmeticTrail">Ballistic Projectile Trail</label>
-                                    <select id="selectCosmeticTrail" class="form-select">
-                                        <option value="CYAN_PULSE">Cyan Pulse (Standard Tactical)</option>
-                                        <option value="EMERALD_SURGE">Emerald Surge (Level 3 Required)</option>
-                                        <option value="CRIMSON_NEON">Crimson Neon (Level 5 Required)</option>
-                                        <option value="GOLDEN_VALOR">Golden Valor (Level 8 Required)</option>
-                                    </select>
-                                    <div class="trail-preview-swatch" id="trailPreviewSwatch">
-                                        <span class="trail-swatch-core"></span>
-                                        <span class="trail-swatch-label" id="trailPreviewLabel">Cyan Pulse Stream</span>
+                            <div class="locker-layout-grid">
+                                <!-- Left: Cosmetic Locker Equipment -->
+                                <div class="locker-card">
+                                    <div class="locker-card-header">
+                                        <span class="tactical-badge">CUSTOMIZATION</span>
+                                        <h3>COSMETIC LOCKER</h3>
                                     </div>
-                                </div>
-                                <button type="button" class="btn-submit" id="saveCosmeticsBtn">EQUIP LOADOUT</button>
-                            </div>
-
-                            <!-- Right: Weapon & Operator Class Mastery -->
-                            <div class="locker-card">
-                                <div class="locker-card-header">
-                                    <span class="tactical-badge">OPERATOR PROFICIENCY</span>
-                                    <h3>CLASS WEAPON MASTERY</h3>
-                                </div>
-                                <div class="mastery-grid" id="classMasteryGrid">
-                                    <div class="mastery-cell" data-class="ASSAULT">
-                                        <div class="mastery-cell-top">
-                                            <span class="mastery-class-name">ASSAULT (Blaster)</span>
-                                            <span class="mastery-tier-badge" id="masteryAssaultTier">Tier 1</span>
-                                        </div>
-                                        <div class="mastery-bar-wrap">
-                                            <div class="mastery-bar-fill" id="masteryAssaultFill" style="width: 0%;"></div>
-                                        </div>
-                                        <span class="mastery-xp-lbl" id="masteryAssaultXp">0 / 500 XP</span>
+                                    <div class="form-group">
+                                        <label for="selectCosmeticTitle">Callsign Title</label>
+                                        <select id="selectCosmeticTitle" class="form-select">
+                                            <option value="RECRUIT">Recruit (Unlocked)</option>
+                                        </select>
+                                        <span class="field-hint">Unlocked by leveling up your combat account</span>
                                     </div>
-                                    <div class="mastery-cell" data-class="SNIPER">
-                                        <div class="mastery-cell-top">
-                                            <span class="mastery-class-name">SNIPER (Railgun)</span>
-                                            <span class="mastery-tier-badge" id="masterySniperTier">Tier 1</span>
+                                    <div class="form-group">
+                                        <label for="selectCosmeticTrail">Ballistic Projectile Trail</label>
+                                        <select id="selectCosmeticTrail" class="form-select">
+                                            <option value="CYAN_PULSE">Cyan Pulse (Standard Tactical)</option>
+                                            <option value="EMERALD_SURGE">Emerald Surge (Level 3 Required)</option>
+                                            <option value="CRIMSON_NEON">Crimson Neon (Level 5 Required)</option>
+                                            <option value="GOLDEN_VALOR">Golden Valor (Level 8 Required)</option>
+                                        </select>
+                                        <div class="trail-preview-swatch" id="trailPreviewSwatch">
+                                            <span class="trail-swatch-core"></span>
+                                            <span class="trail-swatch-label" id="trailPreviewLabel">Cyan Pulse
+                                                Stream</span>
                                         </div>
-                                        <div class="mastery-bar-wrap">
-                                            <div class="mastery-bar-fill" id="masterySniperFill" style="width: 0%;"></div>
-                                        </div>
-                                        <span class="mastery-xp-lbl" id="masterySniperXp">0 / 500 XP</span>
                                     </div>
-                                    <div class="mastery-cell" data-class="JUGGERNAUT">
-                                        <div class="mastery-cell-top">
-                                            <span class="mastery-class-name">JUGGERNAUT (Cannon)</span>
-                                            <span class="mastery-tier-badge" id="masteryJuggernautTier">Tier 1</span>
-                                        </div>
-                                        <div class="mastery-bar-wrap">
-                                            <div class="mastery-bar-fill" id="masteryJuggernautFill" style="width: 0%;"></div>
-                                        </div>
-                                        <span class="mastery-xp-lbl" id="masteryJuggernautXp">0 / 500 XP</span>
-                                    </div>
-                                    <div class="mastery-cell" data-class="SCOUT">
-                                        <div class="mastery-cell-top">
-                                            <span class="mastery-class-name">SCOUT (Scattergun)</span>
-                                            <span class="mastery-tier-badge" id="masteryScoutTier">Tier 1</span>
-                                        </div>
-                                        <div class="mastery-bar-wrap">
-                                            <div class="mastery-bar-fill" id="masteryScoutFill" style="width: 0%;"></div>
-                                        </div>
-                                        <span class="mastery-xp-lbl" id="masteryScoutXp">0 / 500 XP</span>
-                                    </div>
+                                    <button type="button" class="btn-submit" id="saveCosmeticsBtn">EQUIP
+                                        LOADOUT</button>
                                 </div>
 
-                                <!-- Daily Challenges Strip -->
-                                <div class="daily-challenges-wrap">
-                                    <div class="daily-header">
-                                        <span class="daily-title">TACTICAL DIRECTIVES (DAILY CHALLENGES)</span>
-                                        <span class="daily-reset-tag">ROTATES 00:00 UTC</span>
+                                <!-- Right: Weapon & Operator Class Mastery -->
+                                <div class="locker-card">
+                                    <div class="locker-card-header">
+                                        <span class="tactical-badge">OPERATOR PROFICIENCY</span>
+                                        <h3>CLASS WEAPON MASTERY</h3>
                                     </div>
-                                    <div class="daily-challenges-list" id="dailyChallengesList">
-                                        <!-- Rendered dynamically -->
+                                    <div class="mastery-grid" id="classMasteryGrid">
+                                        <div class="mastery-cell" data-class="ASSAULT">
+                                            <div class="mastery-cell-top">
+                                                <span class="mastery-class-name">ASSAULT (Blaster)</span>
+                                                <span class="mastery-tier-badge" id="masteryAssaultTier">Tier 1</span>
+                                            </div>
+                                            <div class="mastery-bar-wrap">
+                                                <div class="mastery-bar-fill" id="masteryAssaultFill"
+                                                    style="width: 0%;"></div>
+                                            </div>
+                                            <span class="mastery-xp-lbl" id="masteryAssaultXp">0 / 500 XP</span>
+                                        </div>
+                                        <div class="mastery-cell" data-class="SNIPER">
+                                            <div class="mastery-cell-top">
+                                                <span class="mastery-class-name">SNIPER (Railgun)</span>
+                                                <span class="mastery-tier-badge" id="masterySniperTier">Tier 1</span>
+                                            </div>
+                                            <div class="mastery-bar-wrap">
+                                                <div class="mastery-bar-fill" id="masterySniperFill" style="width: 0%;">
+                                                </div>
+                                            </div>
+                                            <span class="mastery-xp-lbl" id="masterySniperXp">0 / 500 XP</span>
+                                        </div>
+                                        <div class="mastery-cell" data-class="JUGGERNAUT">
+                                            <div class="mastery-cell-top">
+                                                <span class="mastery-class-name">JUGGERNAUT (Cannon)</span>
+                                                <span class="mastery-tier-badge" id="masteryJuggernautTier">Tier
+                                                    1</span>
+                                            </div>
+                                            <div class="mastery-bar-wrap">
+                                                <div class="mastery-bar-fill" id="masteryJuggernautFill"
+                                                    style="width: 0%;"></div>
+                                            </div>
+                                            <span class="mastery-xp-lbl" id="masteryJuggernautXp">0 / 500 XP</span>
+                                        </div>
+                                        <div class="mastery-cell" data-class="SCOUT">
+                                            <div class="mastery-cell-top">
+                                                <span class="mastery-class-name">SCOUT (Scattergun)</span>
+                                                <span class="mastery-tier-badge" id="masteryScoutTier">Tier 1</span>
+                                            </div>
+                                            <div class="mastery-bar-wrap">
+                                                <div class="mastery-bar-fill" id="masteryScoutFill" style="width: 0%;">
+                                                </div>
+                                            </div>
+                                            <span class="mastery-xp-lbl" id="masteryScoutXp">0 / 500 XP</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Daily Challenges Strip -->
+                                    <div class="daily-challenges-wrap">
+                                        <div class="daily-header">
+                                            <span class="daily-title">TACTICAL DIRECTIVES (DAILY CHALLENGES)</span>
+                                            <span class="daily-reset-tag">ROTATES 00:00 UTC</span>
+                                        </div>
+                                        <div class="daily-challenges-list" id="dailyChallengesList">
+                                            <!-- Rendered dynamically -->
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
             </section>
 
             <!-- ========================================================================= -->
             <!-- VIEW 4: LEADERBOARD VIEW -->
             <!-- ========================================================================= -->
-            <section class="view-panel view-leaderboard" id="viewLeaderboard" style="display: none;" aria-label="Global Ranks">
+            <section class="view-panel view-leaderboard" id="viewLeaderboard" style="display: none;"
+                aria-label="Global Ranks">
                 <div class="leaderboard-container">
                     <div class="leaderboard-view-header">
                         <div>
@@ -806,7 +1000,11 @@
                             <h2>HALL OF FAME</h2>
                         </div>
                         <button class="btn-refresh-ranks" id="refreshLeaderboardBtn" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6" />
+                                <path d="M1 20v-6h6" />
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                            </svg>
                             <span>REFRESH</span>
                         </button>
                     </div>
@@ -852,7 +1050,11 @@
                                 </tr>
                             </thead>
                             <tbody id="leaderboardTbody">
-                                <tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 32px;">Loading global rankings...</td></tr>
+                                <tr>
+                                    <td colspan="5"
+                                        style="text-align: center; color: var(--text-muted); padding: 32px;">Loading
+                                        global rankings...</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -921,11 +1123,19 @@
                         </div>
                         <div class="arenas-header-actions">
                             <button class="btn-primary-action" id="openCreateRoomBtn" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
                                 <span>HOST ARENA</span>
                             </button>
-                            <button class="btn-secondary-action" id="refreshRoomsBtn" type="button" title="Refresh room list">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            <button class="btn-secondary-action" id="refreshRoomsBtn" type="button"
+                                title="Refresh room list">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6" />
+                                    <path d="M1 20v-6h6" />
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                                </svg>
                                 <span>REFRESH</span>
                             </button>
                         </div>
@@ -933,8 +1143,13 @@
 
                     <div class="lobby-filter-bar" id="lobbyFilterBar">
                         <div class="search-input-wrap">
-                            <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                            <input type="text" id="roomSearchInput" placeholder="Search arena by name, ID, or host..." maxlength="30" autocomplete="off">
+                            <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="roomSearchInput" placeholder="Search arena by name, ID, or host..."
+                                maxlength="30" autocomplete="off">
                         </div>
                         <div class="mode-filter-pills" id="modeFilterPills">
                             <button class="filter-pill active" data-filter="ALL" type="button">All Arenas</button>
@@ -959,10 +1174,12 @@
                                     </div>
                                     <div class="map-card-body">
                                         <h4 class="map-title">Cyber Core</h4>
-                                        <p class="map-desc">Central fortified bunker with dual jump conduits, 4 tactical control beacons, and high cover density.</p>
+                                        <p class="map-desc">Central fortified bunker with dual jump conduits, 4 tactical
+                                            control beacons, and high cover density.</p>
                                         <div class="map-card-footer">
                                             <span class="map-hazard-tag">⚡ Jump Pads + Barrels</span>
-                                            <button type="button" class="btn-host-map" data-map="CYBER_CORE">HOST ARENA</button>
+                                            <button type="button" class="btn-host-map" data-map="CYBER_CORE">HOST
+                                                ARENA</button>
                                         </div>
                                     </div>
                                 </div>
@@ -973,10 +1190,12 @@
                                     </div>
                                     <div class="map-card-body">
                                         <h4 class="map-title">Neon Outpost</h4>
-                                        <p class="map-desc">High-speed tactical arena featuring dual horizontal battlements, 2 central power stations, and rapid slingshots.</p>
+                                        <p class="map-desc">High-speed tactical arena featuring dual horizontal
+                                            battlements, 2 central power stations, and rapid slingshots.</p>
                                         <div class="map-card-footer">
                                             <span class="map-hazard-tag">🔥 Slingshots + EMP</span>
-                                            <button type="button" class="btn-host-map" data-map="NEON_OUTPOST">HOST ARENA</button>
+                                            <button type="button" class="btn-host-map" data-map="NEON_OUTPOST">HOST
+                                                ARENA</button>
                                         </div>
                                     </div>
                                 </div>
@@ -987,10 +1206,12 @@
                                     </div>
                                     <div class="map-card-body">
                                         <h4 class="map-title">Orbital Station</h4>
-                                        <p class="map-desc">Low-gravity reactor complex with superheated geothermal vents, long sniper sightlines, and quad boost pads.</p>
+                                        <p class="map-desc">Low-gravity reactor complex with superheated geothermal
+                                            vents, long sniper sightlines, and quad boost pads.</p>
                                         <div class="map-card-footer">
                                             <span class="map-hazard-tag">🌀 Geothermal Vents</span>
-                                            <button type="button" class="btn-host-map" data-map="ORBITAL_STATION">HOST ARENA</button>
+                                            <button type="button" class="btn-host-map" data-map="ORBITAL_STATION">HOST
+                                                ARENA</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1007,14 +1228,21 @@
                 <div class="staging-bay-container">
                     <div class="active-room-header">
                         <div class="room-info">
-                            <button class="btn-staging-back" id="roomBackToLobbyBtn" type="button" title="Return to Main Menu">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            <button class="btn-staging-back" id="roomBackToLobbyBtn" type="button"
+                                title="Return to Main Menu">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="19" y1="12" x2="5" y2="12" />
+                                    <polyline points="12 19 5 12 12 5" />
+                                </svg>
                                 <span>EXIT BAY</span>
                             </button>
                             <div class="room-tag-row">
                                 <span class="room-tag" id="currentRoomId">ARENA-0000</span>
                                 <button class="btn-copy-code" id="copyRoomIdBtn" type="button" title="Copy Room ID">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
                                     <span>COPY ID</span>
                                 </button>
                             </div>
@@ -1039,8 +1267,10 @@
                     <div class="staging-loadout-bar" id="stagingLoadoutBar">
                         <span class="staging-loadout-label">QUICK CLASS SWITCH:</span>
                         <div class="staging-class-pills" id="stagingClassPills">
-                            <button class="staging-class-pill active" data-class="ASSAULT" type="button">🛡️ ASSAULT</button>
-                            <button class="staging-class-pill" data-class="JUGGERNAUT" type="button">🦾 JUGGERNAUT</button>
+                            <button class="staging-class-pill active" data-class="ASSAULT" type="button">🛡️
+                                ASSAULT</button>
+                            <button class="staging-class-pill" data-class="JUGGERNAUT" type="button">🦾
+                                JUGGERNAUT</button>
                             <button class="staging-class-pill" data-class="SCOUT" type="button">⚡ SCOUT</button>
                             <button class="staging-class-pill" data-class="SNIPER" type="button">🎯 SNIPER</button>
                         </div>
@@ -1049,17 +1279,29 @@
                     <!-- Bottom Staging Controls -->
                     <div class="room-controls">
                         <button class="btn-danger-action" id="leaveRoomBtn" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
                             <span>LEAVE ROOM</span>
                         </button>
                         <div class="room-primary-actions">
-                            <button class="btn-secondary-action" id="addBotBtn" style="display: none;" type="button" title="Spawn AI Combat Bot">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+                            <button class="btn-secondary-action" id="addBotBtn" style="display: none;" type="button"
+                                title="Spawn AI Combat Bot">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                                    <circle cx="12" cy="5" r="2" />
+                                    <path d="M12 7v4" />
+                                </svg>
                                 <span>+ ADD AI BOT</span>
                             </button>
-                            <button class="btn-warning-action" id="readyBtn" style="display: none;" type="button">READY UP</button>
+                            <button class="btn-warning-action" id="readyBtn" style="display: none;" type="button">READY
+                                UP</button>
                             <button class="btn-launch-match" id="startGameBtn" style="display: none;" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polygon points="5 3 19 12 5 21 5 3" />
+                                </svg>
                                 <span>START MATCH</span>
                             </button>
                         </div>
@@ -1091,8 +1333,10 @@
                                 <span id="emulatorModeText"><span id="emulatorIndicatorLabel">AI SIMULATOR</span></span>
                             </div>
                             <div class="emulator-quick-actions">
-                                <button type="button" class="btn-emulator-quick" id="emulatorQuickRestartBtn" title="Instant Rematch">🔄 RESTART</button>
-                                <button type="button" class="btn-emulator-quick" id="emulatorQuickConfigBtn" title="Change Map & Bots">⚙️ CONFIG</button>
+                                <button type="button" class="btn-emulator-quick" id="emulatorQuickRestartBtn"
+                                    title="Instant Rematch">🔄 RESTART</button>
+                                <button type="button" class="btn-emulator-quick" id="emulatorQuickConfigBtn"
+                                    title="Change Map & Bots">⚙️ CONFIG</button>
                             </div>
                         </div>
                     </div>
@@ -1100,13 +1344,17 @@
                     <!-- Top Center: Objective & Timer -->
                     <div class="hud-top-center">
                         <div class="hud-timer-badge">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
                             <span id="hudTimer">02:00</span>
                         </div>
                         <div class="hud-score-tracker">
                             <div class="score-meta">
                                 <span class="score-label" id="hudModeBadge">FFA DEATHMATCH</span>
-                                <span class="score-target"><span id="hudScore">0</span> / <span id="hudTarget">100</span> PTS</span>
+                                <span class="score-target"><span id="hudScore">0</span> / <span
+                                        id="hudTarget">100</span> PTS</span>
                             </div>
                             <div class="score-bar-track">
                                 <div class="score-bar-fill" id="hudScoreFill" style="width: 0%;"></div>
@@ -1125,7 +1373,8 @@
                             <span class="kd-label">K / D</span>
                             <span class="kd-value" id="hudKd">0 / 0</span>
                         </div>
-                        <button class="hud-pause-btn" id="hudPauseTriggerBtn" type="button" title="Tactical Pause [Esc]">PAUSE [ESC]</button>
+                        <button class="hud-pause-btn" id="hudPauseTriggerBtn" type="button"
+                            title="Tactical Pause [Esc]">PAUSE [ESC]</button>
                     </div>
                 </div>
 
@@ -1182,166 +1431,194 @@
                             <div class="canvas-bracket bracket-bl" aria-hidden="true"></div>
                             <div class="canvas-bracket bracket-br" aria-hidden="true"></div>
 
-                        <canvas id="gameCanvas" width="800" height="600"></canvas>
+                            <canvas id="gameCanvas" width="800" height="600"></canvas>
 
-                        <!-- Directional Damage Indicator Overlay -->
-                        <div class="directional-damage-container" id="directionalDamageContainer" aria-hidden="true"></div>
+                            <!-- Directional Damage Indicator Overlay -->
+                            <div class="directional-damage-container" id="directionalDamageContainer"
+                                aria-hidden="true"></div>
 
-                        <!-- Tactical Dynamic Crosshair with Hit & Kill Markers -->
-                        <div class="tactical-crosshair" id="tacticalCrosshair" aria-hidden="true">
-                            <div class="crosshair-reticle" id="crosshairReticle">
-                                <span class="ch-tick ch-top"></span>
-                                <span class="ch-tick ch-bottom"></span>
-                                <span class="ch-tick ch-left"></span>
-                                <span class="ch-tick ch-right"></span>
-                                <span class="ch-dot" id="crosshairDot"></span>
-                            </div>
-                            <div class="hit-marker" id="hitMarker">
-                                <span class="hm-diag hm-1"></span>
-                                <span class="hm-diag hm-2"></span>
-                            </div>
-                            <div class="kill-marker" id="killMarker">
-                                <span class="km-skull">💀</span>
-                            </div>
-                        </div>
-
-                        <!-- Dynamic Low-Health & Damage Flash Vignette -->
-                        <div class="combat-damage-vignette" id="combatDamageVignette"></div>
-
-                        <!-- High-Impact Triumphant Kill Banner -->
-                        <div class="combat-kill-banner" id="combatKillBanner">
-                            <span class="kill-banner-skull">💀</span>
-                            <div class="kill-banner-text">
-                                <span class="kill-banner-title">OPPONENT ELIMINATED</span>
-                                <span class="kill-banner-victim" id="killBannerVictim">+25 PTS • TARGET NEUTRALIZED</span>
-                            </div>
-                        </div>
-
-                        <!-- Multi-Kill Combo Announcement Banner -->
-                        <div class="multi-kill-banner" id="multiKillBanner" style="display: none;">
-                            <div class="multi-kill-glow"></div>
-                            <div class="multi-kill-content">
-                                <span class="multi-kill-icon" id="multiKillIcon">⚡</span>
-                                <div class="multi-kill-text">
-                                    <span class="multi-kill-title" id="multiKillTitle">DOUBLE KILL</span>
-                                    <span class="multi-kill-sub" id="multiKillSub">+50 PTS • STREAK ACTIVE</span>
+                            <!-- Tactical Dynamic Crosshair with Hit & Kill Markers -->
+                            <div class="tactical-crosshair" id="tacticalCrosshair" aria-hidden="true">
+                                <div class="crosshair-reticle" id="crosshairReticle">
+                                    <span class="ch-tick ch-top"></span>
+                                    <span class="ch-tick ch-bottom"></span>
+                                    <span class="ch-tick ch-left"></span>
+                                    <span class="ch-tick ch-right"></span>
+                                    <span class="ch-dot" id="crosshairDot"></span>
+                                </div>
+                                <div class="hit-marker" id="hitMarker">
+                                    <span class="hm-diag hm-1"></span>
+                                    <span class="hm-diag hm-2"></span>
+                                </div>
+                                <div class="kill-marker" id="killMarker">
+                                    <span class="km-skull">💀</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Minimalist Sliding Kill Feed -->
-                        <div class="kill-feed" id="killFeed"></div>
+                            <!-- Dynamic Low-Health & Damage Flash Vignette -->
+                            <div class="combat-damage-vignette" id="combatDamageVignette"></div>
 
-                        <!-- Live Tab Scoreboard -->
-                        <div class="live-scoreboard" id="liveScoreboard" style="display: none;">
-                            <div class="scoreboard-title">ARENA STANDINGS (TARGET: <span id="scoreboardGoal">100</span>)</div>
-                            <div class="scoreboard-list" id="scoreboardList"></div>
-                        </div>
+                            <!-- High-Impact Triumphant Kill Banner -->
+                            <div class="combat-kill-banner" id="combatKillBanner">
+                                <span class="kill-banner-skull">💀</span>
+                                <div class="kill-banner-text">
+                                    <span class="kill-banner-title">OPPONENT ELIMINATED</span>
+                                    <span class="kill-banner-victim" id="killBannerVictim">+25 PTS • TARGET
+                                        NEUTRALIZED</span>
+                                </div>
+                            </div>
 
-                        <!-- Tactical Elimination Killcam Overlay -->
-                        <div class="respawn-overlay" id="respawnOverlay" style="display: none;">
-                            <div class="killcam-card">
-                                <div class="killcam-title">ELIMINATED</div>
-                                <div class="killcam-killer-row">
-                                    <div class="killcam-avatar-box" id="killcamAvatar">🤖</div>
-                                    <div class="killcam-meta">
-                                        <div class="killcam-name" id="killcamKillerName">Enemy Warrior</div>
-                                        <span class="killcam-class-badge" id="killcamClassBadge">ASSAULT</span>
+                            <!-- Multi-Kill Combo Announcement Banner -->
+                            <div class="multi-kill-banner" id="multiKillBanner" style="display: none;">
+                                <div class="multi-kill-glow"></div>
+                                <div class="multi-kill-content">
+                                    <span class="multi-kill-icon" id="multiKillIcon">⚡</span>
+                                    <div class="multi-kill-text">
+                                        <span class="multi-kill-title" id="multiKillTitle">DOUBLE KILL</span>
+                                        <span class="multi-kill-sub" id="multiKillSub">+50 PTS • STREAK ACTIVE</span>
                                     </div>
                                 </div>
-                                <div class="killcam-stats-grid">
-                                    <div class="killcam-stat-cell">
-                                        <span class="cell-lbl">KILLER VITALITY</span>
-                                        <span class="cell-val" id="killcamKillerHp">HP 100 | Shield 50</span>
+                            </div>
+
+                            <!-- Minimalist Sliding Kill Feed -->
+                            <div class="kill-feed" id="killFeed"></div>
+
+                            <!-- Live Tab Scoreboard -->
+                            <div class="live-scoreboard" id="liveScoreboard" style="display: none;">
+                                <div class="scoreboard-title">ARENA STANDINGS (TARGET: <span
+                                        id="scoreboardGoal">100</span>)</div>
+                                <div class="scoreboard-list" id="scoreboardList"></div>
+                            </div>
+
+                            <!-- Tactical Elimination Killcam Overlay -->
+                            <div class="respawn-overlay" id="respawnOverlay" style="display: none;">
+                                <div class="killcam-card">
+                                    <div class="killcam-title">ELIMINATED</div>
+                                    <div class="killcam-killer-row">
+                                        <div class="killcam-avatar-box" id="killcamAvatar">🤖</div>
+                                        <div class="killcam-meta">
+                                            <div class="killcam-name" id="killcamKillerName">Enemy Warrior</div>
+                                            <span class="killcam-class-badge" id="killcamClassBadge">ASSAULT</span>
+                                        </div>
                                     </div>
-                                    <div class="killcam-stat-cell">
-                                        <span class="cell-lbl">WEAPONRY</span>
-                                        <span class="cell-val" id="killcamWeapon">Pulse Blaster</span>
+                                    <div class="killcam-stats-grid">
+                                        <div class="killcam-stat-cell">
+                                            <span class="cell-lbl">KILLER VITALITY</span>
+                                            <span class="cell-val" id="killcamKillerHp">HP 100 | Shield 50</span>
+                                        </div>
+                                        <div class="killcam-stat-cell">
+                                            <span class="cell-lbl">WEAPONRY</span>
+                                            <span class="cell-val" id="killcamWeapon">Pulse Blaster</span>
+                                        </div>
+                                        <div class="killcam-stat-cell">
+                                            <span class="cell-lbl">RANGE</span>
+                                            <span class="cell-val" id="killcamDistance">150m</span>
+                                        </div>
+                                        <div class="killcam-stat-cell">
+                                            <span class="cell-lbl">FATAL DAMAGE</span>
+                                            <span class="cell-val text-combat" id="killcamDamage">-20 HP</span>
+                                        </div>
                                     </div>
-                                    <div class="killcam-stat-cell">
-                                        <span class="cell-lbl">RANGE</span>
-                                        <span class="cell-val" id="killcamDistance">150m</span>
+                                    <div class="respawn-countdown" id="respawnCountdown">Tactical Respawn in 2.5s...
                                     </div>
-                                    <div class="killcam-stat-cell">
-                                        <span class="cell-lbl">FATAL DAMAGE</span>
-                                        <span class="cell-val text-combat" id="killcamDamage">-20 HP</span>
+                                    <div class="respawn-progress-bar">
+                                        <div class="respawn-progress-fill" id="respawnProgressFill"></div>
                                     </div>
                                 </div>
-                                <div class="respawn-countdown" id="respawnCountdown">Tactical Respawn in 2.5s...</div>
-                                <div class="respawn-progress-bar">
-                                    <div class="respawn-progress-fill" id="respawnProgressFill"></div>
+                            </div>
+
+                            <!-- Tactical Emote Wheel Overlay -->
+                            <div class="emote-wheel-overlay" id="emoteWheelOverlay" style="display: none;">
+                                <div class="emote-wheel-container">
+                                    <div class="emote-wheel-title">TACTICAL CALLOUT WHEEL <span
+                                            class="emote-hint">[Press 1-8]</span></div>
+                                    <div class="emote-grid">
+                                        <button class="emote-btn" data-emote="TARGET_SPOTTED" type="button"><span
+                                                class="emote-num">1</span><span class="emote-icon">🎯</span><span
+                                                class="emote-label">Enemy Sighted</span></button>
+                                        <button class="emote-btn" data-emote="DEFEND_POS" type="button"><span
+                                                class="emote-num">2</span><span class="emote-icon">🛡️</span><span
+                                                class="emote-label">Defend Position</span></button>
+                                        <button class="emote-btn" data-emote="RUSH_ATTACK" type="button"><span
+                                                class="emote-num">3</span><span class="emote-icon">⚡</span><span
+                                                class="emote-label">Charge Forward</span></button>
+                                        <button class="emote-btn" data-emote="DANGER_ALERT" type="button"><span
+                                                class="emote-num">4</span><span class="emote-icon">💥</span><span
+                                                class="emote-label">Danger Ahead</span></button>
+                                        <button class="emote-btn" data-emote="NEED_BACKUP" type="button"><span
+                                                class="emote-num">5</span><span class="emote-icon">🚨</span><span
+                                                class="emote-label">Request Backup</span></button>
+                                        <button class="emote-btn" data-emote="TAUNT_FLEX" type="button"><span
+                                                class="emote-num">6</span><span class="emote-icon">💀</span><span
+                                                class="emote-label">Taunt Flex</span></button>
+                                        <button class="emote-btn" data-emote="CELEBRATE_GG" type="button"><span
+                                                class="emote-num">7</span><span class="emote-icon">👑</span><span
+                                                class="emote-label">Good Game</span></button>
+                                        <button class="emote-btn" data-emote="HEAL_REQUEST" type="button"><span
+                                                class="emote-num">8</span><span class="emote-icon">❤️</span><span
+                                                class="emote-label">Request Repairs</span></button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Tactical Emote Wheel Overlay -->
-                        <div class="emote-wheel-overlay" id="emoteWheelOverlay" style="display: none;">
-                            <div class="emote-wheel-container">
-                                <div class="emote-wheel-title">TACTICAL CALLOUT WHEEL <span class="emote-hint">[Press 1-8]</span></div>
-                                <div class="emote-grid">
-                                    <button class="emote-btn" data-emote="TARGET_SPOTTED" type="button"><span class="emote-num">1</span><span class="emote-icon">🎯</span><span class="emote-label">Enemy Sighted</span></button>
-                                    <button class="emote-btn" data-emote="DEFEND_POS" type="button"><span class="emote-num">2</span><span class="emote-icon">🛡️</span><span class="emote-label">Defend Position</span></button>
-                                    <button class="emote-btn" data-emote="RUSH_ATTACK" type="button"><span class="emote-num">3</span><span class="emote-icon">⚡</span><span class="emote-label">Charge Forward</span></button>
-                                    <button class="emote-btn" data-emote="DANGER_ALERT" type="button"><span class="emote-num">4</span><span class="emote-icon">💥</span><span class="emote-label">Danger Ahead</span></button>
-                                    <button class="emote-btn" data-emote="NEED_BACKUP" type="button"><span class="emote-num">5</span><span class="emote-icon">🚨</span><span class="emote-label">Request Backup</span></button>
-                                    <button class="emote-btn" data-emote="TAUNT_FLEX" type="button"><span class="emote-num">6</span><span class="emote-icon">💀</span><span class="emote-label">Taunt Flex</span></button>
-                                    <button class="emote-btn" data-emote="CELEBRATE_GG" type="button"><span class="emote-num">7</span><span class="emote-icon">👑</span><span class="emote-label">Good Game</span></button>
-                                    <button class="emote-btn" data-emote="HEAL_REQUEST" type="button"><span class="emote-num">8</span><span class="emote-icon">❤️</span><span class="emote-label">Request Repairs</span></button>
+                            <!-- Real-Time In-Game Chat Overlay -->
+                            <div class="chat-overlay" id="chatOverlay">
+                                <div class="chat-messages" id="chatMessages"></div>
+                                <form class="chat-input-form" id="chatInputForm">
+                                    <input type="text" id="chatInput" class="chat-input"
+                                        placeholder="Press Enter to transmit tactical comms..." maxlength="120"
+                                        autocomplete="off">
+                                    <button type="submit" class="chat-send-btn" id="chatSendBtn">SEND</button>
+                                </form>
+                            </div>
+
+                            <!-- Spectator Free Cam Banner -->
+                            <div class="spectator-banner" id="spectatorBanner" style="display: none;">
+                                <div class="spectator-badge">OBSERVER DRONE</div>
+                                <div class="spectator-target" id="spectatorTargetText">Free Cam (WASD Pan, [1-8] Track,
+                                    [Space] Center)</div>
+                            </div>
+
+                            <!-- Tactical Hero Ability Activation Bar -->
+                            <div class="hud-ability-bar" id="hudAbilityBar">
+                                <div class="ability-card" id="classAbilityCard"
+                                    title="Trigger Signature Class Ability [SPACE] or [R-CLICK]">
+                                    <div class="ability-cooldown-fill" id="abilityCooldownFill"></div>
+                                    <div class="ability-icon" id="abilityIcon">⚡</div>
+                                    <div class="ability-meta">
+                                        <span class="ability-key">[SPACE] / [R-CLICK]</span>
+                                        <span class="ability-name" id="abilityName">TACTICAL OVERCHARGE</span>
+                                    </div>
+                                    <span class="ability-status-tag" id="abilityStatusTag">READY</span>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Real-Time In-Game Chat Overlay -->
-                        <div class="chat-overlay" id="chatOverlay">
-                            <div class="chat-messages" id="chatMessages"></div>
-                            <form class="chat-input-form" id="chatInputForm">
-                                <input type="text" id="chatInput" class="chat-input" placeholder="Press Enter to transmit tactical comms..." maxlength="120" autocomplete="off">
-                                <button type="submit" class="chat-send-btn" id="chatSendBtn">SEND</button>
-                            </form>
-                        </div>
 
-                        <!-- Spectator Free Cam Banner -->
-                        <div class="spectator-banner" id="spectatorBanner" style="display: none;">
-                            <div class="spectator-badge">OBSERVER DRONE</div>
-                            <div class="spectator-target" id="spectatorTargetText">Free Cam (WASD Pan, [1-8] Track, [Space] Center)</div>
-                        </div>
-
-                        <!-- Tactical Hero Ability Activation Bar -->
-                        <div class="hud-ability-bar" id="hudAbilityBar">
-                            <div class="ability-card" id="classAbilityCard" title="Trigger Signature Class Ability [SPACE] or [R-CLICK]">
-                                <div class="ability-cooldown-fill" id="abilityCooldownFill"></div>
-                                <div class="ability-icon" id="abilityIcon">⚡</div>
-                                <div class="ability-meta">
-                                    <span class="ability-key">[SPACE] / [R-CLICK]</span>
-                                    <span class="ability-name" id="abilityName">TACTICAL OVERCHARGE</span>
+                            <!-- Mobile & Touch Screen Tactile Controller Overlay -->
+                            <div class="touch-controls-overlay" id="touchControls" style="display: none;">
+                                <div class="touch-joystick-zone" id="touchJoystickZone">
+                                    <div class="touch-joystick-base" id="touchJoystickBase">
+                                        <div class="touch-joystick-thumb" id="touchJoystickThumb"></div>
+                                    </div>
                                 </div>
-                                <span class="ability-status-tag" id="abilityStatusTag">READY</span>
-                            </div>
-                        </div>
-
-
-                        <!-- Mobile & Touch Screen Tactile Controller Overlay -->
-                        <div class="touch-controls-overlay" id="touchControls" style="display: none;">
-                            <div class="touch-joystick-zone" id="touchJoystickZone">
-                                <div class="touch-joystick-base" id="touchJoystickBase">
-                                    <div class="touch-joystick-thumb" id="touchJoystickThumb"></div>
+                                <div class="touch-actions-zone" id="touchActionsZone">
+                                    <button type="button" class="touch-action-btn touch-btn-ability"
+                                        id="touchAbilityBtn" title="Tactical Ability">
+                                        <span class="touch-btn-icon" id="touchAbilityIcon">⚡</span>
+                                        <span class="touch-btn-label" id="touchAbilityLabel">ABILITY</span>
+                                    </button>
+                                    <button type="button" class="touch-action-btn touch-btn-fire" id="touchFireBtn"
+                                        title="Fire Weapon">
+                                        <span class="touch-btn-icon">🎯</span>
+                                        <span class="touch-btn-label">FIRE</span>
+                                    </button>
+                                    <button type="button" class="touch-action-btn touch-btn-emote" id="touchEmoteBtn"
+                                        title="Tactical Emotes">
+                                        <span class="touch-btn-icon">💬</span>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="touch-actions-zone" id="touchActionsZone">
-                                <button type="button" class="touch-action-btn touch-btn-ability" id="touchAbilityBtn" title="Tactical Ability">
-                                    <span class="touch-btn-icon" id="touchAbilityIcon">⚡</span>
-                                    <span class="touch-btn-label" id="touchAbilityLabel">ABILITY</span>
-                                </button>
-                                <button type="button" class="touch-action-btn touch-btn-fire" id="touchFireBtn" title="Fire Weapon">
-                                    <span class="touch-btn-icon">🎯</span>
-                                    <span class="touch-btn-label">FIRE</span>
-                                </button>
-                                <button type="button" class="touch-action-btn touch-btn-emote" id="touchEmoteBtn" title="Tactical Emotes">
-                                    <span class="touch-btn-icon">💬</span>
-                                </button>
-                            </div>
-                        </div>
-                    
+
                         </div>
 
                         <!-- Widescreen Tactical Telemetry Wing Right -->
@@ -1353,7 +1630,8 @@
                                 </div>
                                 <div class="wing-objective-body">
                                     <div class="directive-mode" id="wingDirectiveMode">FFA DEATHMATCH</div>
-                                    <div class="directive-goal">Eliminate hostile chassis &amp; collect core charges to claim victory.</div>
+                                    <div class="directive-goal">Eliminate hostile chassis &amp; collect core charges to
+                                        claim victory.</div>
                                     <div class="directive-target-box">
                                         <span>GOAL:</span>
                                         <strong id="wingTargetScore">100 PTS</strong>
@@ -1370,7 +1648,8 @@
                                     <div class="comm-hint-item"><span class="keycap">L-CLICK</span> Primary Fire</div>
                                     <div class="comm-hint-item"><span class="keycap">SPACE</span> Class Ability</div>
                                     <div class="comm-hint-item"><span class="keycap">W A S D</span> Vector Move</div>
-                                    <div class="comm-hint-item"><span class="keycap">R-CLICK</span> Special Ability</div>
+                                    <div class="comm-hint-item"><span class="keycap">R-CLICK</span> Special Ability
+                                    </div>
                                 </div>
                             </div>
                         </aside>
@@ -1387,7 +1666,8 @@
                                 <div class="vitality-ghost-fill hp-ghost" id="hudHpGhost" style="width: 100%;"></div>
                                 <div class="vitality-fill hp-fill" id="hudHpFill" style="width: 100%;"></div>
                             </div>
-                            <div class="vitality-digits"><span id="hudHp">100</span> / <span id="hudMaxHp">100</span></div>
+                            <div class="vitality-digits"><span id="hudHp">100</span> / <span id="hudMaxHp">100</span>
+                            </div>
                         </div>
                         <div class="vitality-row shield-row">
                             <div class="vitality-tag">SHIELD</div>
@@ -1400,7 +1680,8 @@
 
                     <!-- Center Tactical Crosshair Actions -->
                     <div class="hud-center-controls">
-                        <button class="btn-hud-action" id="hudEmoteTriggerBtn" type="button" title="Tactical Callouts [T]">CALLOUTS [T]</button>
+                        <button class="btn-hud-action" id="hudEmoteTriggerBtn" type="button"
+                            title="Tactical Callouts [T]">CALLOUTS [T]</button>
                     </div>
 
                     <!-- Bottom Right: Weapon Status & Overheat Gauge -->
@@ -1417,7 +1698,11 @@
                         </div>
                         <div class="weapon-status-indicator active" id="weaponReadyIndicator">READY</div>
                         <button class="btn-hud-exit" id="hudLeaveMatchBtn" type="button" title="Exit Match">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1461,7 +1746,8 @@
                 <form id="createRoomForm">
                     <div class="form-group">
                         <label for="roomNameInput">Arena Designation</label>
-                        <input type="text" id="roomNameInput" placeholder="e.g. Neo-Tokyo Colosseum" required maxlength="30" autocomplete="off">
+                        <input type="text" id="roomNameInput" placeholder="e.g. Neo-Tokyo Colosseum" required
+                            maxlength="30" autocomplete="off">
                     </div>
                     <div class="form-group">
                         <label for="roomGameModeSelect">Combat Directive</label>
@@ -1476,7 +1762,8 @@
                         <select id="roomMapSelect" class="form-select">
                             <option value="CYBER_CORE" selected>Cyber Core (Central Bunker & Plasma Spires)</option>
                             <option value="NEON_OUTPOST">Neon Outpost (Dual Horizontal Forts & Jump Slingshots)</option>
-                            <option value="ORBITAL_STATION">Orbital Station (Vertical Reactor & Plasma Corridors)</option>
+                            <option value="ORBITAL_STATION">Orbital Station (Vertical Reactor & Plasma Corridors)
+                            </option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1512,10 +1799,12 @@
                     <span class="profile-crest-icon">🪪</span>
                     <div>
                         <h3 class="profile-modal-title">PILOT PROFILE &amp; CALLSIGN</h3>
-                        <p class="profile-modal-subtitle">Customize your combat callsign, review saved stats, or reset career data</p>
+                        <p class="profile-modal-subtitle">Customize your combat callsign, review saved stats, or reset
+                            career data</p>
                     </div>
                 </div>
-                <button class="modal-close-btn" id="closeAuthModalBtn" type="button" aria-label="Close Profile Modal">&times;</button>
+                <button class="modal-close-btn" id="closeAuthModalBtn" type="button"
+                    aria-label="Close Profile Modal">&times;</button>
             </div>
             <div class="modal-body profile-modal-body">
                 <div class="auth-alert" id="authAlert" style="display: none;"></div>
@@ -1525,12 +1814,16 @@
                     <div class="form-group">
                         <label for="authUsername" class="field-label-tactical">ACTIVE PILOT CALLSIGN</label>
                         <div class="callsign-input-wrap">
-                            <input type="text" id="authUsername" placeholder="e.g. Apex_Pilot, Shadow_Viper" maxlength="20" autocomplete="off" class="form-input callsign-input">
-                            <button type="button" class="btn-random-callsign" id="randomizeCallsignBtn" title="Generate random pilot callsign">🎲 RANDOM</button>
+                            <input type="text" id="authUsername" placeholder="e.g. Apex_Pilot, Shadow_Viper"
+                                maxlength="20" autocomplete="off" class="form-input callsign-input">
+                            <button type="button" class="btn-random-callsign" id="randomizeCallsignBtn"
+                                title="Generate random pilot callsign">🎲 RANDOM</button>
                         </div>
-                        <span class="field-hint-tactical">Every time you play, your kills, wins, and XP are automatically saved to this profile.</span>
+                        <span class="field-hint-tactical">Every time you play, your kills, wins, and XP are
+                            automatically saved to this profile.</span>
                     </div>
-                    <button type="button" class="btn-submit btn-save-callsign" id="saveCallsignBtn">💾 SAVE CALLSIGN</button>
+                    <button type="button" class="btn-submit btn-save-callsign" id="saveCallsignBtn">💾 SAVE
+                        CALLSIGN</button>
                 </div>
 
                 <!-- Section 2: Lifetime Career Telemetry Summary -->
@@ -1556,9 +1849,11 @@
                 <div class="profile-danger-zone">
                     <div class="danger-zone-meta">
                         <span class="danger-title">RESET CAREER &amp; START FRESH</span>
-                        <span class="danger-desc">Clears all saved battle records, wins, and kills, allowing you to re-initialize a clean pilot dossier.</span>
+                        <span class="danger-desc">Clears all saved battle records, wins, and kills, allowing you to
+                            re-initialize a clean pilot dossier.</span>
                     </div>
-                    <button type="button" class="btn-danger-outline" id="resetCareerDataBtn">🗑️ RESET CAREER DATA</button>
+                    <button type="button" class="btn-danger-outline" id="resetCareerDataBtn">🗑️ RESET CAREER
+                        DATA</button>
                 </div>
 
                 <!-- Hidden legacy elements preserving complete backward compatibility with any internal code -->
@@ -1582,7 +1877,8 @@
                 <div class="modal-header-text">
                     <div class="modal-tag-badge">TACTICAL SIMULATOR ENGINE</div>
                     <h3 class="emulator-modal-title">PVP COMBAT EMULATOR</h3>
-                    <p class="modal-subtitle">Zero-latency offline simulation arena with autonomous combat AI agents, dynamic abilities, and tactical ballistics.</p>
+                    <p class="modal-subtitle">Zero-latency offline simulation arena with autonomous combat AI agents,
+                        dynamic abilities, and tactical ballistics.</p>
                 </div>
                 <button class="modal-close-btn" id="closeEmulatorModalBtn" type="button">&times;</button>
             </div>
@@ -1597,17 +1893,20 @@
                                     <div class="emulator-map-card active" data-map="CYBER_CORE">
                                         <div class="map-card-badge">STANDARD</div>
                                         <div class="map-card-title">CYBER CORE</div>
-                                        <div class="map-card-desc">1600x1200 | 4 Tactical Control Beacons, High cover density</div>
+                                        <div class="map-card-desc">1600x1200 | 4 Tactical Control Beacons, High cover
+                                            density</div>
                                     </div>
                                     <div class="emulator-map-card" data-map="NEON_OUTPOST">
                                         <div class="map-card-badge">CQB</div>
                                         <div class="map-card-title">NEON OUTPOST</div>
-                                        <div class="map-card-desc">1200x900 | High-speed close quarters, 2 Power Stations</div>
+                                        <div class="map-card-desc">1200x900 | High-speed close quarters, 2 Power
+                                            Stations</div>
                                     </div>
                                     <div class="emulator-map-card" data-map="ORBITAL_STATION">
                                         <div class="map-card-badge">WIDE</div>
                                         <div class="map-card-title">ORBITAL STATION</div>
-                                        <div class="map-card-desc">1800x1400 | Geothermal vents, jump conduits, long railgun sightlines</div>
+                                        <div class="map-card-desc">1800x1400 | Geothermal vents, jump conduits, long
+                                            railgun sightlines</div>
                                     </div>
                                 </div>
                                 <input type="hidden" id="emulatorSelectedMap" value="CYBER_CORE">
@@ -1629,9 +1928,12 @@
                             <div class="form-group">
                                 <label for="emulatorModeSelect">SIMULATION PROTOCOL</label>
                                 <select id="emulatorModeSelect" class="form-select">
-                                    <option value="FFA_SOLO" selected>FFA SOLO (Free For All: Combatant vs Bots)</option>
-                                    <option value="DUEL_1V1">DUEL 1V1 (High-Stakes Single Combat vs Apex Nemesis)</option>
-                                    <option value="BOT_SPECTATE">BOT SPECTATOR (Observe Autonomous Bot Squad Wars)</option>
+                                    <option value="FFA_SOLO" selected>FFA SOLO (Free For All: Combatant vs Bots)
+                                    </option>
+                                    <option value="DUEL_1V1">DUEL 1V1 (High-Stakes Single Combat vs Apex Nemesis)
+                                    </option>
+                                    <option value="BOT_SPECTATE">BOT SPECTATOR (Observe Autonomous Bot Squad Wars)
+                                    </option>
                                 </select>
                             </div>
 
@@ -1639,16 +1941,20 @@
                                 <label for="emulatorDifficultySelect">COMBAT AI PROTOCOL</label>
                                 <select id="emulatorDifficultySelect" class="form-select">
                                     <option value="RECRUIT">RECRUIT (Standard tracking, lower evasion)</option>
-                                    <option value="VETERAN" selected>VETERAN (Cover tactical spacing, lead aiming)</option>
+                                    <option value="VETERAN" selected>VETERAN (Cover tactical spacing, lead aiming)
+                                    </option>
                                     <option value="ELITE">ELITE (Strafing, ability cycling, beacon control)</option>
-                                    <option value="APEX">APEX (Hyper-predictive, phase blinking, ruthless precision)</option>
+                                    <option value="APEX">APEX (Hyper-predictive, phase blinking, ruthless precision)
+                                    </option>
                                 </select>
                             </div>
 
                             <div class="emulator-row-inline">
                                 <div class="form-group flex-1">
-                                    <label for="emulatorBotCount">COMBATANT BOTS (<span id="botCountValDisplay">3</span>)</label>
-                                    <input type="range" id="emulatorBotCount" min="1" max="7" value="3" class="settings-slider">
+                                    <label for="emulatorBotCount">COMBATANT BOTS (<span
+                                            id="botCountValDisplay">3</span>)</label>
+                                    <input type="range" id="emulatorBotCount" min="1" max="7" value="3"
+                                        class="settings-slider">
                                 </div>
                                 <div class="form-group flex-1">
                                     <label for="emulatorTargetScore">TARGET KILLS</label>
@@ -1687,23 +1993,40 @@
             <div class="modal-body">
                 <div class="pause-menu-actions">
                     <button type="button" class="btn-primary-action pause-action-btn" id="pauseResumeBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
                         <span>RESUME COMBAT</span>
                     </button>
                     <button type="button" class="btn-secondary-action pause-action-btn" id="pauseAudioToggleBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        </svg>
                         <span id="pauseAudioToggleText">AUDIO SYNTHESIZER: ON</span>
                     </button>
                     <button type="button" class="btn-secondary-action pause-action-btn" id="pauseSettingsBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
                         <span>SYSTEMS & AUDIO SETTINGS</span>
                     </button>
                     <button type="button" class="btn-secondary-action pause-action-btn" id="pauseIntelBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
                         <span>INTEL & CONTROLS [H]</span>
                     </button>
                     <button type="button" class="btn-danger-action pause-action-btn" id="pauseLeaveMatchBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
                         <span>ABORT MISSION / LEAVE ARENA</span>
                     </button>
                 </div>
@@ -1721,27 +2044,33 @@
                     <span class="settings-header-icon">⚙️</span>
                     <div>
                         <h3 class="settings-modal-title">SYSTEMS &amp; CONTROLS CONFIG</h3>
-                        <p class="settings-modal-subtitle">Tactical audio synthesis, ballistic crosshair tuning, rendering fidelity, and app integration</p>
+                        <p class="settings-modal-subtitle">Tactical audio synthesis, ballistic crosshair tuning,
+                            rendering fidelity, and app integration</p>
                     </div>
                 </div>
-                <button class="modal-close-btn" id="closeSettingsModalBtn" type="button" aria-label="Close Settings">&times;</button>
+                <button class="modal-close-btn" id="closeSettingsModalBtn" type="button"
+                    aria-label="Close Settings">&times;</button>
             </div>
 
             <!-- Settings Tactical Navigation Tabs -->
             <div class="settings-nav-tabs" role="tablist">
-                <button class="settings-tab-btn active" data-tab="settingsAudio" type="button" role="tab" aria-selected="true">
+                <button class="settings-tab-btn active" data-tab="settingsAudio" type="button" role="tab"
+                    aria-selected="true">
                     <span>🔊</span> AUDIO
                 </button>
-                <button class="settings-tab-btn" data-tab="settingsGraphics" type="button" role="tab" aria-selected="false">
+                <button class="settings-tab-btn" data-tab="settingsGraphics" type="button" role="tab"
+                    aria-selected="false">
                     <span>🖥️</span> GRAPHICS
                 </button>
-                <button class="settings-tab-btn" data-tab="settingsCrosshair" type="button" role="tab" aria-selected="false">
+                <button class="settings-tab-btn" data-tab="settingsCrosshair" type="button" role="tab"
+                    aria-selected="false">
                     <span>🎯</span> CROSSHAIR
                 </button>
                 <button class="settings-tab-btn" data-tab="settingsApp" type="button" role="tab" aria-selected="false">
                     <span>⚡</span> STANDALONE APP
                 </button>
-                <button class="settings-tab-btn" data-tab="settingsNetwork" type="button" role="tab" aria-selected="false">
+                <button class="settings-tab-btn" data-tab="settingsNetwork" type="button" role="tab"
+                    aria-selected="false">
                     <span>🌐</span> NETWORK &amp; ACCESS
                 </button>
             </div>
@@ -1756,14 +2085,16 @@
                                 <label for="masterVolumeRange">Master Volume</label>
                                 <span class="settings-val-badge" id="masterVolDisplay">50%</span>
                             </div>
-                            <input type="range" id="masterVolumeRange" min="0" max="100" value="50" class="settings-slider">
+                            <input type="range" id="masterVolumeRange" min="0" max="100" value="50"
+                                class="settings-slider">
                         </div>
                         <div class="settings-row">
                             <div class="settings-row-label">
                                 <label for="sfxVolumeRange">SFX Combat Synthesis</label>
                                 <span class="settings-val-badge" id="sfxVolDisplay">75%</span>
                             </div>
-                            <input type="range" id="sfxVolumeRange" min="0" max="100" value="75" class="settings-slider">
+                            <input type="range" id="sfxVolumeRange" min="0" max="100" value="75"
+                                class="settings-slider">
                         </div>
                         <div class="settings-toggle-row">
                             <div class="toggle-info">
@@ -1785,7 +2116,8 @@
                         <div class="settings-row">
                             <label>Visual Quality Preset</label>
                             <div class="graphics-preset-pills" id="graphicsQualityPills">
-                                <button type="button" class="preset-pill active" data-quality="performance">⚡ 60 FPS PERFORMANCE</button>
+                                <button type="button" class="preset-pill active" data-quality="performance">⚡ 60 FPS
+                                    PERFORMANCE</button>
                                 <button type="button" class="preset-pill" data-quality="balanced">BALANCED</button>
                                 <button type="button" class="preset-pill" data-quality="high">HIGH (AAA GLOW)</button>
                             </div>
@@ -1802,7 +2134,8 @@
                         </div>
                         <div class="settings-note-box">
                             <span class="note-icon">⚡</span>
-                            <span>Performance preset provides rock-solid 60+ FPS with direct GPU rasterization, zero blur overhead, and ultra-low input latency across all devices.</span>
+                            <span>Performance preset provides rock-solid 60+ FPS with direct GPU rasterization, zero
+                                blur overhead, and ultra-low input latency across all devices.</span>
                         </div>
                     </div>
                 </div>
@@ -1828,11 +2161,16 @@
                                 <div class="ch-control-item">
                                     <label>Reticle Color Palette</label>
                                     <div class="ch-color-picker" id="chColorPicker">
-                                        <button type="button" class="ch-color-btn active" data-color="#16C8F2" style="background: #16C8F2;" title="Cyan"></button>
-                                        <button type="button" class="ch-color-btn" data-color="#00E6A0" style="background: #00E6A0;" title="Teal Green"></button>
-                                        <button type="button" class="ch-color-btn" data-color="#E02694" style="background: #E02694;" title="Magenta"></button>
-                                        <button type="button" class="ch-color-btn" data-color="#FFB300" style="background: #FFB300;" title="Amber"></button>
-                                        <button type="button" class="ch-color-btn" data-color="#FFFFFF" style="background: #FFFFFF;" title="White"></button>
+                                        <button type="button" class="ch-color-btn active" data-color="#16C8F2"
+                                            style="background: #16C8F2;" title="Cyan"></button>
+                                        <button type="button" class="ch-color-btn" data-color="#00E6A0"
+                                            style="background: #00E6A0;" title="Teal Green"></button>
+                                        <button type="button" class="ch-color-btn" data-color="#E02694"
+                                            style="background: #E02694;" title="Magenta"></button>
+                                        <button type="button" class="ch-color-btn" data-color="#FFB300"
+                                            style="background: #FFB300;" title="Amber"></button>
+                                        <button type="button" class="ch-color-btn" data-color="#FFFFFF"
+                                            style="background: #FFFFFF;" title="White"></button>
                                     </div>
                                 </div>
                                 <div class="ch-control-item">
@@ -1840,28 +2178,35 @@
                                         <label for="chSizeRange">Reticle Scale</label>
                                         <span class="settings-val-badge" id="chSizeDisplay">10px</span>
                                     </div>
-                                    <input type="range" id="chSizeRange" min="6" max="18" value="10" class="settings-slider">
+                                    <input type="range" id="chSizeRange" min="6" max="18" value="10"
+                                        class="settings-slider">
                                 </div>
                                 <div class="ch-control-item">
                                     <div class="settings-row-label">
                                         <label for="chGapRange">Center Gap</label>
                                         <span class="settings-val-badge" id="chGapDisplay">5px</span>
                                     </div>
-                                    <input type="range" id="chGapRange" min="2" max="12" value="5" class="settings-slider">
+                                    <input type="range" id="chGapRange" min="2" max="12" value="5"
+                                        class="settings-slider">
                                 </div>
                             </div>
                         </div>
 
-                        <div class="settings-subhead" style="margin-top: 20px;">MOBILE &amp; TOUCH INPUT DIRECTIVES</div>
+                        <div class="settings-subhead" style="margin-top: 20px;">MOBILE &amp; TOUCH INPUT DIRECTIVES
+                        </div>
                         <div class="settings-row">
                             <div class="settings-row-label">
                                 <span class="settings-label-title">Dual-Stick Tactile Controls</span>
-                                <span class="settings-label-desc">Virtual analog movement joystick &amp; instant fire/ability buttons</span>
+                                <span class="settings-label-desc">Virtual analog movement joystick &amp; instant
+                                    fire/ability buttons</span>
                             </div>
                             <div class="settings-pill-group" id="touchControlsToggleGroup">
-                                <button type="button" class="settings-pill-option active" data-touch-pref="auto" id="touchPrefAutoBtn">AUTO-DETECT</button>
-                                <button type="button" class="settings-pill-option" data-touch-pref="always" id="touchPrefAlwaysBtn">ALWAYS ON</button>
-                                <button type="button" class="settings-pill-option" data-touch-pref="off" id="touchPrefOffBtn">DISABLED</button>
+                                <button type="button" class="settings-pill-option active" data-touch-pref="auto"
+                                    id="touchPrefAutoBtn">AUTO-DETECT</button>
+                                <button type="button" class="settings-pill-option" data-touch-pref="always"
+                                    id="touchPrefAlwaysBtn">ALWAYS ON</button>
+                                <button type="button" class="settings-pill-option" data-touch-pref="off"
+                                    id="touchPrefOffBtn">DISABLED</button>
                             </div>
                         </div>
                     </div>
@@ -1876,20 +2221,28 @@
                                 <div class="app-icon-badge">⚡</div>
                                 <div class="app-mode-meta">
                                     <h4 class="app-mode-title">Full-Screen Native App Experience</h4>
-                                    <p class="app-mode-desc">GPU hardware rasterization, offline simulation capability, and full compatibility across Windows Desktop, Android &amp; Google Play Store.</p>
+                                    <p class="app-mode-desc">GPU hardware rasterization, offline simulation capability,
+                                        and full compatibility across Windows Desktop, Android &amp; Google Play Store.
+                                    </p>
                                 </div>
-                                <button type="button" class="btn-action-pill" id="settingsInstallAppBtn">INSTALL APP</button>
+                                <button type="button" class="btn-action-pill" id="settingsInstallAppBtn">INSTALL
+                                    APP</button>
                             </div>
                             <div class="app-mode-features-grid">
                                 <div class="app-feature-pill"><span>🚀</span> 60+ FPS Hardware Rasterization</div>
                                 <div class="app-feature-pill"><span>📴</span> Zero-Network Offline Play</div>
-                                <div class="app-feature-pill"><span>📱</span> Android &amp; Google Play Store Ready</div>
+                                <div class="app-feature-pill"><span>📱</span> Android &amp; Google Play Store Ready
+                                </div>
                                 <div class="app-feature-pill"><span>🎮</span> Zero Browser URL Bar Distraction</div>
                             </div>
                         </div>
                         <div class="settings-row" style="margin-top: 12px;">
-                            <span style="font-size: 0.76rem; color: var(--text-muted); display: block; line-height: 1.5;">
-                                💡 <strong>Quick Launchers:</strong> Double-click <code style="color: var(--cyan-primary);">CyberArena.bat</code> in the project directory or run <code style="color: var(--cyan-primary);">npm run app</code> in terminal to start the native standalone app window immediately.
+                            <span
+                                style="font-size: 0.76rem; color: var(--text-muted); display: block; line-height: 1.5;">
+                                💡 <strong>Quick Launchers:</strong> Double-click <code
+                                    style="color: var(--cyan-primary);">CyberArena.bat</code> in the project directory
+                                or run <code style="color: var(--cyan-primary);">npm run app</code> in terminal to start
+                                the native standalone app window immediately.
                             </span>
                         </div>
                     </div>
@@ -1909,11 +2262,16 @@
                             </select>
                         </div>
 
-                        <div class="settings-subhead" style="margin-top: 16px;">REMOTE COMBAT BACKEND INFRASTRUCTURE</div>
+                        <div class="settings-subhead" style="margin-top: 16px;">REMOTE COMBAT BACKEND INFRASTRUCTURE
+                        </div>
                         <div class="settings-row">
                             <label for="customBackendUrlInput">Remote Multiplayer Server URL (Optional)</label>
-                            <input type="text" id="customBackendUrlInput" placeholder="e.g. https://battle-arena.up.railway.app" class="form-input settings-text-input">
-                            <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 5px;">Leave blank for local host or standalone arcade engine (Vercel).</span>
+                            <input type="text" id="customBackendUrlInput"
+                                placeholder="e.g. https://battle-arena.up.railway.app"
+                                class="form-input settings-text-input">
+                            <span
+                                style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 5px;">Leave
+                                blank for local host or standalone arcade engine (Vercel).</span>
                         </div>
                     </div>
                 </div>
@@ -1946,12 +2304,14 @@
                         <div class="keybind-card">
                             <div class="key-badge">W A S D / ARROWS</div>
                             <div class="key-title">Locomotion</div>
-                            <div class="key-desc">Omnidirectional arena thrust with obstacle barrier slide physics.</div>
+                            <div class="key-desc">Omnidirectional arena thrust with obstacle barrier slide physics.
+                            </div>
                         </div>
                         <div class="keybind-card">
                             <div class="key-badge">MOUSE + CLICK / SPACE</div>
                             <div class="key-title">Precision Aim & Fire</div>
-                            <div class="key-desc">Rotate to align ballistics vector; launch class weapon projectile blast.</div>
+                            <div class="key-desc">Rotate to align ballistics vector; launch class weapon projectile
+                                blast.</div>
                         </div>
                         <div class="keybind-card">
                             <div class="key-badge">T / [1 - 8]</div>
@@ -1981,7 +2341,8 @@
                     <div class="intel-classes-grid">
                         <div class="intel-class-card assault">
                             <div class="intel-class-header">ASSAULT (Vanguard)</div>
-                            <p class="intel-class-role">Balanced frontline combatant with all-around durability and cadence.</p>
+                            <p class="intel-class-role">Balanced frontline combatant with all-around durability and
+                                cadence.</p>
                             <ul class="intel-class-specs">
                                 <li>Health: 100 HP | Energy Shield: 50</li>
                                 <li>Speed: 240 px/s (Balanced)</li>
@@ -1990,7 +2351,8 @@
                         </div>
                         <div class="intel-class-card juggernaut">
                             <div class="intel-class-header">JUGGERNAUT (Titan)</div>
-                            <p class="intel-class-role">Heavy fortress tank designed to absorb heavy barrages and break enemy lines.</p>
+                            <p class="intel-class-role">Heavy fortress tank designed to absorb heavy barrages and break
+                                enemy lines.</p>
                             <ul class="intel-class-specs">
                                 <li>Health: 150 HP | Energy Shield: 75</li>
                                 <li>Speed: 195 px/s (Heavy Armor)</li>
@@ -1999,7 +2361,8 @@
                         </div>
                         <div class="intel-class-card scout">
                             <div class="intel-class-header">SCOUT (Skirmisher)</div>
-                            <p class="intel-class-role">Hyper-agile skirmisher excelling at rapid coin collection and hit-and-run tactics.</p>
+                            <p class="intel-class-role">Hyper-agile skirmisher excelling at rapid coin collection and
+                                hit-and-run tactics.</p>
                             <ul class="intel-class-specs">
                                 <li>Health: 75 HP | Energy Shield: 35</li>
                                 <li>Speed: 290 px/s (Rapid Sprinter)</li>
@@ -2008,7 +2371,8 @@
                         </div>
                         <div class="intel-class-card sniper">
                             <div class="intel-class-header">SNIPER (Marksman)</div>
-                            <p class="intel-class-role">Precision marksman delivering lethal long-range hyper railgun strikes.</p>
+                            <p class="intel-class-role">Precision marksman delivering lethal long-range hyper railgun
+                                strikes.</p>
                             <ul class="intel-class-specs">
                                 <li>Health: 85 HP | Energy Shield: 40</li>
                                 <li>Speed: 220 px/s (Standard)</li>
@@ -2024,22 +2388,26 @@
                         <div class="hazard-card">
                             <div class="hazard-icon">⚡</div>
                             <div class="hazard-title">Jump Boost Conduits</div>
-                            <div class="hazard-desc">Accelerators that launch warriors at 340 px/s across arena terrain.</div>
+                            <div class="hazard-desc">Accelerators that launch warriors at 340 px/s across arena terrain.
+                            </div>
                         </div>
                         <div class="hazard-card">
                             <div class="hazard-icon">🌋</div>
                             <div class="hazard-title">Thermal Geothermal Vents</div>
-                            <div class="hazard-desc">Superheated energy pools dealing 15 damage/sec to camp prevention zones.</div>
+                            <div class="hazard-desc">Superheated energy pools dealing 15 damage/sec to camp prevention
+                                zones.</div>
                         </div>
                         <div class="hazard-card">
                             <div class="hazard-icon">💥</div>
                             <div class="hazard-title">Volatile Fuel Barrels</div>
-                            <div class="hazard-desc">Detonates on bullet impact with a 90px blast radius dealing 35 damage.</div>
+                            <div class="hazard-desc">Detonates on bullet impact with a 90px blast radius dealing 35
+                                damage.</div>
                         </div>
                         <div class="hazard-card">
                             <div class="hazard-icon">⛈️</div>
                             <div class="hazard-title">Sudden Death Safe Zone</div>
-                            <div class="hazard-desc">Collapsing perimeter during match endgame; exterior suffers storm damage.</div>
+                            <div class="hazard-desc">Collapsing perimeter during match endgame; exterior suffers storm
+                                damage.</div>
                         </div>
                     </div>
                 </div>
@@ -2105,16 +2473,32 @@
                 <div class="social-share-container" id="socialShareContainer">
                     <span class="social-share-title">⚡ TRANSMIT BATTLE RECORD TO SOCIAL CHANNELS</span>
                     <div class="social-share-row" id="socialShareRow">
-                        <button class="btn-social-share btn-twitter" id="postToTwitterBtn" type="button" title="Post Match Result to X (Twitter)">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        <button class="btn-social-share btn-twitter" id="postToTwitterBtn" type="button"
+                            title="Post Match Result to X (Twitter)">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
                             <span>POST TO X</span>
                         </button>
-                        <button class="btn-social-share btn-reddit" id="shareToRedditBtn" type="button" title="Share Match on Reddit">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                        <button class="btn-social-share btn-reddit" id="shareToRedditBtn" type="button"
+                            title="Share Match on Reddit">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path
+                                    d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z" />
+                            </svg>
                             <span>REDDIT</span>
                         </button>
-                        <button class="btn-social-share btn-native-share" id="nativeShareBtn" type="button" title="Share via Mobile Share Sheet">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        <button class="btn-social-share btn-native-share" id="nativeShareBtn" type="button"
+                            title="Share via Mobile Share Sheet">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="18" cy="5" r="3" />
+                                <circle cx="6" cy="12" r="3" />
+                                <circle cx="18" cy="19" r="3" />
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                            </svg>
                             <span>SHARE</span>
                         </button>
                     </div>
@@ -2122,10 +2506,77 @@
 
                 <div class="modal-actions">
                     <button class="btn-secondary-action" id="copyBattleReportBtn" type="button">SHARE REPORT</button>
-                    <button class="btn-primary-action" id="rematchBtn" style="display: none;" type="button">REMATCH</button>
+                    <button class="btn-primary-action" id="rematchBtn" style="display: none;"
+                        type="button">REMATCH</button>
                     <button class="btn-accent-action" id="returnToLobbyBtn" type="button">RETURN TO MENU</button>
                     <button class="btn-ghost-action" id="viewLeaderboardFromGameOverBtn" type="button">RANKS</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Cross-Device Download & Install App Modal -->
+    <div class="modal-overlay" id="downloadAppModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="downloadAppTitle">
+        <div class="modal-card download-app-modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">OFFLINE-FIRST • 60+ FPS • ALL DEVICES</span>
+                    <h2 id="downloadAppTitle">GET CYBER ARENA</h2>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeDownloadAppModalBtn" aria-label="Close">×</button>
+            </div>
+            <p class="download-app-subtitle">Install the standalone app on any phone, tablet, or laptop — works offline with auto-saved pilot stats.</p>
+
+            <button type="button" class="download-pwa-hero-btn" id="triggerPwaInstallBtn">
+                <span>⚡</span>
+                <span>INSTALL WEB APP ON THIS DEVICE (INSTANT)</span>
+            </button>
+
+            <div class="download-platforms-grid">
+                <a class="download-platform-card" href="https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena.apk" target="_blank" rel="noopener">
+                    <span class="platform-icon">🤖</span>
+                    <div class="platform-meta">
+                        <strong>Android Phone / Tablet</strong>
+                        <span>Direct .APK Download (API 21–35)</span>
+                    </div>
+                    <span class="platform-cta">GET .APK</span>
+                </a>
+                <a class="download-platform-card" href="https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-Windows.exe" target="_blank" rel="noopener">
+                    <span class="platform-icon">🪟</span>
+                    <div class="platform-meta">
+                        <strong>Windows Laptop / PC</strong>
+                        <span>Portable .EXE (No setup needed)</span>
+                    </div>
+                    <span class="platform-cta">GET .EXE</span>
+                </a>
+                <a class="download-platform-card" href="https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-macOS.dmg" target="_blank" rel="noopener">
+                    <span class="platform-icon">🍏</span>
+                    <div class="platform-meta">
+                        <strong>macOS MacBook</strong>
+                        <span>Universal .DMG (Intel &amp; M1–M4)</span>
+                    </div>
+                    <span class="platform-cta">GET .DMG</span>
+                </a>
+                <a class="download-platform-card" href="https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-Linux.AppImage" target="_blank" rel="noopener">
+                    <span class="platform-icon">🐧</span>
+                    <div class="platform-meta">
+                        <strong>Linux Laptop / PC</strong>
+                        <span>Portable .AppImage (x64)</span>
+                    </div>
+                    <span class="platform-cta">GET .APPIMAGE</span>
+                </a>
+            </div>
+
+            <div class="download-ios-hint">
+                <span class="platform-icon">📱</span>
+                <div>
+                    <strong>iPhone / iPad (iOS):</strong> Open this link in <strong>Safari</strong> → tap <strong>Share</strong> → choose <strong>Add to Home Screen</strong> for fullscreen offline app mode.
+                </div>
+            </div>
+
+            <div class="download-footer-links">
+                <a href="https://github.com/MANOJHEGDE77/BattleArena/releases/latest" target="_blank" rel="noopener">View All Downloads &amp; Play Store AAB ↗</a>
+                <button type="button" class="btn-ghost-action" id="copyAppShareUrlBtn">Copy Share Link</button>
             </div>
         </div>
     </div>
@@ -2134,7 +2585,8 @@
     <div class="achievement-toast-container" id="achievementToastContainer"></div>
 
     <!-- Hidden compatibility elements ensuring no script crashes -->
-    <div id="authButtons" style="display: none !important; visibility: hidden !important; position: absolute; left: -9999px;">
+    <div id="authButtons"
+        style="display: none !important; visibility: hidden !important; position: absolute; left: -9999px;">
         <button id="quickGuestPlayBtn" type="button" style="display: none;"></button>
         <button id="openAuthModalBtn" type="button" style="display: none;"></button>
     </div>
@@ -2145,4 +2597,5 @@
 
     <script src="js/game.js?v=3.0.0"></script>
 </body>
+
 </html>

@@ -3,7 +3,7 @@
 if (typeof window !== 'undefined' && 'caches' in window) {
     caches.keys().then(keys => {
         keys.forEach(k => {
-            if (k !== 'cyber-arena-v3.0.0') caches.delete(k);
+            if (k !== 'cyber-arena-v3.1.0') caches.delete(k);
         });
     });
 }
@@ -56,24 +56,52 @@ function updateHomeIntelDock(profile) {
 
 // --- Canvas & DOM Setup ---
 const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
 
 // --- Resolution & High-DPI Display Scaling ---
 const ARENA_WIDTH = 800;
 const ARENA_HEIGHT = 600;
-let dpr = Math.min(window.devicePixelRatio || 1, 2);
+let dpr = 1;
+let cachedCanvasRect = null;
+let cachedContainerRect = null;
+
+function getTargetDpr() {
+    const rawDpr = window.devicePixelRatio || 1;
+    const preset = (typeof localStorage !== 'undefined' && localStorage.getItem('battle_arena_graphics_preset')) || 'performance';
+    if (preset === 'high') return Math.min(rawDpr, 2);
+    if (preset === 'balanced') return Math.min(rawDpr, 1.5);
+    return Math.min(rawDpr, 1.25); // Performance preset caps fill-rate for locked 60+ FPS across HiDPI screens
+}
+
+function invalidateCanvasRectCache() {
+    cachedCanvasRect = null;
+    cachedContainerRect = null;
+}
+
+function getCachedCanvasRect() {
+    if (!cachedCanvasRect || cachedCanvasRect.width <= 0) {
+        cachedCanvasRect = canvas.getBoundingClientRect();
+    }
+    return cachedCanvasRect;
+}
 
 function updateCanvasScaling() {
     if (!canvas) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = getTargetDpr();
     const container = canvas.parentElement || document.getElementById('canvasContainer');
     const displayW = container && container.clientWidth > 0 ? container.clientWidth : (canvas.clientWidth > 0 ? canvas.clientWidth : ARENA_WIDTH);
     const displayH = container && container.clientHeight > 0 ? container.clientHeight : (canvas.clientHeight > 0 ? canvas.clientHeight : ARENA_HEIGHT);
-    canvas.width = Math.round(displayW * dpr);
-    canvas.height = Math.round(displayH * dpr);
+    const targetW = Math.round(displayW * dpr);
+    const targetH = Math.round(displayH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+    }
+    invalidateCanvasRectCache();
 }
 updateCanvasScaling();
 window.addEventListener('resize', updateCanvasScaling);
+window.addEventListener('scroll', invalidateCanvasRectCache, { passive: true });
 
 const hudPos = document.getElementById('hudPos');
 const hudFps = document.getElementById('hudFps');
@@ -385,7 +413,7 @@ function unlockAchievement(id) {
     };
     try {
         localStorage.setItem('battle_arena_achievements', JSON.stringify(unlocked));
-    } catch {}
+    } catch { }
 
     const ach = ACHIEVEMENTS_CONFIG[id];
     showAchievementToast(ach);
@@ -642,7 +670,7 @@ async function selectWarriorClass(className, notifyServer = true) {
             if (gameWs && gameWs.readyState === WebSocket.OPEN) {
                 gameWs.send(JSON.stringify({ type: 'SELECT_CLASS', warriorClass: className }));
             }
-        } catch {}
+        } catch { }
     }
 }
 
@@ -977,7 +1005,7 @@ class SoundEngine {
             }
         }
         if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
+            this.ctx.resume().catch(() => { });
         }
     }
 
@@ -1044,7 +1072,7 @@ class SoundEngine {
             this.droneOsc1.start(now);
             this.droneOsc2.start(now);
             this.droneActive = true;
-        } catch {}
+        } catch { }
     }
 
     stopAmbientDrone() {
@@ -1055,7 +1083,7 @@ class SoundEngine {
             }
             if (this.droneOsc1) { this.droneOsc1.stop(); this.droneOsc1.disconnect(); }
             if (this.droneOsc2) { this.droneOsc2.stop(); this.droneOsc2.disconnect(); }
-        } catch {}
+        } catch { }
         this.droneActive = false;
         this.droneOsc1 = null;
         this.droneOsc2 = null;
@@ -1082,7 +1110,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.36);
             });
-        } catch {}
+        } catch { }
     }
 
     playLaser(isSpread = false, warriorClass = 'ASSAULT') {
@@ -1140,7 +1168,7 @@ class SoundEngine {
                 osc.start(now);
                 osc.stop(now + 0.13);
             }
-        } catch {}
+        } catch { }
     }
 
     playHit() {
@@ -1164,7 +1192,7 @@ class SoundEngine {
 
             osc.start(now);
             osc.stop(now + 0.09);
-        } catch {}
+        } catch { }
     }
 
     playShieldDeflect() {
@@ -1189,7 +1217,7 @@ class SoundEngine {
 
             osc.start(now);
             osc.stop(now + 0.15);
-        } catch {}
+        } catch { }
     }
 
     playShieldBreak() {
@@ -1221,7 +1249,7 @@ class SoundEngine {
             osc2.start(now);
             osc1.stop(now + 0.33);
             osc2.stop(now + 0.33);
-        } catch {}
+        } catch { }
     }
 
     playDryFire() {
@@ -1241,7 +1269,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.07);
-        } catch {}
+        } catch { }
     }
 
     playHeartbeat() {
@@ -1264,7 +1292,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.15);
             });
-        } catch {}
+        } catch { }
     }
 
     updateHeartbeat(active) {
@@ -1296,7 +1324,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.32);
             });
-        } catch {}
+        } catch { }
     }
 
     playCoin() {
@@ -1323,7 +1351,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.12);
             });
-        } catch {}
+        } catch { }
     }
 
     playPowerUp() {
@@ -1350,7 +1378,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.15);
             });
-        } catch {}
+        } catch { }
     }
 
     playExplosion() {
@@ -1383,7 +1411,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
 
             noise.start(now);
-        } catch {}
+        } catch { }
     }
 
     playStormBuzz() {
@@ -1407,7 +1435,7 @@ class SoundEngine {
 
             osc.start(now);
             osc.stop(now + 0.15);
-        } catch {}
+        } catch { }
     }
 
     playJumpPad() {
@@ -1427,7 +1455,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.21);
-        } catch {}
+        } catch { }
     }
 
     playBarrelExplosion() {
@@ -1447,7 +1475,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.4);
-        } catch {}
+        } catch { }
     }
 
     playLavaSizzle() {
@@ -1467,7 +1495,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.1);
-        } catch {}
+        } catch { }
     }
 
     playEmoteSound(emoteId, category) {
@@ -1556,7 +1584,7 @@ class SoundEngine {
                 osc.start(now);
                 osc.stop(now + 0.27);
             }
-        } catch {}
+        } catch { }
     }
 
     playUiHover() {
@@ -1576,7 +1604,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.016);
-        } catch {}
+        } catch { }
     }
 
     playUiClick() {
@@ -1596,7 +1624,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.036);
-        } catch {}
+        } catch { }
     }
 
     playUiDeploy() {
@@ -1617,7 +1645,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.43);
-        } catch {}
+        } catch { }
     }
 
     playEmote() {
@@ -1653,7 +1681,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.52);
-        } catch {}
+        } catch { }
     }
 
     playHitmarker(isCrit = false) {
@@ -1674,7 +1702,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.028);
-        } catch {}
+        } catch { }
     }
 
     playKillSting() {
@@ -1709,7 +1737,7 @@ class SoundEngine {
                 osc.start(t);
                 osc.stop(t + 0.4);
             });
-        } catch {}
+        } catch { }
     }
 
     playAbilityStim() {
@@ -1729,7 +1757,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.26);
-        } catch {}
+        } catch { }
     }
 
     playAbilityShockwave() {
@@ -1749,7 +1777,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.5);
-        } catch {}
+        } catch { }
     }
 
     playAbilityBlink() {
@@ -1769,7 +1797,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.19);
-        } catch {}
+        } catch { }
     }
 
     playAbilityRailBeam() {
@@ -1789,7 +1817,7 @@ class SoundEngine {
             gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 0.42);
-        } catch {}
+        } catch { }
     }
 }
 
@@ -2185,15 +2213,16 @@ function updateAbilityHud() {
         }
         if (h.statusTag && h._lastSec !== 'ready') {
             h._lastSec = 'ready';
-            h.statusTag.textContent = 'READY [SPACE / R-CLICK]';
+            h.statusTag.textContent = 'READY';
         }
     }
 }
 
-// Canvas pointer tracking for real-time mouse-aim swivel
+// Canvas pointer tracking for real-time mouse-aim swivel (using cached DOM rect for 0 layout thrashing)
 canvas.addEventListener('pointermove', (e) => {
     if (isGameOver || !player.alive || isSpectator) return;
-    const rect = canvas.getBoundingClientRect();
+    const rect = getCachedCanvasRect();
+    if (!rect || rect.width <= 0) return;
     const scaleX = ARENA_WIDTH / rect.width;
     const scaleY = ARENA_HEIGHT / rect.height;
     lastAimX = Math.max(0, Math.min(ARENA_WIDTH, (e.clientX - rect.left) * scaleX));
@@ -2212,8 +2241,9 @@ canvas.addEventListener('pointerdown', (e) => {
     isPointerDown = true;
     try {
         canvas.setPointerCapture(e.pointerId);
-    } catch (_) {}
-    const rect = canvas.getBoundingClientRect();
+    } catch (_) { }
+    invalidateCanvasRectCache();
+    const rect = getCachedCanvasRect();
     const scaleX = ARENA_WIDTH / rect.width;
     const scaleY = ARENA_HEIGHT / rect.height;
     lastAimX = Math.max(0, Math.min(ARENA_WIDTH, (e.clientX - rect.left) * scaleX));
@@ -2229,7 +2259,7 @@ window.addEventListener('pointerup', (e) => {
         if (e && e.pointerId && canvas.hasPointerCapture(e.pointerId)) {
             canvas.releasePointerCapture(e.pointerId);
         }
-    } catch (_) {}
+    } catch (_) { }
 });
 
 canvas.addEventListener('pointerenter', () => {
@@ -2599,13 +2629,16 @@ function renderArena() {
     const nowTime = performance.now();
     ctx.save();
 
-    // Rotating holographic radar sweep
+    // Rotating holographic radar sweep (pre-cached radial gradient per map)
     const sweepAngle = (nowTime * 0.001) % (Math.PI * 2);
-    const sweepGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 150);
-    const sweepColor = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.14)' : (map === 'ORBITAL_STATION' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.14)');
-    sweepGrad.addColorStop(0, sweepColor);
-    sweepGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = sweepGrad;
+    if (!arenaSweepGradCache[map]) {
+        const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 150);
+        const sweepColor = map === 'NEON_OUTPOST' ? 'rgba(236, 72, 153, 0.14)' : (map === 'ORBITAL_STATION' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.14)');
+        sg.addColorStop(0, sweepColor);
+        sg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        arenaSweepGradCache[map] = sg;
+    }
+    ctx.fillStyle = arenaSweepGradCache[map];
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.arc(cx, cy, 150, sweepAngle, sweepAngle + 0.45);
@@ -3602,37 +3635,33 @@ function renderHazards() {
 }
 
 // Render Tactical Cover Obstacles (Pure Vector 2D, Zero External Assets)
-// Render Tactical Cover Obstacles (Pure Vector 2D, Zero External Assets)
-function renderObstacles() {
-    if (!obstacles || obstacles.length === 0) return;
+const arenaSweepGradCache = {};
+let cachedObstaclesCanvas = null;
+let cachedObstaclesKey = '';
 
-    const time = performance.now() * 0.002;
+function buildCachedObstaclesCanvas(key) {
+    const off = document.createElement('canvas');
+    off.width = ARENA_WIDTH;
+    off.height = ARENA_HEIGHT;
+    const oCtx = off.getContext('2d');
 
     obstacles.forEach(obs => {
-        ctx.save();
-
+        oCtx.save();
         const isBunker = obs.type === 'BUNKER';
         const primaryColor = isBunker ? '#818cf8' : '#00f2fe';
-        const glowColor = isBunker ? 'rgba(129, 140, 248, 0.6)' : 'rgba(0, 242, 254, 0.55)';
 
-        // 1. Deep Cyber Drop Shadow & Ambient Neon Radiance
-        applyCanvasGlow(ctx, glowColor, 14);
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-
-        // 2. Base Armored Hull Fill with rounded corners
-        ctx.fillStyle = '#070b15';
-        ctx.beginPath();
-        if (ctx.roundRect) {
-            ctx.roundRect(obs.x, obs.y, obs.width, obs.height, 6);
+        // 1. Base Armored Hull Fill with rounded corners
+        oCtx.fillStyle = '#070b15';
+        oCtx.beginPath();
+        if (oCtx.roundRect) {
+            oCtx.roundRect(obs.x, obs.y, obs.width, obs.height, 6);
         } else {
-            ctx.rect(obs.x, obs.y, obs.width, obs.height);
+            oCtx.rect(obs.x, obs.y, obs.width, obs.height);
         }
-        ctx.fill();
+        oCtx.fill();
 
-        // 3. Multi-Stop Carbon Armor Gradient Surface
-        clearCanvasGlow(ctx);
-        const grad = ctx.createLinearGradient(obs.x, obs.y, obs.x + obs.width, obs.y + obs.height);
+        // 2. Multi-Stop Carbon Armor Gradient Surface
+        const grad = oCtx.createLinearGradient(obs.x, obs.y, obs.x + obs.width, obs.y + obs.height);
         if (isBunker) {
             grad.addColorStop(0, 'rgba(49, 46, 129, 0.55)');
             grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.95)');
@@ -3642,84 +3671,103 @@ function renderObstacles() {
             grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.95)');
             grad.addColorStop(1, 'rgba(8, 47, 73, 0.85)');
         }
-        ctx.fillStyle = grad;
-        ctx.fill();
+        oCtx.fillStyle = grad;
+        oCtx.fill();
 
-        // 4. Luminous High-Contrast Cyber Bevel Perimeter
-        ctx.strokeStyle = primaryColor;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
+        // 3. Luminous High-Contrast Cyber Bevel Perimeter
+        oCtx.strokeStyle = primaryColor;
+        oCtx.lineWidth = 2.2;
+        oCtx.stroke();
 
-        // 5. Tactical Inner Hazard Hatch / Tech Stripes
-        ctx.save();
-        ctx.clip(); // clip to obstacle bounding box
-
-        ctx.strokeStyle = isBunker ? 'rgba(129, 140, 248, 0.18)' : 'rgba(0, 242, 254, 0.16)';
-        ctx.lineWidth = 2.5;
+        // 4. Tactical Inner Hazard Hatch / Tech Stripes
+        oCtx.save();
+        oCtx.clip();
+        oCtx.strokeStyle = isBunker ? 'rgba(129, 140, 248, 0.18)' : 'rgba(0, 242, 254, 0.16)';
+        oCtx.lineWidth = 2.5;
         const step = 16;
+        oCtx.beginPath();
         for (let i = -obs.height; i < obs.width + obs.height; i += step) {
-            ctx.beginPath();
-            ctx.moveTo(obs.x + i, obs.y);
-            ctx.lineTo(obs.x + i + obs.height, obs.y + obs.height);
-            ctx.stroke();
+            oCtx.moveTo(obs.x + i, obs.y);
+            oCtx.lineTo(obs.x + i + obs.height, obs.y + obs.height);
         }
+        oCtx.stroke();
 
-        // Active Animated Cyber Power Conduit across center
+        // Overhead Spotlight Rim Light
+        oCtx.beginPath();
+        oCtx.moveTo(obs.x + 2, obs.y + 1);
+        oCtx.lineTo(obs.x + obs.width - 2, obs.y + 1);
+        oCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        oCtx.lineWidth = 1;
+        oCtx.stroke();
+        oCtx.restore();
+
+        // 5. High-Visibility 4-Corner Reinforced Armor L-Brackets
+        const bracketLen = Math.min(10, Math.min(obs.width, obs.height) * 0.3);
+        oCtx.strokeStyle = '#ffffff';
+        oCtx.lineWidth = 2;
+        oCtx.beginPath();
+        oCtx.moveTo(obs.x, obs.y + bracketLen); oCtx.lineTo(obs.x, obs.y); oCtx.lineTo(obs.x + bracketLen, obs.y);
+        oCtx.moveTo(obs.x + obs.width - bracketLen, obs.y); oCtx.lineTo(obs.x + obs.width, obs.y); oCtx.lineTo(obs.x + obs.width, obs.y + bracketLen);
+        oCtx.moveTo(obs.x, obs.y + obs.height - bracketLen); oCtx.lineTo(obs.x, obs.y + obs.height); oCtx.lineTo(obs.x + bracketLen, obs.y + obs.height);
+        oCtx.moveTo(obs.x + obs.width - bracketLen, obs.y + obs.height); oCtx.lineTo(obs.x + obs.width, obs.y + obs.height); oCtx.lineTo(obs.x + obs.width, obs.y + obs.height - bracketLen);
+        oCtx.stroke();
+
+        if (isBunker) {
+            const bMidX = obs.x + obs.width / 2;
+            const bMidY = obs.y + obs.height / 2;
+            oCtx.beginPath();
+            oCtx.arc(bMidX, bMidY, 9, 0, Math.PI * 2);
+            oCtx.fillStyle = 'rgba(99, 102, 241, 0.45)';
+            oCtx.fill();
+            oCtx.strokeStyle = '#c7d2fe';
+            oCtx.lineWidth = 1.5;
+            oCtx.stroke();
+
+            oCtx.beginPath();
+            oCtx.moveTo(bMidX, bMidY - 5);
+            oCtx.lineTo(bMidX + 4, bMidY);
+            oCtx.lineTo(bMidX, bMidY + 5);
+            oCtx.lineTo(bMidX - 4, bMidY);
+            oCtx.closePath();
+            oCtx.fillStyle = '#ffffff';
+            oCtx.fill();
+        }
+        oCtx.restore();
+    });
+
+    cachedObstaclesCanvas = off;
+    cachedObstaclesKey = key;
+    return off;
+}
+
+// Render Tactical Cover Obstacles (Offscreen-Cached Vector Layer + Animated Conduit)
+function renderObstacles() {
+    if (!obstacles || obstacles.length === 0) return;
+
+    const mapKey = (activeRoom && activeRoom.mapId) ? activeRoom.mapId : 'CYBER_CORE';
+    const key = `${mapKey}:${obstacles.length}:${obstacles[0].x},${obstacles[0].y},${obstacles[0].width}`;
+    if (!cachedObstaclesCanvas || cachedObstaclesKey !== key) {
+        buildCachedObstaclesCanvas(key);
+    }
+
+    ctx.drawImage(cachedObstaclesCanvas, 0, 0);
+
+    // Lightweight animated energy conduit across obstacle centers
+    const time = performance.now() * 0.002;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < obstacles.length; i++) {
+        const obs = obstacles[i];
+        const isBunker = obs.type === 'BUNKER';
         const conduitPulse = (Math.sin(time * 3 + obs.x * 0.05) + 1) * 0.5;
-        const conduitY = obs.y + obs.height / 2;
+        const conduitY = obs.y + obs.height * 0.5;
         ctx.beginPath();
         ctx.moveTo(obs.x + 4, conduitY);
         ctx.lineTo(obs.x + obs.width - 4, conduitY);
-        ctx.strokeStyle = isBunker ? `rgba(165, 180, 252, ${0.25 + conduitPulse * 0.4})` : `rgba(56, 189, 248, ${0.25 + conduitPulse * 0.4})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isBunker
+            ? `rgba(165, 180, 252, ${0.25 + conduitPulse * 0.4})`
+            : `rgba(56, 189, 248, ${0.25 + conduitPulse * 0.4})`;
         ctx.stroke();
-
-        // Overhead Spotlight Rim Light
-        ctx.beginPath();
-        ctx.moveTo(obs.x + 2, obs.y + 1);
-        ctx.lineTo(obs.x + obs.width - 2, obs.y + 1);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.restore(); // restore clip
-
-        // 6. High-Visibility 4-Corner Reinforced Armor L-Brackets
-        const bracketLen = Math.min(10, Math.min(obs.width, obs.height) * 0.3);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(obs.x, obs.y + bracketLen); ctx.lineTo(obs.x, obs.y); ctx.lineTo(obs.x + bracketLen, obs.y);
-        ctx.moveTo(obs.x + obs.width - bracketLen, obs.y); ctx.lineTo(obs.x + obs.width, obs.y); ctx.lineTo(obs.x + obs.width, obs.y + bracketLen);
-        ctx.moveTo(obs.x, obs.y + obs.height - bracketLen); ctx.lineTo(obs.x, obs.y + obs.height); ctx.lineTo(obs.x + bracketLen, obs.y + obs.height);
-        ctx.moveTo(obs.x + obs.width - bracketLen, obs.y + obs.height); ctx.lineTo(obs.x + obs.width, obs.y + obs.height); ctx.lineTo(obs.x + obs.width, obs.y + obs.height - bracketLen);
-        ctx.stroke();
-
-        if (isBunker) {
-            // Central Fortress Deflector Emblem
-            const bMidX = obs.x + obs.width / 2;
-            const bMidY = obs.y + obs.height / 2;
-            ctx.beginPath();
-            ctx.arc(bMidX, bMidY, 9, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(99, 102, 241, 0.45)';
-            ctx.fill();
-            ctx.strokeStyle = '#c7d2fe';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-
-            // Diamond shield rune
-            ctx.beginPath();
-            ctx.moveTo(bMidX, bMidY - 5);
-            ctx.lineTo(bMidX + 4, bMidY);
-            ctx.lineTo(bMidX, bMidY + 5);
-            ctx.lineTo(bMidX - 4, bMidY);
-            ctx.closePath();
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
-        }
-
-        ctx.restore();
-    });
+    }
 }
 
 // Render Collectible Coins (Pure Vector 2D)
@@ -3870,6 +3918,7 @@ function renderFloatingTexts(dt) {
 // Remote Multiplayer Entities Map
 const remotePlayers = new Map();
 
+let cachedBeaconGrad = null;
 // Dynamic Arena Objective: Overcharge Beacon Event
 function renderOverchargeBeacon() {
     if (!activeRoom || !activeRoom.beaconActive) return;
@@ -3882,13 +3931,15 @@ function renderOverchargeBeacon() {
     ctx.save();
     ctx.translate(bx, by);
 
-    // Pulsing capture radius aura
+    // Pulsing capture radius aura (cached radial gradient)
     const pulse = Math.sin(now * 0.005) * 3;
-    const auraGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, brad + pulse);
-    auraGrad.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
-    auraGrad.addColorStop(0.7, 'rgba(245, 158, 11, 0.12)');
-    auraGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-    ctx.fillStyle = auraGrad;
+    if (!cachedBeaconGrad) {
+        cachedBeaconGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, brad + 4);
+        cachedBeaconGrad.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
+        cachedBeaconGrad.addColorStop(0.7, 'rgba(245, 158, 11, 0.12)');
+        cachedBeaconGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    }
+    ctx.fillStyle = cachedBeaconGrad;
     ctx.beginPath();
     ctx.arc(0, 0, brad + pulse, 0, Math.PI * 2);
     ctx.fill();
@@ -4576,15 +4627,8 @@ function renderTacticalRadar() {
     ctx.rect(radarX, radarY, radarW, radarH);
     ctx.clip();
 
-    const sweepGrad = ctx.createLinearGradient(
-        cx, cy,
-        cx + Math.cos(sweepAngle) * sweepLen,
-        cy + Math.sin(sweepAngle) * sweepLen
-    );
-    sweepGrad.addColorStop(0, 'rgba(0, 242, 254, 0.35)');
-    sweepGrad.addColorStop(1, 'rgba(0, 242, 254, 0)');
-    ctx.strokeStyle = sweepGrad;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(0, 242, 254, 0.38)';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.lineTo(cx + Math.cos(sweepAngle) * sweepLen, cy + Math.sin(sweepAngle) * sweepLen);
@@ -4744,22 +4788,22 @@ class PvPEmulatorEngine {
         // Update UI Layout
         updateGameLayoutState();
 
-        // Update Emulator Indicator in HUD
+        // Update Emulator Indicator in HUD (concise label so topbar stays uncluttered)
         const indicator = document.getElementById('hudEmulatorIndicator');
         const badge = document.getElementById('emulatorIndicatorLabel');
         if (indicator) indicator.style.display = 'flex';
-        if (badge) badge.textContent = `SIMULATOR: ${this.mode.replace('_', ' ')} [${this.difficulty}]`;
+        const shortMode = this.mode === 'DUEL_1V1' ? '1V1' : 'FFA';
+        if (badge) badge.textContent = `SIM: ${shortMode} [${this.difficulty}]`;
 
         hudScore.textContent = player.score;
         hudTarget.textContent = this.targetScore;
-        hudHp.textContent = `${player.health} / ${player.maxHealth} HP`;
-        hudKd.textContent = `${player.kills} K / ${player.deaths} D`;
+        updateHudHealth();
 
         // 3.5s Initial Spawn Protection & Damage Timer Reset
         player.invulnerableUntil = Date.now() + 3500;
         player.lastDamageTime = 0;
 
-        addFloatingText('⚡ PVP SIMULATION ARENA READY', 400, 220, '#00f2fe', true);
+        addFloatingText('⚡ ARENA LIVE', 400, 145, '#00f2fe', true);
         soundEngine.playGameStart();
     }
 
@@ -5091,7 +5135,7 @@ class PvPEmulatorEngine {
                 player.kills++;
                 player.score += 10;
                 hudScore.textContent = player.score;
-                hudKd.textContent = `${player.kills} K / ${player.deaths} D`;
+                updateHudHealth();
                 soundEngine.playKillcam();
                 triggerKillMarker();
                 addFloatingText('+10 ELIMINATED!', bot.x, bot.y - 32, '#10b981', true);
@@ -5645,87 +5689,94 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function gameLoop(currentTime) {
+    if (!cachedViewCombatForHeroes) cachedViewCombatForHeroes = document.getElementById('viewCombat');
+    const inCombatView = cachedViewCombatForHeroes && cachedViewCombatForHeroes.style.display !== 'none';
+
     if (!lastTime) lastTime = currentTime;
     // Calculate delta time in seconds, clamped between 1ms and 50ms for buttery-smooth consistency
     let dt = (currentTime - lastTime) / 1000;
     dt = Math.max(0.001, Math.min(dt, 0.05));
     lastTime = currentTime;
 
-    // Physics update step
-    updatePhysics(dt);
+    if (inCombatView) {
+        // Physics update step
+        updatePhysics(dt);
 
-    // Cool down ballistic weapon heat
-    if (currentWeaponHeat > 0) {
-        currentWeaponHeat = Math.max(0, currentWeaponHeat - dt * 25);
-        updateOverheatGauge();
-    }
-
-    ctx.save();
-    const scaleX = canvas.width / ARENA_WIDTH;
-    const scaleY = canvas.height / ARENA_HEIGHT;
-    ctx.scale(scaleX, scaleY);
-
-    // Apply Screen Shake if active (Phase 17)
-    let hasShake = false;
-    if (screenShakeRemaining > 0) {
-        screenShakeRemaining -= dt;
-        const shakeX = (Math.random() - 0.5) * 2 * screenShakeMagnitude;
-        const shakeY = (Math.random() - 0.5) * 2 * screenShakeMagnitude;
-        ctx.save();
-        ctx.translate(shakeX, shakeY);
-        hasShake = true;
-    }
-
-    // Update hit flash timers
-    if (player.damageFlashTimer > 0) {
-        player.damageFlashTimer -= dt;
-        if (player.damageFlashTimer < 0) player.damageFlashTimer = 0;
-    }
-    remotePlayers.forEach(rp => {
-        if (rp.damageFlashTimer > 0) {
-            rp.damageFlashTimer -= dt;
-            if (rp.damageFlashTimer < 0) rp.damageFlashTimer = 0;
+        // Cool down ballistic weapon heat
+        if (currentWeaponHeat > 0) {
+            currentWeaponHeat = Math.max(0, currentWeaponHeat - dt * 25);
+            updateOverheatGauge();
         }
-    });
 
-    // Visual render step: arena surface -> safe zone -> hazards -> beacon -> obstacles -> coins -> power-ups -> projectiles -> remote players -> local player -> sparks -> shockwaves -> floating text -> hitmarkers
-    renderArena();
-    renderSafeZone();
-    renderHazards();
-    renderOverchargeBeacon();
-    renderObstacles();
-    renderCoins();
-    renderPowerUps();
-    renderProjectiles();
-    renderRailBeams(dt);
-    renderThrusters(dt);
-    renderRemotePlayers();
-    renderPlayer();
-    renderMuzzleFlashes(dt);
-    renderCombatSparks(dt);
-    renderShockwaves(dt);
-    renderPings(dt);
-    renderEmotes(dt);
-    renderFloatingTexts(dt);
-    renderHitmarkers();
-    renderTacticalReticle();
-    renderTacticalRadar();
+        ctx.save();
+        const scaleX = canvas.width / ARENA_WIDTH;
+        const scaleY = canvas.height / ARENA_HEIGHT;
+        ctx.scale(scaleX, scaleY);
 
-    if (hasShake) {
-        ctx.restore();
+        // Apply Screen Shake if active (Phase 17)
+        let hasShake = false;
+        if (screenShakeRemaining > 0) {
+            screenShakeRemaining -= dt;
+            const shakeX = (Math.random() - 0.5) * 2 * screenShakeMagnitude;
+            const shakeY = (Math.random() - 0.5) * 2 * screenShakeMagnitude;
+            ctx.save();
+            ctx.translate(shakeX, shakeY);
+            hasShake = true;
+        }
+
+        // Update hit flash timers
+        if (player.damageFlashTimer > 0) {
+            player.damageFlashTimer -= dt;
+            if (player.damageFlashTimer < 0) player.damageFlashTimer = 0;
+        }
+        remotePlayers.forEach(rp => {
+            if (rp.damageFlashTimer > 0) {
+                rp.damageFlashTimer -= dt;
+                if (rp.damageFlashTimer < 0) rp.damageFlashTimer = 0;
+            }
+        });
+
+        // Visual render step
+        renderArena();
+        renderSafeZone();
+        renderHazards();
+        renderOverchargeBeacon();
+        renderObstacles();
+        renderCoins();
+        renderPowerUps();
+        renderProjectiles();
+        renderRailBeams(dt);
+        renderThrusters(dt);
+        renderRemotePlayers();
+        renderPlayer();
+        renderMuzzleFlashes(dt);
+        renderCombatSparks(dt);
+        renderShockwaves(dt);
+        renderPings(dt);
+        renderEmotes(dt);
+        renderFloatingTexts(dt);
+        renderHitmarkers();
+        renderTacticalReticle();
+        renderTacticalRadar();
+
+        if (hasShake) {
+            ctx.restore();
+        }
+        ctx.restore(); // restore dpr high-res matrix
+
+        updateAbilityHud();
+    } else {
+        // Render cinematic procedural menu operator canvases only when lobby/operators view visible
+        renderHeroCanvases(currentTime);
     }
-    ctx.restore(); // restore dpr high-res matrix
-
-    updateAbilityHud();
-
-    // Render cinematic procedural menu operator canvases if visible
-    renderHeroCanvases(currentTime);
 
     // FPS Counter (sampled every 250ms for low CPU overhead)
     frameCount++;
     if (currentTime - lastFpsUpdate >= 250) {
         const fps = Math.round((frameCount * 1000) / (currentTime - lastFpsUpdate));
-        hudFps.textContent = fps;
+        if (hudFps && hudFps.textContent !== String(fps)) {
+            hudFps.textContent = fps;
+        }
         frameCount = 0;
         lastFpsUpdate = currentTime;
     }
@@ -5750,7 +5801,7 @@ function getLocalArcadeProfile() {
         try {
             const p = JSON.parse(raw);
             if (p && p.username) return p;
-        } catch {}
+        } catch { }
     }
     const randId = Math.floor(1000 + Math.random() * 9000);
     const newProfile = {
@@ -5776,13 +5827,13 @@ function getLocalArcadeProfile() {
 function saveLocalArcadeProfile(profile) {
     try {
         localStorage.setItem('CYBER_ARENA_LOCAL_PROFILE', JSON.stringify(profile));
-    } catch {}
+    } catch { }
 }
 
 function ensureLocalArcadeProfile() {
     const profile = getLocalArcadeProfile();
     currentUserProfile = profile;
-            updateHomeIntelDock(profile);
+    updateHomeIntelDock(profile);
     updateAuthState(profile);
     const userLevelBadge = document.getElementById('userLevelBadge');
     const userTitleBadge = document.getElementById('userTitleBadge');
@@ -5797,6 +5848,24 @@ function ensureLocalArcadeProfile() {
 async function checkBackendHealth() {
     const t0 = performance.now();
     const baseUrl = getBackendBaseUrl();
+    const host = (typeof window !== 'undefined' && window.location) ? window.location.hostname : '';
+    const proto = (typeof window !== 'undefined' && window.location) ? window.location.protocol : '';
+    const isStaticOnlyHost = !baseUrl && (
+        proto === 'file:' ||
+        host === 'appassets.androidplatform.net' ||
+        host.endsWith('.github.io')
+    );
+    if (isStaticOnlyHost) {
+        isServerOnline = false;
+        statusDot.className = 'status-dot arcade';
+        statusText.textContent = 'ARCADE';
+        if (hudPing) {
+            hudPing.textContent = '0 ms';
+            hudPing.className = 'telemetry-ping good';
+        }
+        ensureLocalArcadeProfile();
+        return;
+    }
     try {
         const response = await fetch(`${baseUrl}/api/health`);
         const rtt = Math.round(performance.now() - t0);
@@ -5924,15 +5993,24 @@ function updateAuthState(user) {
     }
 }
 
+function isLocalArcadeToken(token) {
+    return !token || token.startsWith('arcade_session_') || token.startsWith('arcade_token_');
+}
+
+function hasBackendJwt() {
+    const token = localStorage.getItem(JWT_STORAGE_KEY);
+    return !!token && !isLocalArcadeToken(token);
+}
+
 async function verifyExistingSession() {
     const profile = getLocalArcadeProfile();
     currentUserProfile = profile;
     updateAuthState(profile);
 
-    const token = localStorage.getItem(JWT_STORAGE_KEY);
-    if (!token) {
+    if (!hasBackendJwt()) {
         return;
     }
+    const token = localStorage.getItem(JWT_STORAGE_KEY);
 
     try {
         const response = await fetch('/api/auth/me', {
@@ -6065,6 +6143,7 @@ function getAuthHeaders() {
 }
 
 function isAuthenticated() {
+    if (isServerOnline) return hasBackendJwt();
     return !!localStorage.getItem(JWT_STORAGE_KEY);
 }
 
@@ -6381,7 +6460,7 @@ async function fetchRoomsList() {
 }
 
 async function checkMyCurrentRoom() {
-    if (!isAuthenticated()) {
+    if (!isServerOnline || !hasBackendJwt()) {
         switchToLobbyBrowser();
         return;
     }
@@ -6504,7 +6583,7 @@ function disconnectGameWebSocket() {
     if (gameWs) {
         try {
             gameWs.close();
-        } catch {}
+        } catch { }
         gameWs = null;
     }
     remotePlayers.clear();
@@ -7195,7 +7274,7 @@ function updateHudHealth() {
     }
 
     if (hudShield && hudShieldFill) {
-        const shieldVal = player.shield || 0;
+        const shieldVal = Math.round(player.shield || 0);
         const maxShield = player.maxShield || 50;
         hudShield.textContent = shieldVal;
         const shieldPct = Math.min(100, Math.max(0, Math.round((shieldVal / maxShield) * 100)));
@@ -7743,6 +7822,20 @@ async function equipSelectedCosmetics() {
     const title = titleSelect ? titleSelect.value : 'RECRUIT';
     const trail = trailSelect ? trailSelect.value : 'CYAN_PULSE';
 
+    if (!isServerOnline || !hasBackendJwt()) {
+        const profile = getLocalArcadeProfile();
+        profile.equippedTitle = title;
+        profile.equippedTrail = trail;
+        saveLocalArcadeProfile(profile);
+        player.equippedTitle = title;
+        player.equippedTrail = trail;
+        updateAuthState(profile);
+        updateTrailPreview(trail);
+        showTacticalToast('Loadout Saved', `Equipped ${title} & ${trail}`, '🎨');
+        if (soundEngine) soundEngine.playEmote();
+        return;
+    }
+
     try {
         const res = await fetch('/api/auth/equip-cosmetics', {
             method: 'POST',
@@ -7896,7 +7989,7 @@ async function fetchRoomDetails(roomId) {
             const data = await res.json();
             renderActiveRoom(data);
         }
-    } catch {}
+    } catch { }
 }
 
 let currentActiveNavView = 'play';
@@ -8466,9 +8559,9 @@ async function startPracticeBattle() {
         const res = await fetch(`${baseUrl}/api/rooms`, {
             method: 'POST',
             headers: getAuthHeaders(),
-            body: JSON.stringify({ 
-                name: `🤖 Practice Dojo #${randId}`, 
-                maxPlayers: 2, 
+            body: JSON.stringify({
+                name: `🤖 Practice Dojo #${randId}`,
+                maxPlayers: 2,
                 gameMode: 'PVP_1V1',
                 botDifficulty: currentBotDifficulty
             })
@@ -8815,7 +8908,7 @@ function setupRoomEventListeners() {
                     copyRoomIdBtn.textContent = '📋 Copy ID';
                     copyRoomIdBtn.classList.remove('copied');
                 }, 2000);
-            }).catch(() => {});
+            }).catch(() => { });
         });
     }
 
@@ -9251,9 +9344,10 @@ function setupSettingsEventListeners() {
         pill.addEventListener('click', () => {
             qualityPills.forEach(p => p.classList.remove('active'));
             pill.classList.add('active');
-            const q = pill.getAttribute('data-quality') || 'high';
+            const q = pill.getAttribute('data-quality') || 'performance';
             localStorage.setItem('battle_arena_graphics_preset', q);
             currentGraphicsPreset = q;
+            updateCanvasScaling();
         });
     });
 
@@ -9582,10 +9676,19 @@ function setupPvPEmulatorEventListeners() {
 let isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 let touchControlPreference = localStorage.getItem('cyber_arena_touch_pref') || 'auto'; // 'auto' | 'always' | 'off'
 
+function detectTouchCapable() {
+    if (isTouchDevice) return true;
+    const detected = ('ontouchstart' in window) ||
+        (navigator.maxTouchPoints > 0) ||
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (detected) isTouchDevice = true;
+    return isTouchDevice;
+}
+
 function shouldShowTouchControls() {
     if (touchControlPreference === 'always') return true;
     if (touchControlPreference === 'off') return false;
-    return isTouchDevice;
+    return detectTouchCapable();
 }
 
 function updateTouchControlsVisibility() {
@@ -9696,12 +9799,12 @@ function setupTouchControlsEventListeners() {
     }
 
     joystickZone.addEventListener('pointerdown', (e) => {
-        try { joystickZone.setPointerCapture(e.pointerId); } catch (_) {}
+        try { joystickZone.setPointerCapture(e.pointerId); } catch (_) { }
         handleJoystickStart(e);
     });
     joystickZone.addEventListener('pointermove', handleJoystickMove);
     joystickZone.addEventListener('pointerup', (e) => {
-        try { if (e && e.pointerId && joystickZone.hasPointerCapture(e.pointerId)) joystickZone.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { if (e && e.pointerId && joystickZone.hasPointerCapture(e.pointerId)) joystickZone.releasePointerCapture(e.pointerId); } catch (_) { }
         handleJoystickEnd();
     });
     joystickZone.addEventListener('pointercancel', handleJoystickEnd);
@@ -9711,12 +9814,12 @@ function setupTouchControlsEventListeners() {
         touchFireBtn.addEventListener('pointerdown', (e) => {
             soundEngine.init();
             isPointerDown = true;
-            try { touchFireBtn.setPointerCapture(e.pointerId); } catch (_) {}
+            try { touchFireBtn.setPointerCapture(e.pointerId); } catch (_) { }
             fireBlaster(player.heading, false);
         });
         touchFireBtn.addEventListener('pointerup', (e) => {
             isPointerDown = false;
-            try { if (e && e.pointerId && touchFireBtn.hasPointerCapture(e.pointerId)) touchFireBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+            try { if (e && e.pointerId && touchFireBtn.hasPointerCapture(e.pointerId)) touchFireBtn.releasePointerCapture(e.pointerId); } catch (_) { }
         });
         touchFireBtn.addEventListener('pointercancel', () => { isPointerDown = false; });
     }
@@ -9751,13 +9854,13 @@ function toggleFullscreenMode() {
     const doc = document.documentElement;
     if (!document.fullscreenElement && !document.webkitFullscreenElement) {
         if (doc.requestFullscreen) {
-            doc.requestFullscreen().catch(() => {});
+            doc.requestFullscreen().catch(() => { });
         } else if (doc.webkitRequestFullscreen) {
             doc.webkitRequestFullscreen();
         }
     } else {
         if (document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
+            document.exitFullscreen().catch(() => { });
         } else if (document.webkitExitFullscreen) {
             document.webkitExitFullscreen();
         }
@@ -9780,7 +9883,7 @@ function setupSocialAndDisplayEventListeners() {
                     title: 'Cyber Battle Arena',
                     text: 'Join me in Cyber Battle Arena! Fast-paced tactical 2D shooter with 60 FPS in-browser combat:',
                     url: window.location.href
-                }).catch(() => {});
+                }).catch(() => { });
             } else {
                 navigator.clipboard.writeText(window.location.href).then(() => {
                     showTacticalToast('Link Copied!', 'Arena link copied to clipboard. Share with your squad!', '🔗');
@@ -9823,7 +9926,7 @@ function setupSocialAndDisplayEventListeners() {
                     title: 'Cyber Battle Arena Match Report',
                     text: `Scored ${player.score || 0} pts (${player.kills || 0} kills) in Cyber Battle Arena! Try it here:`,
                     url: window.location.href
-                }).catch(() => {});
+                }).catch(() => { });
             } else {
                 copyBattleReport();
             }
@@ -9874,22 +9977,20 @@ function triggerDirectionalDamage(attackerX, attackerY) {
     setTimeout(() => arc.remove(), 420);
 }
 
+function restartCssActiveAnim(el) {
+    if (!el) return;
+    el.classList.remove('active');
+    requestAnimationFrame(() => {
+        el.classList.add('active');
+    });
+}
+
 function triggerHitMarker() {
-    const hm = document.getElementById('hitMarker');
-    if (hm) {
-        hm.classList.remove('active');
-        void hm.offsetWidth;
-        hm.classList.add('active');
-    }
+    restartCssActiveAnim(document.getElementById('hitMarker'));
 }
 
 function triggerKillMarker() {
-    const km = document.getElementById('killMarker');
-    if (km) {
-        km.classList.remove('active');
-        void km.offsetWidth;
-        km.classList.add('active');
-    }
+    restartCssActiveAnim(document.getElementById('killMarker'));
 }
 
 // 60 FPS Ambient Starfield & Hex Grid Canvas Background
@@ -9974,23 +10075,25 @@ function initAmbientBackground() {
     requestAnimationFrame(animateAmbient);
 }
 
-// Tactical Crosshair Mouse Listener
+// Tactical Crosshair Mouse Listener (GPU translate3d, cached bounding rect)
 function initTacticalCrosshair() {
     const cContainer = document.getElementById('canvasContainer');
-    if (!cContainer) return;
+    const ch = document.getElementById('tacticalCrosshair');
+    if (!cContainer || !ch) return;
     cContainer.addEventListener('mousemove', (e) => {
-        const rect = cContainer.getBoundingClientRect();
-        const ch = document.getElementById('tacticalCrosshair');
-        if (ch) {
-            ch.style.left = `${e.clientX - rect.left}px`;
-            ch.style.top = `${e.clientY - rect.top}px`;
+        if (!cachedContainerRect || cachedContainerRect.width <= 0) {
+            cachedContainerRect = cContainer.getBoundingClientRect();
         }
-    });
+        const x = e.clientX - cachedContainerRect.left - 16;
+        const y = e.clientY - cachedContainerRect.top - 16;
+        ch.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }, { passive: true });
 }
 
 // --- Application Bootstrap ---
 window.addEventListener('DOMContentLoaded', () => {
     setupAuthEventListeners();
+    setupUserFriendlyProfileHandlers();
     setupRoomEventListeners();
     setupLeaderboardEventListeners();
     setupAudioEventListeners();
@@ -10014,17 +10117,17 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
-    // Featured Tactical Arena Map Host Buttons
-    document.querySelectorAll('.btn-host-map').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const map = btn.getAttribute('data-map');
-            const mapSelect = document.getElementById('roomMapSelect');
-            if (mapSelect && map) mapSelect.value = map;
-            const createModal = document.getElementById('createRoomModal');
-            if (createModal) createModal.style.display = 'flex';
-        });
+// Featured Tactical Arena Map Host Buttons
+document.querySelectorAll('.btn-host-map').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const map = btn.getAttribute('data-map');
+        const mapSelect = document.getElementById('roomMapSelect');
+        if (mapSelect && map) mapSelect.value = map;
+        const createModal = document.getElementById('createRoomModal');
+        if (createModal) createModal.style.display = 'flex';
     });
+});
 
 
 // =============================================================================
@@ -10032,7 +10135,7 @@ window.addEventListener('DOMContentLoaded', () => {
 // =============================================================================
 let deferredInstallPrompt = null;
 
-if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator && window.location.protocol !== 'file:' && window.location.hostname !== 'appassets.androidplatform.net') {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
             console.log('[Cyber Arena PWA] Service Worker registered, scope:', reg.scope);
@@ -10073,36 +10176,77 @@ if (typeof window !== 'undefined') {
     });
 }
 
+function openDownloadAppModal() {
+    const modal = document.getElementById('downloadAppModal');
+    const pwaBtn = document.getElementById('triggerPwaInstallBtn');
+    if (pwaBtn) {
+        const isStandalone = (typeof window !== 'undefined') && (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
+        if (deferredInstallPrompt) {
+            pwaBtn.innerHTML = '<span>⚡</span><span>INSTALL WEB APP ON THIS DEVICE (INSTANT)</span>';
+            pwaBtn.style.display = 'flex';
+        } else if (isStandalone) {
+            pwaBtn.style.display = 'none';
+        } else {
+            pwaBtn.innerHTML = '<span>📲</span><span>HOW TO INSTALL WEB APP ON THIS DEVICE</span>';
+            pwaBtn.style.display = 'flex';
+        }
+    }
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeDownloadAppModal() {
+    const modal = document.getElementById('downloadAppModal');
+    if (modal) modal.style.display = 'none';
+}
+
 function handleAppInstallClick() {
+    openDownloadAppModal();
+}
+
+function triggerNativePwaInstall() {
     if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         deferredInstallPrompt.userChoice.then((choiceResult) => {
             if (choiceResult.outcome === 'accepted') {
+                closeDownloadAppModal();
                 if (typeof showTacticalToast === 'function') {
-                    showTacticalToast('INSTALL ACCEPTED', 'Installing Cyber Arena desktop client...', '⚡');
+                    showTacticalToast('INSTALL ACCEPTED', 'Installing Cyber Arena on your device...', '⚡');
                 }
             }
             deferredInstallPrompt = null;
         });
-    } else {
-        const isStandalone = (typeof window !== 'undefined') && (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
-        if (isStandalone) {
-            if (typeof showTacticalToast === 'function') {
-                showTacticalToast('APP CLIENT ACTIVE', 'You are already running the dedicated Cyber Arena desktop app.', '✅');
-            }
-        } else {
-            if (typeof showTacticalToast === 'function') {
-                showTacticalToast('DESKTOP APP LAUNCHER', 'Run "npm run app" or double-click CyberArena.bat for instant native 60 FPS app mode!', '💻');
-            }
-        }
+    } else if (typeof showTacticalToast === 'function') {
+        showTacticalToast('INSTALL FROM BROWSER', 'Chrome/Edge: click the Install icon in the address bar. iPhone/iPad: Safari → Share → Add to Home Screen.', '📲');
     }
 }
 
 function initDesktopAppFeatures() {
     const installBtn = document.getElementById('installAppBtn');
     const settingsInstallBtn = document.getElementById('settingsInstallAppBtn');
+    const closeBtn = document.getElementById('closeDownloadAppModalBtn');
+    const modal = document.getElementById('downloadAppModal');
+    const pwaBtn = document.getElementById('triggerPwaInstallBtn');
+    const copyUrlBtn = document.getElementById('copyAppShareUrlBtn');
+
     if (installBtn) installBtn.addEventListener('click', handleAppInstallClick);
     if (settingsInstallBtn) settingsInstallBtn.addEventListener('click', handleAppInstallClick);
+    if (closeBtn) closeBtn.addEventListener('click', closeDownloadAppModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDownloadAppModal();
+        });
+    }
+    if (pwaBtn) pwaBtn.addEventListener('click', triggerNativePwaInstall);
+    if (copyUrlBtn) {
+        copyUrlBtn.addEventListener('click', () => {
+            const shareUrl = 'https://manojhegde77.github.io/BattleArena/';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showTacticalToast('Link Copied', 'Public Play & Install link copied!', '🔗');
+                }).catch(() => {});
+            }
+        });
+    }
 
     const isStandalone = (typeof window !== 'undefined') && (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
     if (isStandalone) {

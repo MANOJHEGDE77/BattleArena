@@ -2,60 +2,147 @@ package com.cyberbattlearena.twa;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.browser.customtabs.CustomTabColorSchemeParams;
-import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.webkit.WebViewAssetLoader;
 
 /**
- * Cyber Battle Arena - Universal Native Android & Play Store Launcher
- * High-performance 60 FPS hybrid launcher with Chrome Custom Tabs / TWA
- * and accelerated hardware WebView fallback.
+ * Cyber Battle Arena - Standalone Native Android Gaming App
+ *
+ * Hosts the bundled offline-first game directly inside a hardware-accelerated,
+ * edge-to-edge landscape WebView via WebViewAssetLoader (zero browser URL bar,
+ * zero external redirects, full localStorage persistence, 60+ FPS Canvas rendering).
  */
 public class MainActivity extends AppCompatActivity {
 
-    private WebView fallbackWebView;
-    private static final String DEFAULT_GAME_URL = "https://cyber-battle-arena.vercel.app/";
+    private static final String APP_HOST = "appassets.androidplatform.net";
+    private static final String BUNDLED_GAME_URL = "https://" + APP_HOST + "/assets/public/index.html";
+    private static final long BACK_PRESS_EXIT_WINDOW_MS = 2000L;
 
+    private WebView gameWebView;
+    private long lastBackPressMs = 0L;
+
+    @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Enforce full-screen edge-to-edge landscape gaming
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(
-                WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN
-        );
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
 
         setImmersiveMode();
 
-        String gameUrl = getString(R.string.game_url);
-        if (gameUrl == null || gameUrl.isEmpty()) {
-            gameUrl = DEFAULT_GAME_URL;
-        }
+        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
+                .setDomain(APP_HOST)
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
 
-        // Attempt launching in high-performance Chrome Custom Tabs / TWA first
-        boolean customTabsLaunched = tryLaunchCustomTabs(gameUrl);
+        gameWebView = new WebView(this);
+        gameWebView.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        gameWebView.setBackgroundColor(Color.parseColor("#080B12"));
+        gameWebView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        gameWebView.setVerticalScrollBarEnabled(false);
+        gameWebView.setHorizontalScrollBarEnabled(false);
+        gameWebView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
-        if (!customTabsLaunched) {
-            setupAcceleratedWebView(gameUrl);
-        }
+        WebSettings settings = gameWebView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+
+        gameWebView.setWebChromeClient(new WebChromeClient());
+        gameWebView.setWebViewClient(new WebViewClient() {
+            @Nullable
+            @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    @NonNull WebView view,
+                    @NonNull WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                if (APP_HOST.equals(uri.getHost())) {
+                    return assetLoader.shouldInterceptRequest(uri);
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                    @NonNull WebView view,
+                    @NonNull WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                String host = uri.getHost();
+                if (APP_HOST.equals(host)) {
+                    return false;
+                }
+                // Open external social/share links cleanly in the system browser
+                try {
+                    Intent externalIntent = new Intent(Intent.ACTION_VIEW, uri);
+                    startActivity(externalIntent);
+                } catch (Exception ignored) {
+                }
+                return true;
+            }
+        });
+
+        setContentView(gameWebView);
+        gameWebView.loadUrl(BUNDLED_GAME_URL);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (gameWebView != null && gameWebView.canGoBack()) {
+                    gameWebView.goBack();
+                    return;
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastBackPressMs < BACK_PRESS_EXIT_WINDOW_MS) {
+                    finish();
+                } else {
+                    lastBackPressMs = now;
+                    Toast.makeText(MainActivity.this, "Press back again to exit Cyber Arena", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     private void setImmersiveMode() {
@@ -73,73 +160,36 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private boolean tryLaunchCustomTabs(String url) {
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            PackageManager pm = getPackageManager();
-            if (intent.resolveActivity(pm) == null) {
-                return false;
-            }
-
-            CustomTabColorSchemeParams darkParams = new CustomTabColorSchemeParams.Builder()
-                    .setToolbarColor(Color.parseColor("#080B12"))
-                    .setNavigationBarColor(Color.parseColor("#080B12"))
-                    .setSecondaryToolbarColor(Color.parseColor("#080B12"))
-                    .build();
-
-            CustomTabsIntent customTabsIntent = new CustomTabsIntent.Builder()
-                    .setDefaultColorSchemeParams(darkParams)
-                    .setShowTitle(false)
-                    .setUrlBarHidingEnabled(true)
-                    .build();
-
-            // Open in TWA / Custom Tabs
-            customTabsIntent.launchUrl(this, Uri.parse(url));
-            return true;
-        } catch (Exception e) {
-            return false;
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (gameWebView != null) {
+            gameWebView.onPause();
+            gameWebView.pauseTimers();
         }
-    }
-
-    @SuppressLint("SetJavaScriptEnabled")
-    private void setupAcceleratedWebView(String url) {
-        fallbackWebView = new WebView(this);
-        setContentView(fallbackWebView);
-
-        fallbackWebView.setBackgroundColor(Color.parseColor("#080B12"));
-
-        WebSettings settings = fallbackWebView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setUseWideViewPort(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setAllowFileAccess(true);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            settings.setSafeBrowsingEnabled(false);
-        }
-
-        fallbackWebView.setWebChromeClient(new WebChromeClient());
-        fallbackWebView.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, String targetUrl) {
-                view.loadUrl(targetUrl);
-                return true;
-            }
-        });
-
-        fallbackWebView.loadUrl(url);
     }
 
     @Override
-    public void onBackPressed() {
-        if (fallbackWebView != null && fallbackWebView.canGoBack()) {
-            fallbackWebView.goBack();
-        } else {
-            super.onBackPressed();
+    protected void onResume() {
+        super.onResume();
+        setImmersiveMode();
+        if (gameWebView != null) {
+            gameWebView.resumeTimers();
+            gameWebView.onResume();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (gameWebView != null) {
+            ViewGroup parent = (ViewGroup) gameWebView.getParent();
+            if (parent != null) {
+                parent.removeView(gameWebView);
+            }
+            gameWebView.stopLoading();
+            gameWebView.destroy();
+            gameWebView = null;
+        }
+        super.onDestroy();
     }
 }

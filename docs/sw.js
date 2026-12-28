@@ -1,9 +1,9 @@
 /**
- * CYBER BATTLE ARENA - ULTRA-LIGHTWEIGHT SERVICE WORKER
- * Provides instant app booting, cache-first offline support for Solo Dojo & Emulator,
- * and seamless background asset synchronization.
+ * CYBER BATTLE ARENA - ULTRA-LIGHTWEIGHT SERVICE WORKER v3.1.0
+ * Provides instant app booting, Network-First updates for code bundles,
+ * Cache-First static media, and full offline playability for Solo Dojo & Emulator.
  */
-const CACHE_NAME = 'cyber-arena-v3.0.0';
+const CACHE_NAME = 'cyber-arena-v3.1.0';
 const CORE_ASSETS = [
     './',
     './index.html',
@@ -48,12 +48,44 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
     const url = new URL(e.request.url);
 
-    // Bypass WebSockets and backend API calls
-    if (url.protocol === 'ws:' || url.protocol === 'wss:' || url.pathname.startsWith('/api') || url.pathname.startsWith('/auth') || url.pathname.startsWith('/rooms')) {
+    // Bypass non-GET, WebSockets, and backend API calls
+    if (
+        e.request.method !== 'GET' ||
+        url.protocol === 'ws:' ||
+        url.protocol === 'wss:' ||
+        url.pathname.startsWith('/api') ||
+        url.pathname.startsWith('/auth') ||
+        url.pathname.startsWith('/rooms')
+    ) {
         return;
     }
 
-    // Static assets: Cache-First with Network fallback
+    // Network-First for HTML, CSS, and JS so updates & performance fixes always take effect immediately
+    const isCodeOrDoc =
+        e.request.mode === 'navigate' ||
+        url.pathname.endsWith('.html') ||
+        url.pathname.endsWith('.js') ||
+        url.pathname.endsWith('.css');
+
+    if (isCodeOrDoc) {
+        e.respondWith(
+            fetch(e.request).then((response) => {
+                if (response && response.status === 200 && response.type === 'basic') {
+                    const responseToCache = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, responseToCache));
+                }
+                return response;
+            }).catch(() => {
+                return caches.match(e.request).then(cached => {
+                    if (cached) return cached;
+                    if (e.request.mode === 'navigate') return caches.match('./index.html');
+                });
+            })
+        );
+        return;
+    }
+
+    // Static assets (icons, SVG, PNG): Cache-First with Network fallback
     e.respondWith(
         caches.match(e.request).then((cached) => {
             if (cached) return cached;
@@ -66,10 +98,6 @@ self.addEventListener('fetch', (e) => {
                     cache.put(e.request, responseToCache);
                 });
                 return response;
-            }).catch(() => {
-                if (e.request.mode === 'navigate') {
-                    return caches.match('./index.html');
-                }
             });
         })
     );

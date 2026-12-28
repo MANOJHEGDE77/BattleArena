@@ -1,0 +1,59 @@
+{
+  "name": "cyber-battle-arena-desktop",
+  "version": "2.0.0",
+  "description": "Cyber Battle Arena - Standalone Cross-Platform Desktop Game (Windows, macOS, Linux)",
+  "main": "main.js",
+  "author": "Cyber Battle Arena",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cyberbattlearena.desktop",
+    "productName": "Cyber Battle Arena",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "public/**/*"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "CyberBattleArena-Windows.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ],
+      "category": "public.app-category.action-games",
+      "artifactName": "CyberBattleArena-macOS.dmg"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Game",
+      "artifactName": "CyberBattleArena-Linux.AppImage"
+    }
+  }
+}

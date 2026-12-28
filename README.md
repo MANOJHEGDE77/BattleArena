@@ -11,7 +11,22 @@
 
 ---
 
-## 🎮 Play & Live Access Links
+## 🎮 Download & Play on Any Device
+
+| Platform | Direct Public Download / Link | How to Install |
+|---|---|---|
+| 🌐 **Play & Install in Browser (All Devices)** | [**https://manojhegde77.github.io/BattleArena/**](https://manojhegde77.github.io/BattleArena/) | Click **`APP`** in the top bar (or Chrome/Edge Address Bar Install icon) |
+| 🤖 **Android Phone / Tablet (`.APK`)** | [**Download CyberBattleArena.apk**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena.apk) | Copy/download on Android and tap to install |
+| 🏪 **Google Play Store (`.AAB`)** | [**Download CyberBattleArena-playstore.aab**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-playstore.aab) | Sign with release keystore & upload to Play Console |
+| 🪟 **Windows Laptop / PC (`.EXE`)** | [**Download CyberBattleArena-Windows.exe**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-Windows.exe) | Download & double-click — zero setup required |
+| 🍏 **macOS MacBook (`.DMG`)** | [**Download CyberBattleArena-macOS.dmg**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-macOS.dmg) | Open & drag **Cyber Battle Arena** to Applications |
+| 🐧 **Linux Laptop (`.AppImage`)** | [**Download CyberBattleArena-Linux.AppImage**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest/download/CyberBattleArena-Linux.AppImage) | `chmod +x CyberBattleArena-Linux.AppImage && ./CyberBattleArena-Linux.AppImage` |
+| 📱 **iPhone / iPad (iOS)** | [**Open Web App in Safari**](https://manojhegde77.github.io/BattleArena/) | Tap **Share → Add to Home Screen** (fullscreen offline app) |
+| 📦 **All Releases** | [**GitHub Releases (Latest)**](https://github.com/MANOJHEGDE77/BattleArena/releases/latest) | Automatically built & published on every push to `main` |
+
+---
+
+## 🎮 Local & Self-Hosted Links
 
 | Environment | Direct Access Link | Details |
 |---|---|---|

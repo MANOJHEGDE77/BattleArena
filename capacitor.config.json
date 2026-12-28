@@ -4,7 +4,6 @@
   "webDir": "docs",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://cyber-battle-arena.vercel.app",
     "cleartext": true
   },
   "android": {
@@ -20,7 +19,7 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 1500,
+      "launchShowDuration": 1200,
       "backgroundColor": "#080B12",
       "showSpinner": false
     }
